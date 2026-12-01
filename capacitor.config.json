@@ -1,0 +1,6 @@
+{
+  "appId": "com.moustafakamal.myway",
+  "appName": "مساعد ماي واي",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
