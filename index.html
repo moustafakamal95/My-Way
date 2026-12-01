@@ -7,18 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --primary: #d81676;
       --primary-dark: #9c0a52;
       --primary-soft: #fdebf3;
-      --bg: #f5f6fa;
+      --bg: #f4f5fa;
       --card: #ffffff;
       --text: #181d29;
       --muted: #4b5565;
       --line: #e6e9f2;
       --danger: #d92d20;
-      --shadow: 0 10px 26px rgba(16, 24, 40, 0.06);
+      --shadow: 0 12px 28px rgba(16, 24, 40, 0.07);
     }
 
     * {
@@ -38,7 +39,96 @@
     }
 
     body {
-      padding-bottom: 96px;
+      padding-bottom: 112px;
+    }
+
+    /* شاشة المقدمة التعريفية 4 ثواني */
+    #introSplash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 25% 20%, #ff2a8e 0%, #3a0724 45%, #070709 100%);
+      color: #fff;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #introSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .splash-title {
+      margin: 0 0 8px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .splash-author {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ff9ed0;
+      margin-bottom: 14px;
+    }
+
+    .splash-bio {
+      max-width: 440px;
+      font-size: 14.5px;
+      line-height: 1.85;
+      font-weight: 700;
+      color: #f3f4f6;
+      margin: 0 0 22px;
+      white-space: pre-line;
+    }
+
+    .splash-bar-wrap {
+      width: 210px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff66b2, #ffd166);
+      animation: fill4s 4s linear forwards;
+    }
+
+    @keyframes fill4s {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .splash-skip {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .num-pill {
@@ -71,24 +161,25 @@
     }
 
     .top-header {
-      background: linear-gradient(135deg, #eb1d8c 0%, var(--primary-dark) 100%);
+      background: linear-gradient(135deg, #f01e8e 0%, var(--primary-dark) 100%);
       color: #fff;
       padding: 18px 16px 20px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 8px 24px rgba(156, 10, 82, 0.24);
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 26px rgba(156, 10, 82, 0.25);
     }
 
     .header-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
     .brand-name {
       margin: 0;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
     }
 
@@ -113,7 +204,7 @@
     }
 
     .page-wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 16px 14px;
     }
@@ -122,6 +213,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -144,7 +236,7 @@
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 15px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
@@ -183,7 +275,7 @@
     }
 
     .cover-placeholder {
-      height: 150px;
+      height: 148px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -271,7 +363,7 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 9px 14px;
+      padding: 9px 13px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
@@ -280,6 +372,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -289,9 +382,19 @@
       padding: 9px 16px;
     }
 
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
     .btn-edit {
       background: #eef3fb;
       color: #1e3a8a;
+    }
+
+    .btn-export {
+      background: #f4f0ff;
+      color: #5b21b6;
     }
 
     .btn-del {
@@ -301,8 +404,140 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 520px) {
+      .card-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* قسم الكتالوج 3D والمتحرك */
+    .catalog-upload-panel {
+      background: linear-gradient(145deg, #ffffff 0%, #fff6fb 100%);
+      border: 1.5px dashed #eb6aa8;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .catalog-stage-3d {
+      background: #070709;
+      border-radius: 24px;
+      padding: 20px 14px 24px;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(7, 7, 9, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .flipbook-3d-box {
+      perspective: 1200px;
+      max-width: 420px;
+      margin: 0 auto 16px;
+      cursor: pointer;
+    }
+
+    .flipbook-3d-page {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #141620;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .flipbook-3d-page.turn-anim {
+      animation: pageTurn3D 0.65s ease;
+    }
+
+    @keyframes pageTurn3D {
+      0% { transform: rotateY(-38deg) scale(0.94); opacity: 0.55; }
+      50% { transform: rotateY(14deg) scale(1.02); opacity: 0.95; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .flipbook-3d-page img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    /* كارت التعريف بالمصمم وروابط التواصل */
+    .creator-footer-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .creator-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .creator-signature {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .creator-about {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: pre-line;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .social-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .social-fb {
+      background: #1877f2;
+      color: #fff;
     }
 
     .empty-box {
@@ -323,9 +558,9 @@
       background: #fff;
       border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 8px 14px 11px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px 11px;
       z-index: 40;
     }
 
@@ -333,9 +568,9 @@
       border: none;
       background: transparent;
       border-radius: 14px;
-      padding: 7px;
+      padding: 7px 4px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
@@ -350,7 +585,7 @@
       color: var(--primary);
     }
 
-    /* نافذة الصورة الكاملة */
+    /* صورة كاملة */
     .img-modal {
       display: none;
       position: fixed;
@@ -372,7 +607,7 @@
       border-radius: 16px;
     }
 
-    /* شاشة عرض الهدية ثلاثية الأبعاد والكونفيتي على خلفية سوداء */
+    /* شاشة عرض الهدية 3D والكونفيتي على خلفية سوداء بدون كلمة المشهد */
     .gift-stage-modal {
       display: none;
       position: fixed;
@@ -380,7 +615,7 @@
       background: #070709;
       color: #ffffff;
       z-index: 130;
-      padding: 22px 16px 36px;
+      padding: 26px 16px 36px;
       overflow-y: auto;
     }
 
@@ -406,28 +641,16 @@
 
     .stage-container {
       max-width: 540px;
-      margin: 0 auto;
+      margin: 26px auto 0;
       text-align: center;
       position: relative;
       z-index: 140;
     }
 
-    .scene-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 5px 15px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-
     .bottle-3d-frame {
-      width: 180px;
-      height: 180px;
-      margin: 0 auto 26px;
+      width: 185px;
+      height: 185px;
+      margin: 0 auto 24px;
       perspective: 900px;
       display: flex;
       align-items: center;
@@ -453,15 +676,9 @@
     }
 
     @keyframes bottleSpin3D {
-      0% {
-        transform: rotateY(-28deg) rotateZ(-4deg) scale(0.96);
-      }
-      50% {
-        transform: rotateY(32deg) rotateZ(5deg) scale(1.06);
-      }
-      100% {
-        transform: rotateY(-28deg) rotateZ(-4deg) scale(0.96);
-      }
+      0% { transform: rotateY(-28deg) rotateZ(-4deg) scale(0.96); }
+      50% { transform: rotateY(32deg) rotateZ(5deg) scale(1.06); }
+      100% { transform: rotateY(-28deg) rotateZ(-4deg) scale(0.96); }
     }
 
     .stage-headline {
@@ -490,7 +707,7 @@
       color: #ffffff;
     }
 
-    /* نافذة الإضافة والتعديل */
+    /* نوافذ التحرير والإعدادات */
     .edit-modal {
       display: none;
       position: fixed;
@@ -550,7 +767,7 @@
     }
 
     .field textarea {
-      min-height: 92px;
+      min-height: 86px;
     }
 
     #confettiCanvas {
@@ -564,10 +781,25 @@
   </style>
 </head>
 <body>
+  <!-- شاشة مقدمة 4 ثواني -->
+  <div id="introSplash">
+    <div class="splash-badge">MY WAY • تجربة عرض احترافية</div>
+    <h1 class="splash-title">MY WAY</h1>
+    <div class="splash-author">تصميم واعداد مصطفى كمال مصطفي</div>
+    <p id="splashCustomText" class="splash-bio"></p>
+    <div class="splash-bar-wrap">
+      <div class="splash-bar-fill"></div>
+    </div>
+    <button type="button" class="splash-skip" onclick="dismissIntro()">دخول الآن</button>
+  </div>
+
   <header class="top-header">
     <div class="header-top-row">
       <h1 class="brand-name">MY WAY</h1>
-      <span id="periodLabel" style="font-size:13px;font-weight:800;">ديسمبر 2026</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="periodLabel" style="font-size:13px;font-weight:800;">ديسمبر 2026</span>
+        <button type="button" class="btn btn-light" style="padding:5px 11px;font-size:11.5px;" onclick="openProfileModal()">بياناتي</button>
+      </div>
     </div>
 
     <div class="period-picker">
@@ -590,6 +822,7 @@
   </header>
 
   <main class="page-wrap">
+    <!-- 1. العضو الراعي -->
     <section id="sec-sponsors">
       <div class="section-top">
         <h2 class="section-main-title">🎁 برامج العضو الراعي</h2>
@@ -598,6 +831,7 @@
       <div id="sponsorsBox"></div>
     </section>
 
+    <!-- 2. التنشيطات -->
     <section id="sec-activations" style="display:none;">
       <div class="section-top">
         <h2 class="section-main-title">🎯 التنشيطات</h2>
@@ -605,6 +839,58 @@
       </div>
       <div id="activationsBox"></div>
     </section>
+
+    <!-- 3. الكتالوج PDF ثلاثي الأبعاد والمتحرك -->
+    <section id="sec-catalog" style="display:none;">
+      <div class="section-top">
+        <h2 class="section-main-title">📖 الكتالوج المتحرك (3D)</h2>
+        <button type="button" id="downloadCatalogPdfBtn" class="btn btn-primary" onclick="downloadStoredCatalogPdf()" style="display:none;">⬇ تحميل الكتالوج PDF</button>
+      </div>
+
+      <div class="catalog-upload-panel">
+        <p style="margin:0 0 10px;font-size:13.5px;font-weight:800;">ارفع ملف الكتالوج بصيغة PDF ليتم تحويله وعرضه بشكل 3D متحرك</p>
+        <input type="file" id="catalogPdfInput" accept="application/pdf" style="max-width:340px;" />
+        <div id="catalogStatus" style="margin-top:8px;font-size:12.5px;font-weight:800;color:var(--primary-dark);"></div>
+      </div>
+
+      <div id="catalogViewerWrap" style="display:none;" class="catalog-stage-3d">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;font-weight:800;">
+          <span id="catalogFileTitle">الكتالوج</span>
+          <span id="catalogPageCounter">صفحة 1 من 1</span>
+        </div>
+
+        <div class="flipbook-3d-box" onclick="nextCatalogPage()">
+          <div id="catalog3dPage" class="flipbook-3d-page">
+            <img id="catalogPageImg" src="" alt="صفحة الكتالوج" />
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <button type="button" class="btn btn-light" onclick="prevCatalogPage()">← السابقة</button>
+          <button type="button" class="btn btn-primary" id="autoPlayCatalogBtn" onclick="toggleCatalogAutoPlay()">▶ تشغيل تلقائي</button>
+          <button type="button" class="btn btn-light" onclick="nextCatalogPage()">التالية →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة المصمم وأيقونات التواصل -->
+    <footer class="creator-footer-card">
+      <div class="creator-top">
+        <p class="creator-signature">تصميم واعداد مصطفى كمال مصطفي</p>
+        <button type="button" class="btn btn-edit" onclick="openProfileModal()">تعديل بياناتي</button>
+      </div>
+      <p id="footerBioText" class="creator-about"></p>
+      <div class="social-row">
+        <a id="waLinkBtn" href="https://wa.me/" target="_blank" rel="noopener" class="social-btn social-wa">
+          <span>💬</span>
+          <span>واتساب</span>
+        </a>
+        <a id="fbLinkBtn" href="https://facebook.com" target="_blank" rel="noopener" class="social-btn social-fb">
+          <span>f</span>
+          <span>فيسبوك</span>
+        </a>
+      </div>
+    </footer>
   </main>
 
   <nav class="bottom-nav">
@@ -616,6 +902,10 @@
       <span>🎯</span>
       <span>التنشيطات</span>
     </button>
+    <button type="button" id="navCatalog" class="nav-item" onclick="switchTab('catalog')">
+      <span>📖</span>
+      <span>الكتالوج</span>
+    </button>
   </nav>
 
   <!-- صورة كاملة -->
@@ -624,19 +914,18 @@
     <img id="imgModalTarget" src="" alt="" onclick="event.stopPropagation()" />
   </div>
 
-  <!-- عرض الهدية ثلاثية الأبعاد -->
+  <!-- شاشة عرض الهدية ثلاثية الأبعاد والكونفيتي -->
   <div id="giftStageModal" class="gift-stage-modal">
     <canvas id="confettiCanvas"></canvas>
     <button type="button" class="close-btn" onclick="closeGiftStage()">×</button>
     <div class="stage-container">
-      <div class="scene-tag">المشهد 1 من 1</div>
       <div id="stageBottleWrap" class="bottle-3d-frame"></div>
       <h3 id="stageTitle" class="stage-headline"></h3>
       <div id="stageTypewriter" class="stage-typewriter"></div>
     </div>
   </div>
 
-  <!-- إضافة / تعديل -->
+  <!-- إضافة / تعديل عرض أو تنشيط -->
   <div id="editModal" class="edit-modal" onclick="if(event.target.id==='editModal')closeEditor()">
     <div class="edit-box" onclick="event.stopPropagation()">
       <div class="edit-head">
@@ -664,11 +953,11 @@
         </div>
         <div class="field">
           <label for="eGiftName">اسم الهدية</label>
-          <input type="text" id="eGiftName" required placeholder="مثال: شامبو ناتشرز بالثوم 615ml" />
+          <input type="text" id="eGiftName" required />
         </div>
         <div class="field">
           <label for="eCode">الكود</label>
-          <input type="text" id="eCode" placeholder="مثال: 1529" />
+          <input type="text" id="eCode" />
         </div>
         <div class="field">
           <label for="eCover">صورة الغلاف / البوستر</label>
@@ -686,8 +975,37 @@
     </div>
   </div>
 
+  <!-- نافذة تعديل بيانات المصمم والواتساب والفيسبوك -->
+  <div id="profileModal" class="edit-modal" onclick="if(event.target.id==='profileModal')closeProfileModal()">
+    <div class="edit-box" onclick="event.stopPropagation()">
+      <div class="edit-head">
+        <h3 style="margin:0;font-size:16px;font-weight:900;">تعريف مصطفى كمال مصطفي والتواصل</h3>
+        <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProfileModal()">×</button>
+      </div>
+      <form id="profileForm">
+        <div class="field">
+          <label for="pIntroText">كلمات المقدمة (4 ثواني) والتعريف بك</label>
+          <textarea id="pIntroText"></textarea>
+        </div>
+        <div class="field">
+          <label for="pWhatsapp">رقم الواتساب (مع كود الدولة مثل: 2010...)</label>
+          <input type="text" id="pWhatsapp" placeholder="2010xxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="pFacebook">رابط صفحة أو حساب فيسبوك</label>
+          <input type="url" id="pFacebook" placeholder="https://facebook.com/..." />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProfileModal()">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ البيانات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const DB_KEY = "myway_3d_sponsor_2026_2060_v1";
+    const DB_KEY = "myway_complete_edition_2026_2060_v1";
+    const PROFILE_KEY = "myway_creator_profile_v1";
     const MONTHS = {
       "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
       "05": "مايو", "06": "يونيو", "07": "يوليو", "08": "أغسطس",
@@ -706,6 +1024,74 @@
     let draftMedia = { cover: "", bottle: "" };
     let typewriterTimer = null;
     let stageStopped = false;
+    let catalogPages = [];
+    let catalogIdx = 0;
+    let catalogAutoTimer = null;
+    let storedPdfDataUrl = "";
+    let storedPdfName = "myway-catalog.pdf";
+
+    function getProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        if (!raw) {
+          return {
+            introText: "أهلاً بكم في تطبيق MY WAY\nإعداد وتنسيق العروض والهدايا والتنشيطات باحترافية.",
+            whatsapp: "",
+            facebook: "https://facebook.com"
+          };
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return {
+          introText: "أهلاً بكم في تطبيق MY WAY",
+          whatsapp: "",
+          facebook: "https://facebook.com"
+        };
+      }
+    }
+
+    function applyProfileToUI() {
+      const p = getProfile();
+      document.getElementById("splashCustomText").textContent = p.introText || "";
+      document.getElementById("footerBioText").textContent = p.introText || "";
+
+      const cleanPhone = String(p.whatsapp || "").replace(/[^\d]/g, "");
+      const waEl = document.getElementById("waLinkBtn");
+      waEl.href = cleanPhone ? `https://wa.me/${cleanPhone}` : "https://wa.me/";
+
+      const fbEl = document.getElementById("fbLinkBtn");
+      fbEl.href = (p.facebook && p.facebook.trim()) ? p.facebook.trim() : "https://facebook.com";
+    }
+
+    function dismissIntro() {
+      document.getElementById("introSplash").classList.add("hide");
+    }
+
+    setTimeout(dismissIntro, 4000);
+
+    function openProfileModal() {
+      const p = getProfile();
+      document.getElementById("pIntroText").value = p.introText || "";
+      document.getElementById("pWhatsapp").value = p.whatsapp || "";
+      document.getElementById("pFacebook").value = p.facebook || "";
+      document.getElementById("profileModal").classList.add("open");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("open");
+    }
+
+    document.getElementById("profileForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const prof = {
+        introText: document.getElementById("pIntroText").value.trim(),
+        whatsapp: document.getElementById("pWhatsapp").value.trim(),
+        facebook: document.getElementById("pFacebook").value.trim()
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
+      applyProfileToUI();
+      closeProfileModal();
+    });
 
     function initYearsRange() {
       const sel = document.getElementById("yearSel");
@@ -826,8 +1212,9 @@
     function saveDB(db) {
       try {
         localStorage.setItem(DB_KEY, JSON.stringify(db));
+        return true;
       } catch (e) {
-        alert("حجم الصورة كبير للتخزين المحلي، جرّب صورة أصغر.");
+        return false;
       }
     }
 
@@ -845,8 +1232,11 @@
     function switchTab(tab) {
       document.getElementById("sec-sponsors").style.display = tab === "sponsors" ? "block" : "none";
       document.getElementById("sec-activations").style.display = tab === "activations" ? "block" : "none";
+      document.getElementById("sec-catalog").style.display = tab === "catalog" ? "block" : "none";
+
       document.getElementById("navSponsors").classList.toggle("active", tab === "sponsors");
       document.getElementById("navActivations").classList.toggle("active", tab === "activations");
+      document.getElementById("navCatalog").classList.toggle("active", tab === "catalog");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -873,7 +1263,7 @@
     function cardHtml(item, kind) {
       const img = item.cover || item.bottle || "";
       return `
-        <article class="card">
+        <article class="card" id="card-${item.id}">
           ${item.track ? `<span class="track-badge ${item.isSecondTrack ? "second" : ""}">${esc(item.track)}</span>` : ""}
           <div class="cover-wrap" onclick="${img ? `openImgModal('${encodeURIComponent(img)}')` : `openEditor('${kind}', '${item.id}')`}">
             ${img
@@ -892,6 +1282,8 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn btn-edit" onclick="openEditor('${kind}', '${item.id}')">تعديل</button>
+            <button type="button" class="btn btn-export" onclick="exportCardAsPng('${item.id}')">🖼 صورة</button>
+            <button type="button" class="btn btn-export" onclick="exportCardAsPdf('${item.id}', '${kind}')">📄 PDF</button>
             <button type="button" class="btn btn-del" onclick="deleteItem('${item.id}', '${kind}')">حذف</button>
           </div>
         </article>
@@ -921,6 +1313,205 @@
       el.innerHTML = out;
     }
 
+    /* تحميل الكارت كصورة PNG */
+    function exportCardAsPng(id) {
+      const db = loadDB();
+      const b = getBucket(db, curKey());
+      const item = [...b.sponsors, ...b.activations].find(x => x.id === id);
+      if (!item) return;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 760;
+      canvas.height = 980;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#d81676";
+      ctx.fillRect(0, 0, canvas.width, 92);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px Cairo, Tahoma, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`MY WAY — ${item.program}`, 725, 56);
+
+      let y = 135;
+      if (item.period) {
+        ctx.fillStyle = "#9c0a52";
+        ctx.font = "bold 22px Cairo, Tahoma, sans-serif";
+        ctx.fillText(`الفترة: ${item.period}`, 725, y);
+        y += 45;
+      }
+
+      ctx.fillStyle = "#181d29";
+      ctx.font = "bold 21px Cairo, Tahoma, sans-serif";
+      const words = String(item.desc || "").split(" ");
+      let line = "";
+      for (let w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > 680) {
+          ctx.fillText(line, 725, y);
+          line = w;
+          y += 36;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, 725, y);
+        y += 52;
+      }
+
+      ctx.fillStyle = "#fdebf3";
+      ctx.fillRect(36, y - 24, 688, 92);
+      ctx.fillStyle = "#9c0a52";
+      ctx.font = "bold 24px Cairo, Tahoma, sans-serif";
+      ctx.fillText(`الهدية: ${item.giftName}${item.code ? `  |  كود: ${item.code}` : ""}`, 700, y + 30);
+
+      ctx.fillStyle = "#6b7280";
+      ctx.font = "bold 18px Cairo, Tahoma, sans-serif";
+      ctx.fillText("تصميم واعداد مصطفى كمال مصطفي", 725, 935);
+
+      const link = document.createElement("a");
+      link.download = `myway-${id}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    /* تحميل الكارت كملف PDF */
+    function exportCardAsPdf(id) {
+      const db = loadDB();
+      const b = getBucket(db, curKey());
+      const item = [...b.sponsors, ...b.activations].find(x => x.id === id);
+      if (!item) return;
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("اسمح بفتح النوافذ المنبثقة لحفظ ملف PDF.");
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${esc(item.giftName)}</title>
+          <style>
+            body { font-family: Tahoma, Arial, sans-serif; padding: 28px; color: #181d29; line-height: 1.9; }
+            .box { border: 2px solid #d81676; border-radius: 16px; padding: 22px; max-width: 680px; margin: 0 auto; }
+            h2 { color: #d81676; margin-top: 0; }
+            .gift { background: #fdebf3; padding: 12px 16px; border-radius: 10px; font-weight: bold; margin: 16px 0; }
+            .sig { margin-top: 20px; font-size: 13px; color: #555; }
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <h2>${esc(item.program)}</h2>
+            ${item.period ? `<div><strong>الفترة:</strong> ${esc(item.period)}</div>` : ""}
+            <p>${esc(item.desc).replace(/\n/g, "<br/>")}</p>
+            <div class="gift">الهدية: ${esc(item.giftName)} ${item.code ? `— كود: ${esc(item.code)}` : ""}</div>
+            <div class="sig">تصميم واعداد مصطفى كمال مصطفي</div>
+          </div>
+          <script>window.onload = function(){ window.print(); };<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    /* معالجة الكتالوج PDF إلى عرض 3D متحرك */
+    document.getElementById("catalogPdfInput").addEventListener("change", async function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      storedPdfName = file.name || "myway-catalog.pdf";
+      const statusEl = document.getElementById("catalogStatus");
+      statusEl.textContent = "جاري تجهيز الكتالوج وعرضه المتحرك...";
+
+      const fileReader = new FileReader();
+      fileReader.onload = async function (ev) {
+        storedPdfDataUrl = ev.target.result;
+        document.getElementById("downloadCatalogPdfBtn").style.display = "inline-flex";
+
+        if (window.pdfjsLib && ev.target.result) {
+          try {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+              "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            const base64 = ev.target.result.split(",")[1];
+            const bin = atob(base64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+            const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+            const pages = [];
+            for (let p = 1; p <= pdfDoc.numPages; p++) {
+              const page = await pdfDoc.getPage(p);
+              const viewport = page.getViewport({ scale: 1.3 });
+              const canvas = document.createElement("canvas");
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              const ctx = canvas.getContext("2d");
+              await page.render({ canvasContext: ctx, viewport }).promise;
+              pages.push(canvas.toDataURL("image/jpeg", 0.8));
+            }
+            catalogPages = pages;
+            catalogIdx = 0;
+            document.getElementById("catalogFileTitle").textContent = storedPdfName;
+            document.getElementById("catalogViewerWrap").style.display = "block";
+            statusEl.textContent = `تم تحويل ${pages.length} صفحة بنجاح.`;
+            showCatalogPage(0);
+            return;
+          } catch (err) {
+            statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة أو إعادة المحاولة.";
+          }
+        } else {
+          statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة.";
+        }
+      };
+      fileReader.readAsDataURL(file);
+    });
+
+    function showCatalogPage(index) {
+      if (!catalogPages.length) return;
+      catalogIdx = ((index % catalogPages.length) + catalogPages.length) % catalogPages.length;
+      const pageEl = document.getElementById("catalog3dPage");
+      const imgEl = document.getElementById("catalogPageImg");
+      pageEl.classList.remove("turn-anim");
+      void pageEl.offsetWidth;
+      imgEl.src = catalogPages[catalogIdx];
+      pageEl.classList.add("turn-anim");
+      document.getElementById("catalogPageCounter").textContent = `صفحة ${catalogIdx + 1} من ${catalogPages.length}`;
+    }
+
+    function nextCatalogPage() {
+      showCatalogPage(catalogIdx + 1);
+    }
+
+    function prevCatalogPage() {
+      showCatalogPage(catalogIdx - 1);
+    }
+
+    function toggleCatalogAutoPlay() {
+      const btn = document.getElementById("autoPlayCatalogBtn");
+      if (catalogAutoTimer) {
+        clearInterval(catalogAutoTimer);
+        catalogAutoTimer = null;
+        btn.textContent = "▶ تشغيل تلقائي";
+      } else {
+        btn.textContent = "⏸ إيقاف التلقائي";
+        catalogAutoTimer = setInterval(nextCatalogPage, 2400);
+      }
+    }
+
+    function downloadStoredCatalogPdf() {
+      if (!storedPdfDataUrl) return;
+      const a = document.createElement("a");
+      a.href = storedPdfDataUrl;
+      a.download = storedPdfName;
+      a.click();
+    }
+
     function openImgModal(enc) {
       document.getElementById("imgModalTarget").src = decodeURIComponent(enc);
       document.getElementById("imgModal").classList.add("open");
@@ -930,16 +1521,46 @@
       document.getElementById("imgModal").classList.remove("open");
     }
 
-    function readMedia(input, cb) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = e => cb(e.target.result || "");
-      r.readAsDataURL(f);
+    function compressImageFile(file, maxDim, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = function () { cb(ev.target.result || ""); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    document.getElementById("eCover").addEventListener("change", e => readMedia(e.target, v => draftMedia.cover = v));
-    document.getElementById("eBottle").addEventListener("change", e => readMedia(e.target, v => draftMedia.bottle = v));
+    document.getElementById("eCover").addEventListener("change", function (e) {
+      const f = e.target.files && e.target.files[0];
+      if (f) compressImageFile(f, 960, 0.78, v => { draftMedia.cover = v; });
+    });
+
+    document.getElementById("eBottle").addEventListener("change", function (e) {
+      const f = e.target.files && e.target.files[0];
+      if (f) compressImageFile(f, 760, 0.82, v => { draftMedia.bottle = v; });
+    });
 
     function openEditor(kind, id = "") {
       const db = loadDB();
@@ -996,7 +1617,14 @@
       const b = getBucket(db, curKey());
       const prop = kind === "sponsor" ? "sponsors" : "activations";
       b[prop] = id ? b[prop].map(x => x.id === id ? rec : x) : [rec, ...b[prop]];
-      saveDB(db);
+
+      if (!saveDB(db)) {
+        rec.cover = rec.cover ? rec.cover.slice(0, 180000) : "";
+        if (!saveDB(db)) {
+          alert("مساحة التخزين ممتلئة؛ احذف بعض العناصر القديمة أو ارفع صورة واحدة فقط.");
+          return;
+        }
+      }
       render();
       closeEditor();
     });
@@ -1103,6 +1731,7 @@
     }
 
     initYearsRange();
+    applyProfileToUI();
     render();
   </script>
 </body>
