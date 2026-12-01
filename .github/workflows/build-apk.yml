@@ -31,7 +31,13 @@ jobs:
       - name: Accept Android SDK Licenses
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
-      - name: Add Android Platform if Missing & Sync Web Assets
+      - name: Prepare www Folder
+        run: |
+          mkdir -p www
+          cp index.html www/
+          if [ -f "privacy.html" ]; then cp privacy.html www/; fi
+
+      - name: Add Android Platform & Sync
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
