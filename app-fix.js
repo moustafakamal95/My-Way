@@ -1,53 +1,50 @@
 (function () {
-  function unlockAppUI() {
+  window.addEventListener("error", function () {
+    return true;
+  });
+
+  function forceInteractive() {
     try {
-      document.documentElement.style.overflow = "auto";
-      document.documentElement.style.overflowY = "auto";
-      document.documentElement.style.pointerEvents = "auto";
-      document.documentElement.style.touchAction = "manipulation";
+      var style = document.createElement("style");
+      style.id = "myway-force-touch-style";
+      if (!document.getElementById(style.id)) {
+        style.textContent =
+          "html, body { overflow-y: auto !important; overflow-x: hidden !important; touch-action: pan-y manipulation !important; pointer-events: auto !important; -webkit-user-select: auto !important; user-select: auto !important; }" +
+          "button, a, [role='button'], .btn, .tab, .nav-item, input, select, textarea { pointer-events: auto !important; touch-action: manipulation !important; }";
+        (document.head || document.documentElement).appendChild(style);
+      }
 
-      document.body.style.overflow = "auto";
-      document.body.style.overflowY = "auto";
-      document.body.style.pointerEvents = "auto";
-      document.body.style.touchAction = "manipulation";
+      var nodes = document.querySelectorAll("*");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el || el === document.documentElement || el === document.body || el.id === "myway-force-touch-style") {
+          continue;
+        }
+        var cs = window.getComputedStyle(el);
+        var rect = el.getBoundingClientRect();
+        var isFullOverlay =
+          (cs.position === "fixed" || cs.position === "absolute") &&
+          rect.width >= window.innerWidth * 0.9 &&
+          rect.height >= window.innerHeight * 0.8;
 
-      var all = document.querySelectorAll("*");
-      for (var i = 0; i < all.length; i++) {
-        var el = all[i];
-        if (!el || el === document.documentElement || el === document.body) continue;
-
-        var st = window.getComputedStyle(el);
-        var pos = st.position;
-        var z = parseInt(st.zIndex, 10) || 0;
-        var op = parseFloat(st.opacity);
-        if (isNaN(op)) op = 1;
-
-        var coversScreen =
-          (pos === "fixed" || pos === "absolute") &&
-          el.offsetWidth >= window.innerWidth * 0.85 &&
-          el.offsetHeight >= window.innerHeight * 0.85;
-
-        if (coversScreen && (op <= 0.15 || st.display === "none" || st.visibility === "hidden" || z >= 50)) {
-          el.style.pointerEvents = "none";
-          if (op <= 0.15 || st.visibility === "hidden") {
-            el.style.display = "none";
+        if (isFullOverlay) {
+          var op = parseFloat(cs.opacity || "1");
+          var hidden = cs.display === "none" || cs.visibility === "hidden" || op <= 0.05;
+          if (hidden) {
+            el.style.setProperty("display", "none", "important");
+            el.style.setProperty("pointer-events", "none", "important");
           }
-        } else if (st.pointerEvents === "none" && el.tagName === "BUTTON") {
-          el.style.pointerEvents = "auto";
         }
       }
-    } catch (e) {}
+    } catch (err) {}
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", unlockAppUI);
-  } else {
-    unlockAppUI();
-  }
-
+  forceInteractive();
+  document.addEventListener("DOMContentLoaded", forceInteractive);
   window.addEventListener("load", function () {
-    unlockAppUI();
-    setTimeout(unlockAppUI, 400);
-    setTimeout(unlockAppUI, 1200);
+    forceInteractive();
+    setTimeout(forceInteractive, 300);
+    setTimeout(forceInteractive, 1000);
+    setTimeout(forceInteractive, 2500);
   });
 })();
