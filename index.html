@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY WAY — مرجع الموظفين</title>
+  <title>MY WAY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -179,7 +179,7 @@
 
     .brand-name {
       margin: 0;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
     }
 
@@ -223,7 +223,7 @@
     }
 
     .page-wrap {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 16px 14px;
     }
@@ -259,45 +259,6 @@
       padding: 15px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
-    }
-
-    .product-row-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .product-info {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .product-name {
-      margin: 0 0 4px;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--text);
-    }
-
-    .product-meta {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .product-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
     .track-badge {
@@ -477,7 +438,7 @@
       }
     }
 
-    /* قسم الكتالوج 3D والمتحرك */
+    /* قسم الكتالوج صفحتين جنب بعض مثل الكتاب + تكبير وتصغير */
     .catalog-upload-panel {
       background: linear-gradient(145deg, #ffffff 0%, #fff6fb 100%);
       border: 1.5px dashed #eb6aa8;
@@ -488,44 +449,86 @@
     }
 
     .catalog-stage-3d {
-      background: #070709;
+      background: #0b0c10;
       border-radius: 24px;
-      padding: 20px 14px 24px;
+      padding: 18px 12px 24px;
       color: #fff;
       box-shadow: 0 18px 40px rgba(7, 7, 9, 0.25);
       margin-bottom: 16px;
-    }
-
-    .flipbook-3d-box {
-      perspective: 1200px;
-      max-width: 420px;
-      margin: 0 auto 16px;
-      cursor: pointer;
-    }
-
-    .flipbook-3d-page {
-      border-radius: 16px;
       overflow: hidden;
-      background: #141620;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
-      transform-style: preserve-3d;
     }
 
-    .flipbook-3d-page.turn-anim {
-      animation: pageTurn3D 0.65s ease;
+    .book-viewport {
+      width: 100%;
+      overflow: auto;
+      padding: 8px 4px;
+      perspective: 1400px;
     }
 
-    @keyframes pageTurn3D {
-      0% { transform: rotateY(-38deg) scale(0.94); opacity: 0.55; }
-      50% { transform: rotateY(14deg) scale(1.02); opacity: 0.95; }
+    .book-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #1b1e29;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75);
+      transform-origin: center center;
+      transition: transform 0.25s ease;
+    }
+
+    .book-spread.flip-next {
+      animation: bookFlipNext 0.55s ease;
+    }
+
+    .book-spread.flip-prev {
+      animation: bookFlipPrev 0.55s ease;
+    }
+
+    @keyframes bookFlipNext {
+      0% { transform: rotateY(-22deg) scale(0.97); opacity: 0.65; }
       100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
 
-    .flipbook-3d-page img {
+    @keyframes bookFlipPrev {
+      0% { transform: rotateY(22deg) scale(0.97); opacity: 0.65; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .book-leaf {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .book-leaf img {
       width: 100%;
-      max-height: 430px;
-      object-fit: contain;
+      height: auto;
       display: block;
+      user-select: none;
+    }
+
+    .catalog-search-results {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .catalog-hit-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .catalog-controls {
@@ -533,7 +536,8 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
+      margin-top: 14px;
     }
 
     /* بطاقة المصمم وروابط التواصل والنسخ الاحتياطي */
@@ -868,7 +872,7 @@
     <div class="splash-badge">MY WAY • مرجع الموظفين</div>
     <h1 class="splash-title">MY WAY</h1>
     <div class="splash-author">تصميم واعداد مصطفى كمال مصطفي</div>
-    <p id="splashCustomText" class="splash-bio"></p>
+    <p id="splashCustomText" class="splash-bio">مرجع سريع ومباشر للموظفين لمتابعة العروض والهدايا والتنشيطات والكتالوج بدقة.</p>
     <div class="splash-bar-wrap">
       <div class="splash-bar-fill"></div>
     </div>
@@ -878,10 +882,7 @@
   <header class="top-header">
     <div class="header-top-row">
       <h1 class="brand-name">MY WAY</h1>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span id="periodLabel" style="font-size:13px;font-weight:800;">ديسمبر 2026</span>
-        <button type="button" class="btn btn-light" style="padding:5px 11px;font-size:11.5px;" onclick="openProfileModal()">بياناتي</button>
-      </div>
+      <span id="periodLabel" style="font-size:13px;font-weight:800;">ديسمبر 2026</span>
     </div>
 
     <div class="period-picker">
@@ -903,7 +904,7 @@
     </div>
 
     <div class="search-row">
-      <input type="search" id="quickSearchInput" class="search-input" placeholder="ابحث عن أي منتج بالاسم، الحروف، أو الكود..." oninput="render()" />
+      <input type="search" id="quickSearchInput" class="search-input" placeholder="ابحث بالاسم أو الحروف أو الكود..." oninput="render()" />
       <button type="button" class="btn btn-light" style="padding:9px 12px;" onclick="clearSearch()">مسح</button>
     </div>
   </header>
@@ -927,44 +928,52 @@
       <div id="activationsBox"></div>
     </section>
 
-    <!-- 3. دليل المنتجات والأكواد -->
+    <!-- 3. البحث في منتجات الكتالوج (يعمل بعد تحميل الكتالوج) -->
     <section id="sec-products" style="display:none;">
       <div class="section-top">
-        <h2 class="section-main-title">🛍️ دليل المنتجات والأكواد</h2>
-        <button type="button" class="btn btn-primary" onclick="openProductModal()">+ إضافة منتج</button>
+        <h2 class="section-main-title">🔍 بحث منتجات الكتالوج</h2>
+        <button type="button" class="btn btn-primary" onclick="switchTab('catalog')">رفع / عرض الكتالوج</button>
       </div>
-      <div id="productsBox"></div>
+      <div id="catalogSearchBox"></div>
     </section>
 
-    <!-- 4. الكتالوج PDF ثلاثي الأبعاد والمتحرك -->
+    <!-- 4. الكتالوج PDF صفحتين جنب بعض مثل الكتاب + تكبير وتصغير -->
     <section id="sec-catalog" style="display:none;">
       <div class="section-top">
-        <h2 class="section-main-title">📖 الكتالوج المتحرك (3D)</h2>
+        <h2 class="section-main-title">📖 الكتالوج</h2>
         <button type="button" id="downloadCatalogPdfBtn" class="btn btn-primary" onclick="downloadStoredCatalogPdf()" style="display:none;">⬇ تحميل الكتالوج PDF</button>
       </div>
 
       <div class="catalog-upload-panel">
-        <p style="margin:0 0 10px;font-size:13.5px;font-weight:800;">ارفع ملف الكتالوج بصيغة PDF ليتم تحويله وعرضه بشكل 3D متحرك</p>
+        <p style="margin:0 0 10px;font-size:13.5px;font-weight:800;">ارفع ملف الكتالوج PDF ليعرض صفحتين جنب بعض ككتاب مع تكبير وتصغير والبحث داخله</p>
         <input type="file" id="catalogPdfInput" accept="application/pdf" style="max-width:340px;" />
         <div id="catalogStatus" style="margin-top:8px;font-size:12.5px;font-weight:800;color:var(--primary-dark);"></div>
       </div>
 
       <div id="catalogViewerWrap" style="display:none;" class="catalog-stage-3d">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;font-weight:800;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:12.5px;font-weight:800;">
           <span id="catalogFileTitle">الكتالوج</span>
-          <span id="catalogPageCounter">صفحة 1 من 1</span>
+          <span id="catalogPageCounter">صفحة 1-2</span>
+          <span id="catalogZoomLabel">100%</span>
         </div>
 
-        <div class="flipbook-3d-box" onclick="nextCatalogPage()">
-          <div id="catalog3dPage" class="flipbook-3d-page">
-            <img id="catalogPageImg" src="" alt="صفحة الكتالوج" />
+        <div class="book-viewport" id="bookViewport">
+          <div id="bookSpread" class="book-spread" onclick="nextCatalogSpread()">
+            <div class="book-leaf" onclick="event.stopPropagation(); prevCatalogSpread();">
+              <img id="bookLeftImg" src="" alt="الصفحة اليمنى" />
+            </div>
+            <div class="book-leaf" onclick="event.stopPropagation(); nextCatalogSpread();">
+              <img id="bookRightImg" src="" alt="الصفحة اليسرى" />
+            </div>
           </div>
         </div>
 
         <div class="catalog-controls">
-          <button type="button" class="btn btn-light" onclick="prevCatalogPage()">← السابقة</button>
-          <button type="button" class="btn btn-primary" id="autoPlayCatalogBtn" onclick="toggleCatalogAutoPlay()">▶ تشغيل تلقائي</button>
-          <button type="button" class="btn btn-light" onclick="nextCatalogPage()">التالية →</button>
+          <button type="button" class="btn btn-light" onclick="prevCatalogSpread()">← تقليب للخلف</button>
+          <button type="button" class="btn btn-light" onclick="nextCatalogSpread()">تقليب للأمام →</button>
+          <button type="button" class="btn btn-primary" onclick="zoomCatalog(0.25)">تكبير +</button>
+          <button type="button" class="btn btn-primary" onclick="zoomCatalog(-0.25)">تصغير -</button>
+          <button type="button" class="btn btn-light" onclick="resetCatalogZoom()">100%</button>
         </div>
       </div>
     </section>
@@ -979,10 +988,9 @@
             استعادة
             <input type="file" accept="application/json" onchange="importBackupJson(this)" style="display:none;" />
           </label>
-          <button type="button" class="btn btn-edit" onclick="openProfileModal()">تعديل بياناتي</button>
         </div>
       </div>
-      <p id="footerBioText" class="creator-about"></p>
+      <p class="creator-about">مرجع متكامل للموظفين لمتابعة عروض وهدايا وتنشيطات MY WAY وتصفح الكتالوج بسهولة.</p>
       <div class="social-row">
         <a id="waLinkBtn" href="https://wa.me/" target="_blank" rel="noopener" class="social-btn social-wa">
           <span>💬</span>
@@ -1006,7 +1014,7 @@
       <span>التنشيطات</span>
     </button>
     <button type="button" id="navProducts" class="nav-item" onclick="switchTab('products')">
-      <span>🛍️</span>
+      <span>🔍</span>
       <span>المنتجات</span>
     </button>
     <button type="button" id="navCatalog" class="nav-item" onclick="switchTab('catalog')">
@@ -1084,70 +1092,16 @@
     </div>
   </div>
 
-  <!-- إضافة / تعديل منتج في الدليل -->
-  <div id="productModal" class="edit-modal" onclick="if(event.target.id==='productModal')closeProductModal()">
-    <div class="edit-box" onclick="event.stopPropagation()">
-      <div class="edit-head">
-        <h3 id="productModalTitle" style="margin:0;font-size:16px;font-weight:900;">إضافة منتج</h3>
-        <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProductModal()">×</button>
-      </div>
-      <form id="productForm">
-        <input type="hidden" id="prId" />
-        <div class="field">
-          <label for="prName">اسم المنتج</label>
-          <input type="text" id="prName" required placeholder="مثال: برفان سبورتي نايت 30 مل" />
-        </div>
-        <div class="field">
-          <label for="prCode">كود المنتج</label>
-          <input type="text" id="prCode" required placeholder="مثال: 5825" />
-        </div>
-        <div class="field">
-          <label for="prCategory">التصنيف / القسم</label>
-          <input type="text" id="prCategory" placeholder="مثال: عطور / عناية / هدايا" />
-        </div>
-        <div class="field">
-          <label for="prNotes">ملاحظات للموظف</label>
-          <input type="text" id="prNotes" placeholder="مثال: هدية الأعضاء الجدد من 2 إلى 15 ديسمبر" />
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProductModal()">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة تعديل بيانات المصمم والواتساب والفيسبوك -->
-  <div id="profileModal" class="edit-modal" onclick="if(event.target.id==='profileModal')closeProfileModal()">
-    <div class="edit-box" onclick="event.stopPropagation()">
-      <div class="edit-head">
-        <h3 style="margin:0;font-size:16px;font-weight:900;">تعريف مصطفى كمال مصطفي والتواصل</h3>
-        <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProfileModal()">×</button>
-      </div>
-      <form id="profileForm">
-        <div class="field">
-          <label for="pIntroText">كلمات المقدمة (4 ثواني) والتعريف بك</label>
-          <textarea id="pIntroText"></textarea>
-        </div>
-        <div class="field">
-          <label for="pWhatsapp">رقم الواتساب (مع كود الدولة مثل: 2010...)</label>
-          <input type="text" id="pWhatsapp" placeholder="2010xxxxxxxx" />
-        </div>
-        <div class="field">
-          <label for="pFacebook">رابط صفحة أو حساب فيسبوك</label>
-          <input type="url" id="pFacebook" placeholder="https://facebook.com/..." />
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProfileModal()">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ البيانات</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
-    const DB_KEY = "myway_staff_ref_2026_2060_v2";
-    const PROFILE_KEY = "myway_creator_profile_v1";
+    const MASTER_DB_KEY = "myway_master_storage_v1";
+    const LEGACY_KEYS = [
+      "myway_staff_ref_2026_2060_v2",
+      "myway_staff_ref_2026_2060_v1",
+      "myway_complete_edition_2026_2060_v1",
+      "myway_3d_sponsor_2026_2060_v2",
+      "myway_3d_sponsor_2026_2060_v1"
+    ];
+
     const MONTHS = {
       "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
       "05": "مايو", "06": "يونيو", "07": "يوليو", "08": "أغسطس",
@@ -1167,8 +1121,9 @@
     let typewriterTimer = null;
     let stageStopped = false;
     let catalogPages = [];
-    let catalogIdx = 0;
-    let catalogAutoTimer = null;
+    let catalogTextPages = [];
+    let spreadStartIdx = 0;
+    let catalogZoom = 1;
     let storedPdfDataUrl = "";
     let storedPdfName = "myway-catalog.pdf";
     let toastTimer = null;
@@ -1181,6 +1136,7 @@
         .replace(/ة/g, "ه")
         .replace(/ؤ/g, "و")
         .replace(/ئ/g, "ي")
+        .replace(/\s+/g, " ")
         .trim();
     }
 
@@ -1211,66 +1167,11 @@
       notifyToast(`تم نسخ ${label}`);
     }
 
-    function getProfile() {
-      try {
-        const raw = localStorage.getItem(PROFILE_KEY);
-        if (!raw) {
-          return {
-            introText: "مرجع سريع ومباشر للموظفين لمتابعة المنتجات والأكواد والعروض والهدايا والتنشيطات بدقة.",
-            whatsapp: "",
-            facebook: "https://facebook.com"
-          };
-        }
-        return JSON.parse(raw);
-      } catch (e) {
-        return {
-          introText: "مرجع سريع ومباشر للموظفين لمتابعة المنتجات والأكواد والعروض والهدايا والتنشيطات بدقة.",
-          whatsapp: "",
-          facebook: "https://facebook.com"
-        };
-      }
-    }
-
-    function applyProfileToUI() {
-      const p = getProfile();
-      document.getElementById("splashCustomText").textContent = p.introText || "";
-      document.getElementById("footerBioText").textContent = p.introText || "";
-
-      const cleanPhone = String(p.whatsapp || "").replace(/[^\d]/g, "");
-      document.getElementById("waLinkBtn").href = cleanPhone ? `https://wa.me/${cleanPhone}` : "https://wa.me/";
-      document.getElementById("fbLinkBtn").href = (p.facebook && p.facebook.trim()) ? p.facebook.trim() : "https://facebook.com";
-    }
-
     function dismissIntro() {
       document.getElementById("introSplash").classList.add("hide");
     }
 
     setTimeout(dismissIntro, 4000);
-
-    function openProfileModal() {
-      const p = getProfile();
-      document.getElementById("pIntroText").value = p.introText || "";
-      document.getElementById("pWhatsapp").value = p.whatsapp || "";
-      document.getElementById("pFacebook").value = p.facebook || "";
-      document.getElementById("profileModal").classList.add("open");
-    }
-
-    function closeProfileModal() {
-      document.getElementById("profileModal").classList.remove("open");
-    }
-
-    document.getElementById("profileForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const prof = {
-        introText: document.getElementById("pIntroText").value.trim(),
-        whatsapp: document.getElementById("pWhatsapp").value.trim(),
-        facebook: document.getElementById("pFacebook").value.trim()
-      };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
-      applyProfileToUI();
-      closeProfileModal();
-      notifyToast("تم حفظ البيانات");
-    });
 
     function initYearsRange() {
       const sel = document.getElementById("yearSel");
@@ -1370,29 +1271,54 @@
             cover: "",
             bottle: ""
           }
-        ],
-        products: [
-          { id: "pr-1", name: "برفان سبورتي نايت 30 مل", code: "5825", category: "هدايا العضو الراعي", notes: "الأعضاء الجدد من 2 إلى 15 ديسمبر" },
-          { id: "pr-2", name: "شامبو ناتشرز بالثوم 615 مل", code: "1529", category: "هدايا المسار الأول", notes: "مسار 2 أعضاء خلال ديسمبر" },
-          { id: "pr-3", name: "برفان جولدن تاتش", code: "5894", category: "هدايا المسار الثاني", notes: "مسار 5 أعضاء خلال ديسمبر" },
-          { id: "pr-4", name: "اسبراي رومانس", code: "4496", category: "تنشيطات ديسمبر", notes: "فترة من 2 إلى 6 ديسمبر — 400 نقطة" },
-          { id: "pr-5", name: "سبرينج مزيل العرق بالعنبر", code: "5632", category: "تنشيطات ديسمبر", notes: "فترة من 2 إلى 6 ديسمبر — 400 نقطة" },
-          { id: "pr-6", name: "شاور تندر 2 لتر", code: "1312", category: "تنشيطات ديسمبر", notes: "فترة من 7 إلى 13 ديسمبر — 550 نقطة" },
-          { id: "pr-7", name: "برفان بينك 50 مل", code: "5896", category: "تنشيطات ديسمبر", notes: "فترة من 14 إلى 19 ديسمبر — 450 نقطة" },
-          { id: "pr-8", name: "شامبو كليوباترا 615 مل", code: "1740", category: "تنشيطات ديسمبر", notes: "فترة من 20 إلى 25 ديسمبر — 350 نقطة" }
         ]
       };
     }
 
+    /* دمج واسترجاع أي بيانات قديمة من مفاتيح سابقة تلقائياً */
     function loadDB() {
       try {
-        const raw = localStorage.getItem(DB_KEY);
-        if (!raw) {
-          const init = { "2026-12": defaultDec2026() };
-          localStorage.setItem(DB_KEY, JSON.stringify(init));
-          return init;
+        let master = {};
+        const rawMaster = localStorage.getItem(MASTER_DB_KEY);
+        if (rawMaster) {
+          master = JSON.parse(rawMaster) || {};
         }
-        return JSON.parse(raw);
+
+        LEGACY_KEYS.forEach(k => {
+          const rawOld = localStorage.getItem(k);
+          if (!rawOld) return;
+          try {
+            const oldObj = JSON.parse(rawOld);
+            if (!oldObj || typeof oldObj !== "object") return;
+            Object.keys(oldObj).forEach(periodKey => {
+              const bucket = oldObj[periodKey];
+              if (!bucket || typeof bucket !== "object") return;
+              if (!master[periodKey]) {
+                master[periodKey] = {
+                  sponsors: Array.isArray(bucket.sponsors) ? bucket.sponsors : [],
+                  activations: Array.isArray(bucket.activations) ? bucket.activations : []
+                };
+              } else {
+                const existingIds = new Set([
+                  ...(master[periodKey].sponsors || []).map(x => x.id),
+                  ...(master[periodKey].activations || []).map(x => x.id)
+                ]);
+                (bucket.sponsors || []).forEach(sp => {
+                  if (!existingIds.has(sp.id)) master[periodKey].sponsors.push(sp);
+                });
+                (bucket.activations || []).forEach(ac => {
+                  if (!existingIds.has(ac.id)) master[periodKey].activations.push(ac);
+                });
+              }
+            });
+          } catch (e) {}
+        });
+
+        if (!Object.keys(master).length) {
+          master = { "2026-12": defaultDec2026() };
+        }
+        localStorage.setItem(MASTER_DB_KEY, JSON.stringify(master));
+        return master;
       } catch (e) {
         return { "2026-12": defaultDec2026() };
       }
@@ -1400,7 +1326,7 @@
 
     function saveDB(db) {
       try {
-        localStorage.setItem(DB_KEY, JSON.stringify(db));
+        localStorage.setItem(MASTER_DB_KEY, JSON.stringify(db));
         return true;
       } catch (e) {
         return false;
@@ -1412,10 +1338,9 @@
     }
 
     function getBucket(db, k) {
-      if (!db[k]) db[k] = k === "2026-12" ? defaultDec2026() : { sponsors: [], activations: [], products: [] };
+      if (!db[k]) db[k] = k === "2026-12" ? defaultDec2026() : { sponsors: [], activations: [] };
       if (!Array.isArray(db[k].sponsors)) db[k].sponsors = [];
       if (!Array.isArray(db[k].activations)) db[k].activations = [];
-      if (!Array.isArray(db[k].products)) db[k].products = [];
       return db[k];
     }
 
@@ -1447,8 +1372,54 @@
 
     function matchesSearch(item, qNorm) {
       if (!qNorm) return true;
-      const hay = normalizeAr(`${item.program || ""} ${item.track || ""} ${item.period || ""} ${item.desc || ""} ${item.giftName || ""} ${item.code || ""} ${item.name || ""} ${item.category || ""} ${item.notes || ""}`);
+      const hay = normalizeAr(`${item.program || ""} ${item.track || ""} ${item.period || ""} ${item.desc || ""} ${item.giftName || ""} ${item.code || ""}`);
       return hay.includes(qNorm);
+    }
+
+    function renderCatalogSearch(qNorm) {
+      const box = document.getElementById("catalogSearchBox");
+      if (!catalogPages.length) {
+        box.innerHTML = `<div class="empty-box">ارفع ملف الكتالوج PDF أولاً من تبويب «الكتالوج» ليتم تفعيل البحث في منتجاته.</div>`;
+        return;
+      }
+
+      if (!qNorm) {
+        box.innerHTML = `<div class="empty-box">الكتالوج جاهز (${catalogPages.length} صفحة). اكتب اسم المنتج أو الحروف أو الكود في خانة البحث بالأعلى.</div>`;
+        return;
+      }
+
+      const hits = [];
+      catalogTextPages.forEach((txt, idx) => {
+        if (normalizeAr(txt).includes(qNorm)) {
+          const snippet = txt.replace(/\s+/g, " ").trim().slice(0, 140);
+          hits.push({ pageNum: idx + 1, snippet });
+        }
+      });
+
+      if (!hits.length) {
+        box.innerHTML = `<div class="empty-box">لا توجد نتائج مطابقة في الكتالوج لبحثك.</div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="catalog-search-results">${
+        hits.map(h => `
+          <div class="catalog-hit-card">
+            <div style="flex:1;min-width:200px;">
+              <div style="font-size:14px;font-weight:900;color:var(--primary-dark);">صفحة ${h.pageNum} في الكتالوج</div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px;">${esc(h.snippet || "مطابقة داخل الصفحة")}</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="jumpToCatalogPage(${h.pageNum})">فتح الصفحة</button>
+          </div>
+        `).join("")
+      }</div>`;
+    }
+
+    function jumpToCatalogPage(pageNum) {
+      if (!catalogPages.length) return;
+      const zeroIdx = Math.max(0, Math.min(catalogPages.length - 1, pageNum - 1));
+      spreadStartIdx = zeroIdx % 2 === 0 ? zeroIdx : zeroIdx - 1;
+      switchTab("catalog");
+      renderBookSpread("flip-next");
     }
 
     function render() {
@@ -1462,78 +1433,7 @@
 
       renderProgramGroups("sponsorsBox", b.sponsors.filter(x => matchesSearch(x, qNorm)), "sponsor", SPONSOR_PROGRAMS);
       renderProgramGroups("activationsBox", b.activations.filter(x => matchesSearch(x, qNorm)), "activation", ACT_PROGRAMS);
-      renderProductsList("productsBox", b.products.filter(x => matchesSearch(x, qNorm)));
-    }
-
-    function renderProductsList(targetId, items) {
-      const el = document.getElementById(targetId);
-      if (!items.length) {
-        el.innerHTML = `<div class="empty-box">لا توجد منتجات مطابقة لبحثك.</div>`;
-        return;
-      }
-      el.innerHTML = items.map(p => `
-        <div class="product-row-card">
-          <div class="product-info">
-            <h4 class="product-name">${highlightNums(p.name)}</h4>
-            <div class="product-meta">${p.category ? `${esc(p.category)} • ` : ""}${esc(p.notes || "")}</div>
-          </div>
-          <div class="product-right">
-            ${p.code ? `<span class="code-badge" onclick="copyTextValue('${esc(p.code)}', 'الكود')">كود: ${esc(p.code)}</span>` : ""}
-            <button type="button" class="btn btn-copy" onclick="copyTextValue('${esc(`${p.name} — كود: ${p.code || ""}`)}', 'المنتج والكود')">نسخ</button>
-            <button type="button" class="btn btn-edit" onclick="openProductModal('${p.id}')">تعديل</button>
-            <button type="button" class="btn btn-del" onclick="deleteProduct('${p.id}')">حذف</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openProductModal(id = "") {
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const item = id ? b.products.find(x => x.id === id) : null;
-
-      document.getElementById("prId").value = item ? item.id : "";
-      document.getElementById("prName").value = item ? item.name : "";
-      document.getElementById("prCode").value = item ? item.code : "";
-      document.getElementById("prCategory").value = item ? (item.category || "") : "";
-      document.getElementById("prNotes").value = item ? (item.notes || "") : "";
-      document.getElementById("productModalTitle").textContent = item ? "تعديل منتج" : "إضافة منتج";
-      document.getElementById("productModal").classList.add("open");
-    }
-
-    function closeProductModal() {
-      document.getElementById("productModal").classList.remove("open");
-    }
-
-    document.getElementById("productForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const id = document.getElementById("prId").value;
-      const rec = {
-        id: id || `pr-${Date.now()}`,
-        name: document.getElementById("prName").value.trim(),
-        code: document.getElementById("prCode").value.trim(),
-        category: document.getElementById("prCategory").value.trim(),
-        notes: document.getElementById("prNotes").value.trim()
-      };
-      if (!rec.name || !rec.code) return;
-
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      b.products = id ? b.products.map(x => x.id === id ? rec : x) : [rec, ...b.products];
-      saveDB(db);
-      render();
-      closeProductModal();
-      notifyToast("تم حفظ المنتج");
-    });
-
-    function deleteProduct(id) {
-      if (!confirm("تأكيد حذف المنتج؟")) return;
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      b.products = b.products.filter(x => x.id !== id);
-      saveDB(db);
-      render();
-      notifyToast("تم حذف المنتج");
+      renderCatalogSearch(qNorm);
     }
 
     function cardHtml(item, kind) {
@@ -1571,7 +1471,7 @@
     function renderProgramGroups(targetId, list, kind, groups) {
       const el = document.getElementById(targetId);
       if (!list.length) {
-        el.innerHTML = `<div class="empty-box">لا توجد بيانات مطابقة في هذه الفترة.</div>`;
+        el.innerHTML = `<div class="empty-box">لا توجد بيانات مسجلة في هذه الفترة.</div>`;
         return;
       }
       let out = "";
@@ -1596,8 +1496,7 @@
       const payload = {
         app: "MY WAY",
         exportedAt: new Date().toISOString(),
-        data: loadDB(),
-        profile: getProfile()
+        data: loadDB()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1618,15 +1517,13 @@
           const parsed = JSON.parse(ev.target.result);
           if (parsed && parsed.data) {
             saveDB(parsed.data);
+            render();
+            notifyToast("تمت استعادة النسخة الاحتياطية");
+          } else {
+            alert("ملف النسخة الاحتياطية غير صالح.");
           }
-          if (parsed && parsed.profile) {
-            localStorage.setItem(PROFILE_KEY, JSON.stringify(parsed.profile));
-            applyProfileToUI();
-          }
-          render();
-          notifyToast("تمت استعادة النسخة الاحتياطية");
         } catch (e) {
-          alert("ملف النسخة الاحتياطية غير صالح.");
+          alert("تعذر قراءة ملف النسخة الاحتياطية.");
         }
       };
       r.readAsText(f);
@@ -1740,14 +1637,14 @@
       win.document.close();
     }
 
-    /* معالجة الكتالوج PDF إلى عرض 3D متحرك */
+    /* معالجة الكتالوج PDF واستخراج النصوص والصفحات لعرضها صفحتين جنب بعض */
     document.getElementById("catalogPdfInput").addEventListener("change", async function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
 
       storedPdfName = file.name || "myway-catalog.pdf";
       const statusEl = document.getElementById("catalogStatus");
-      statusEl.textContent = "جاري تجهيز الكتالوج وعرضه المتحرك...";
+      statusEl.textContent = "جاري تجهيز الكتالوج وصفحاته...";
 
       const fileReader = new FileReader();
       fileReader.onload = async function (ev) {
@@ -1765,63 +1662,102 @@
 
             const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
             const pages = [];
+            const texts = [];
+
             for (let p = 1; p <= pdfDoc.numPages; p++) {
               const page = await pdfDoc.getPage(p);
-              const viewport = page.getViewport({ scale: 1.3 });
+              const viewport = page.getViewport({ scale: 1.25 });
               const canvas = document.createElement("canvas");
               canvas.width = viewport.width;
               canvas.height = viewport.height;
               const ctx = canvas.getContext("2d");
               await page.render({ canvasContext: ctx, viewport }).promise;
               pages.push(canvas.toDataURL("image/jpeg", 0.8));
+
+              try {
+                const tc = await page.getTextContent();
+                const pageStr = (tc.items || []).map(it => it.str || "").join(" ");
+                texts.push(pageStr);
+              } catch (e) {
+                texts.push("");
+              }
             }
+
             catalogPages = pages;
-            catalogIdx = 0;
+            catalogTextPages = texts;
+            spreadStartIdx = 0;
+            catalogZoom = 1;
+
             document.getElementById("catalogFileTitle").textContent = storedPdfName;
             document.getElementById("catalogViewerWrap").style.display = "block";
-            statusEl.textContent = `تم تحويل ${pages.length} صفحة بنجاح.`;
-            showCatalogPage(0);
+            statusEl.textContent = `تم تجهيز ${pages.length} صفحة؛ البحث في منتجات الكتالوج متاح الآن.`;
+            renderBookSpread();
+            renderCatalogSearch(normalizeAr(document.getElementById("quickSearchInput").value || ""));
             return;
           } catch (err) {
-            statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة.";
+            statusEl.textContent = "تم حفظ الكتالوج؛ يمكنك تحميله مباشرة.";
           }
         } else {
-          statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة.";
+          statusEl.textContent = "تم حفظ الكتالوج؛ يمكنك تحميله مباشرة.";
         }
       };
       fileReader.readAsDataURL(file);
     });
 
-    function showCatalogPage(index) {
+    function renderBookSpread(animClass = "") {
       if (!catalogPages.length) return;
-      catalogIdx = ((index % catalogPages.length) + catalogPages.length) % catalogPages.length;
-      const pageEl = document.getElementById("catalog3dPage");
-      const imgEl = document.getElementById("catalogPageImg");
-      pageEl.classList.remove("turn-anim");
-      void pageEl.offsetWidth;
-      imgEl.src = catalogPages[catalogIdx];
-      pageEl.classList.add("turn-anim");
-      document.getElementById("catalogPageCounter").textContent = `صفحة ${catalogIdx + 1} من ${catalogPages.length}`;
-    }
+      const spreadEl = document.getElementById("bookSpread");
+      const leftImg = document.getElementById("bookLeftImg");
+      const rightImg = document.getElementById("bookRightImg");
 
-    function nextCatalogPage() {
-      showCatalogPage(catalogIdx + 1);
-    }
+      const firstPage = catalogPages[spreadStartIdx] || "";
+      const secondPage = catalogPages[spreadStartIdx + 1] || "";
 
-    function prevCatalogPage() {
-      showCatalogPage(catalogIdx - 1);
-    }
+      leftImg.src = firstPage;
+      rightImg.src = secondPage || firstPage;
+      rightImg.style.opacity = secondPage ? "1" : "0.35";
 
-    function toggleCatalogAutoPlay() {
-      const btn = document.getElementById("autoPlayCatalogBtn");
-      if (catalogAutoTimer) {
-        clearInterval(catalogAutoTimer);
-        catalogAutoTimer = null;
-        btn.textContent = "▶ تشغيل تلقائي";
-      } else {
-        btn.textContent = "⏸ إيقاف التلقائي";
-        catalogAutoTimer = setInterval(nextCatalogPage, 2400);
+      spreadEl.classList.remove("flip-next", "flip-prev");
+      if (animClass) {
+        void spreadEl.offsetWidth;
+        spreadEl.classList.add(animClass);
       }
+
+      const endPage = Math.min(catalogPages.length, spreadStartIdx + 2);
+      document.getElementById("catalogPageCounter").textContent =
+        `صفحة ${spreadStartIdx + 1}-${endPage} من ${catalogPages.length}`;
+      spreadEl.style.transform = `scale(${catalogZoom})`;
+      document.getElementById("catalogZoomLabel").textContent = `${Math.round(catalogZoom * 100)}%`;
+    }
+
+    function nextCatalogSpread() {
+      if (!catalogPages.length) return;
+      if (spreadStartIdx + 2 < catalogPages.length) {
+        spreadStartIdx += 2;
+      } else {
+        spreadStartIdx = 0;
+      }
+      renderBookSpread("flip-next");
+    }
+
+    function prevCatalogSpread() {
+      if (!catalogPages.length) return;
+      if (spreadStartIdx - 2 >= 0) {
+        spreadStartIdx -= 2;
+      } else {
+        spreadStartIdx = Math.max(0, (catalogPages.length - 1) - ((catalogPages.length - 1) % 2));
+      }
+      renderBookSpread("flip-prev");
+    }
+
+    function zoomCatalog(delta) {
+      catalogZoom = Math.max(0.75, Math.min(2.5, Number((catalogZoom + delta).toFixed(2))));
+      renderBookSpread();
+    }
+
+    function resetCatalogZoom() {
+      catalogZoom = 1;
+      renderBookSpread();
     }
 
     function downloadStoredCatalogPdf() {
@@ -2053,7 +1989,6 @@
     }
 
     initYearsRange();
-    applyProfileToUI();
     render();
   </script>
 </body>
