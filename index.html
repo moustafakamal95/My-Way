@@ -2,21 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مساعد MY WAY — ديسمبر 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد MY WAY</title>
   <style>
     :root {
       --primary: #d81b7a;
-      --primary-dark: #a8105c;
+      --primary-dark: #a60f5b;
       --primary-soft: #fdebf3;
-      --bg: #f7f8fa;
+      --bg: #f6f7fb;
       --card: #ffffff;
-      --text: #1f2430;
-      --muted: #667085;
-      --border: #e4e7ec;
-      --success: #12b76a;
+      --text: #1c2230;
+      --muted: #647087;
+      --border: #e4e8f0;
       --danger: #d92d20;
-      --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
     }
 
     * {
@@ -27,104 +26,131 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
       overflow-x: hidden;
       overflow-y: auto;
-      min-height: 100vh;
-      touch-action: manipulation;
     }
 
     body {
-      padding-bottom: 92px;
+      padding-bottom: 94px;
     }
 
     .app-header {
-      background: linear-gradient(135deg, #e91e8c 0%, #b51265 100%);
-      color: #ffffff;
-      padding: 20px 18px 22px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 6px 20px rgba(181, 18, 101, 0.25);
+      background: linear-gradient(135deg, #ec1f8f 0%, #a80e5c 100%);
+      color: #fff;
+      padding: 18px 16px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 20px rgba(168, 14, 92, 0.25);
     }
 
     .app-title {
       margin: 0 0 6px;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
-      line-height: 1.35;
     }
 
     .app-subtitle {
-      margin: 0;
+      margin: 0 0 14px;
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.5;
       opacity: 0.95;
     }
 
+    .period-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    .period-select {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 16px 14px;
+    }
+
+    .sub-group-title {
+      margin: 16px 0 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      padding-right: 8px;
+      border-right: 3px solid var(--primary);
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
-      margin: 6px 0 14px;
+      margin-bottom: 12px;
     }
 
     .section-title {
       margin: 0;
       font-size: 18px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-size: 13px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(216, 27, 122, 0.25);
+      background: var(--primary);
+      color: #fff;
     }
 
-    .btn-primary:hover {
-      background-color: var(--primary-dark);
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
     }
 
     .btn-soft {
-      background-color: var(--primary-soft);
+      background: var(--primary-soft);
       color: var(--primary-dark);
     }
 
     .btn-outline {
-      background-color: #ffffff;
+      background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
     }
 
     .btn-danger {
-      background-color: #fef3f2;
+      background: #fef3f2;
       color: var(--danger);
       border: 1px solid #fecdca;
     }
@@ -145,35 +171,44 @@
       box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
     }
 
+    .card-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
     .card-title {
       margin: 0 0 6px;
       font-size: 16px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .card-desc {
       margin: 0 0 12px;
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--muted);
       white-space: pre-line;
     }
 
-    .card-preview-box {
-      background: #fafafa;
-      border: 1px dashed #d0d5dd;
-      border-radius: 12px;
-      padding: 10px;
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
       margin-bottom: 12px;
-      text-align: center;
     }
 
-    .card-preview-img {
-      max-width: 100%;
-      max-height: 180px;
-      border-radius: 10px;
+    .media-thumb {
+      width: 100%;
+      height: 135px;
       object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       cursor: pointer;
     }
 
@@ -183,11 +218,11 @@
       gap: 8px;
     }
 
-    .empty-state {
-      background: #ffffff;
+    .empty-box {
+      background: #fff;
       border: 1px dashed var(--border);
       border-radius: 16px;
-      padding: 28px 18px;
+      padding: 24px 16px;
       text-align: center;
       color: var(--muted);
       font-size: 14px;
@@ -198,30 +233,29 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #ffffff;
+      background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding: 8px 14px 10px;
       z-index: 40;
-      box-shadow: 0 -4px 16px rgba(16, 24, 40, 0.06);
     }
 
     .nav-btn {
       border: none;
       background: transparent;
       border-radius: 14px;
-      padding: 8px 10px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
+      gap: 3px;
     }
 
     .nav-btn.active {
@@ -229,17 +263,11 @@
       color: var(--primary-dark);
     }
 
-    .nav-icon {
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    /* النوافذ المنبثقة تظهر فقط عند إضافة كلاس open */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(16, 24, 40, 0.6);
+      background: rgba(16, 24, 40, 0.62);
       z-index: 100;
       padding: 16px;
       overflow-y: auto;
@@ -252,13 +280,12 @@
     }
 
     .modal-box {
-      background: #ffffff;
+      background: #fff;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
-      position: relative;
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -279,19 +306,19 @@
     }
 
     .close-btn {
-      background: #f2f4f7;
-      color: var(--text);
-      border: none;
       width: 34px;
       height: 34px;
       border-radius: 50%;
+      border: none;
+      background: #f2f4f7;
+      color: var(--text);
       font-size: 18px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .form-group {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .form-label {
@@ -299,11 +326,9 @@
       margin-bottom: 6px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--text);
     }
 
-    .form-input,
-    .form-textarea {
+    .form-input, .form-textarea, .form-select {
       width: 100%;
       border: 1px solid #d0d5dd;
       border-radius: 12px;
@@ -311,11 +336,11 @@
       font-size: 14px;
       font-family: inherit;
       color: var(--text);
-      background: #ffffff;
+      background: #fff;
     }
 
     .form-textarea {
-      min-height: 95px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -323,32 +348,19 @@
       background: linear-gradient(160deg, #fff5fa 0%, #f3f7ff 100%);
       border: 1px solid #f5d0e3;
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 16px 14px;
       text-align: center;
     }
 
-    .gift-emoji {
-      font-size: 46px;
-      display: inline-block;
-      margin-bottom: 8px;
-      animation: bounceGift 1.5s infinite ease-in-out;
-    }
-
-    @keyframes bounceGift {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
     .typewriter-box {
-      background: #ffffff;
+      background: #fff;
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       margin-top: 12px;
       text-align: right;
       font-size: 14px;
       line-height: 1.7;
-      color: var(--text);
-      border: 1px solid var(--border);
       min-height: 76px;
       white-space: pre-line;
     }
@@ -367,35 +379,60 @@
   <canvas id="confettiCanvas"></canvas>
 
   <header class="app-header">
-    <h1 class="app-title">مساعد MY WAY — ديسمبر 2026</h1>
-    <p class="app-subtitle">اضغط على الصورة لعرضها كاملة، أو على «مشاهدة الهدية» للعرض المتحرك والاحتفال</p>
+    <h1 id="headerTitle" class="app-title">مساعد MY WAY — ديسمبر 2026</h1>
+    <p class="app-subtitle">اختر السنة والشهر للتنقل بين الأرشيف، واضغط «مشاهدة الهدية» للاحتفال وعرض التفاصيل</p>
+
+    <div class="period-bar">
+      <select id="yearSelect" class="period-select" aria-label="اختر السنة" onchange="onPeriodChange()">
+        <option value="2025">2025</option>
+        <option value="2026" selected>2026</option>
+        <option value="2027">2027</option>
+      </select>
+
+      <select id="monthSelect" class="period-select" aria-label="اختر الشهر" onchange="onPeriodChange()">
+        <option value="01">يناير</option>
+        <option value="02">فبراير</option>
+        <option value="03">مارس</option>
+        <option value="04">أبريل</option>
+        <option value="05">مايو</option>
+        <option value="06">يونيو</option>
+        <option value="07">يوليو</option>
+        <option value="08">أغسطس</option>
+        <option value="09">سبتمبر</option>
+        <option value="10">أكتوبر</option>
+        <option value="11">نوفمبر</option>
+        <option value="12" selected>ديسمبر</option>
+      </select>
+
+      <button type="button" class="btn btn-light btn-sm" onclick="addNewYear()">+ سنة</button>
+    </div>
   </header>
 
   <main class="container">
-    <section id="tab-sponsors" class="tab-content">
+    <section id="tab-sponsors">
       <div class="section-head">
-        <h2 class="section-title">🎁 برامج العضو الراعي</h2>
-        <button type="button" class="btn btn-primary" onclick="openFormModal('offer')">+ إضافة برنامج راعي</button>
+        <h2 class="section-title">🎁 العضو الراعي وعرض سبورتي</h2>
+        <button type="button" class="btn btn-primary" onclick="openFormModal('offer')">+ إضافة عرض / برنامج</button>
       </div>
       <div id="sponsorsList"></div>
     </section>
 
-    <section id="tab-activations" class="tab-content" style="display: none;">
+    <section id="tab-activations" style="display: none;">
       <div class="section-head">
-        <h2 class="section-title">🎯 التنشيطات</h2>
-        <button type="button" class="btn btn-primary" onclick="openFormModal('activation')">+ إضافة تنشيط</button>
+        <h2 class="section-title">🎯 التنشيطات (4 فترات)</h2>
+        <button type="button" class="btn btn-primary" onclick="openFormModal('activation')">+ إضافة فترة تنشيط</button>
       </div>
       <div id="activationsList"></div>
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <nav class="bottom-nav">
     <button type="button" id="nav-sponsors" class="nav-btn active" onclick="switchTab('sponsors')">
-      <span class="nav-icon">🎁</span>
+      <span>🎁</span>
       <span>العضو الراعي</span>
     </button>
     <button type="button" id="nav-activations" class="nav-btn" onclick="switchTab('activations')">
-      <span class="nav-icon">🎯</span>
+      <span>🎯</span>
       <span>التنشيطات</span>
     </button>
   </nav>
@@ -405,28 +442,43 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3 id="formModalTitle" class="modal-title">إضافة عنصر</h3>
-        <button type="button" class="close-btn" onclick="closeModal('formModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="close-btn" onclick="closeModal('formModal')">×</button>
       </div>
       <form id="itemForm">
         <input type="hidden" id="itemId" />
         <input type="hidden" id="itemType" />
 
         <div class="form-group">
-          <label class="form-label" for="itemTitle">العنوان</label>
-          <input type="text" id="itemTitle" class="form-input" required placeholder="مثال: برنامج العضو الراعي للأعضاء الجدد" />
+          <label class="form-label" for="itemCategory">التصنيف / القسم</label>
+          <select id="itemCategory" class="form-select"></select>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="itemDesc">التفاصيل والهدية</label>
-          <textarea id="itemDesc" class="form-textarea" required placeholder="اكتب شروط البرنامج أو تفاصيل الهدية والرسالة الاحتفالية..."></textarea>
+          <label class="form-label" for="itemTitle">العنوان والهدية</label>
+          <input type="text" id="itemTitle" class="form-input" required placeholder="اكتب العنوان أو اسم الهدية..." />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="itemImageInput">صورة اختيارية من الجهاز</label>
-          <input type="file" id="itemImageInput" class="form-input" accept="image/*" />
+          <label class="form-label" for="itemDesc">الشروط والتفاصيل</label>
+          <textarea id="itemDesc" class="form-textarea" required placeholder="اكتب النقاط المطلوبة، الفترة، والشروط..."></textarea>
         </div>
 
-        <div class="card-actions" style="justify-content: flex-end; margin-top: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="posterInput">صورة البوستر (اختياري)</label>
+          <input type="file" id="posterInput" class="form-input" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="productInput">صورة الهدية / المنتج (اختياري)</label>
+          <input type="file" id="productInput" class="form-input" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="videoInput">فيديو العرض (اختياري)</label>
+          <input type="file" id="videoInput" class="form-input" accept="video/*" />
+        </div>
+
+        <div class="card-actions" style="justify-content: flex-end; margin-top: 14px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('formModal')">إلغاء</button>
           <button type="submit" class="btn btn-primary">حفظ</button>
         </div>
@@ -434,112 +486,204 @@
     </div>
   </div>
 
-  <!-- نافذة مشاهدة الهدية والاحتفال -->
+  <!-- نافذة مشاهدة الهدية -->
   <div id="giftModal" class="modal-backdrop" onclick="backdropClose(event, 'giftModal')">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3 id="giftModalTitle" class="modal-title">🎉 عرض الهدية</h3>
-        <button type="button" class="close-btn" onclick="closeModal('giftModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="close-btn" onclick="closeModal('giftModal')">×</button>
       </div>
       <div class="gift-stage">
-        <div class="gift-emoji">🎁</div>
-        <div id="giftPreviewWrap"></div>
+        <div style="font-size: 42px;">🎁</div>
+        <div id="giftMediaWrap"></div>
         <div id="typewriterText" class="typewriter-box"></div>
         <div class="card-actions" style="justify-content: center; margin-top: 14px;">
-          <button type="button" class="btn btn-primary" onclick="launchConfetti()">🎊 احتفال مرة أخرى</button>
+          <button type="button" class="btn btn-primary" onclick="launchConfetti()">🎊 احتفال</button>
           <button type="button" class="btn btn-outline" onclick="closeModal('giftModal')">إغلاق</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة عرض الصورة كاملة -->
+  <!-- نافذة الصورة كاملة -->
   <div id="imageModal" class="modal-backdrop" onclick="backdropClose(event, 'imageModal')">
     <div class="modal-box" style="text-align: center;" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3 id="imageModalTitle" class="modal-title">عرض الصورة</h3>
-        <button type="button" class="close-btn" onclick="closeModal('imageModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="close-btn" onclick="closeModal('imageModal')">×</button>
       </div>
-      <img id="fullPreviewImage" src="" alt="معاينة" style="max-width: 100%; border-radius: 12px;" />
+      <img id="fullImagePreview" src="" alt="معاينة" style="max-width: 100%; border-radius: 12px;" />
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "myway_dec_2026_data_v1";
-    let currentTab = "sponsors";
-    let pendingImageData = "";
-    let typewriterTimer = null;
-
-    const defaultData = {
-      offers: [
-        {
-          id: "sponsor-1",
-          title: "1. برنامج العضو الراعي للأعضاء الجدد",
-          desc: "مبروك انضمامك لفريق ماي واي! استمتع بهدايا العضو الراعي المميزة عند تحقيق نقاط العضوية الجديدة خلال شهر ديسمبر.",
-          image: ""
-        },
-        {
-          id: "sponsor-2",
-          title: "2. برنامج العضو الراعي (مسار 2 أعضاء / مسار 5 أعضاء)",
-          desc: "اختر مسارك المفضل (مسار 2 أعضاء أو مسار 5 أعضاء) واحصل على هدايا مضاعفة ومكافآت إضافية مع كل عضو جديد ينضم معك.",
-          image: ""
-        }
-      ],
-      activations: [
-        {
-          id: "act-1",
-          title: "تنشيط نقاط الشهر — ديسمبر 2026",
-          desc: "حقق نقاط التنشيط الشهرية وافتح هدية العرض الخاصة مع احتفال الكونفيتي الفوري.",
-          image: ""
-        }
-      ]
+    const DB_KEY = "myway_timeline_dec2026_v2";
+    const MONTH_NAMES = {
+      "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
+      "05": "مايو", "06": "يونيو", "07": "يوليو", "08": "أغسطس",
+      "09": "سبتمبر", "10": "أكتوبر", "11": "نوفمبر", "12": "ديسمبر"
     };
+
+    const OFFER_CATEGORIES = [
+      "عرض سبورتي (للمنضمين نوفمبر وديسمبر)",
+      "برنامج العضو الراعي — الجزء الأول (2 أعضاء جدد)",
+      "برنامج العضو الراعي — الجزء الثاني (5 أعضاء جدد)"
+    ];
+
+    const ACTIVATION_CATEGORIES = [
+      "الفترة الأولى: من 2 إلى 6 ديسمبر",
+      "الفترة الثانية: من 7 إلى 13 ديسمبر",
+      "الفترة الثالثة: من 14 إلى 19 ديسمبر",
+      "الفترة الرابعة: من 20 إلى 25 ديسمبر"
+    ];
+
+    let currentTab = "sponsors";
+    let tempMedia = { poster: "", product: "", video: "" };
+    let typewriterInterval = null;
+
+    function getDec2026Seed() {
+      return {
+        offers: [
+          {
+            id: "sporty-dec-2026",
+            category: "عرض سبورتي (للمنضمين نوفمبر وديسمبر)",
+            title: "برفان سبورتي نايت 30 ml — code 5825",
+            desc: "للأعضاء الجدد المنضمين خلال نوفمبر وديسمبر:\n• 150 نقطة شخصية على الأقل\n• تسجيل عضو جديد مباشر بطلبية 150 نقطة\n• الفترة: من 2 حتى 15 ديسمبر\n• الهدية: برفان سبورتي نايت 30 ml (code 5825)\n• تواصلي مع فرعك أو قائد مجموعتك لعمل خطة بناء مجموعتك.",
+            poster: "",
+            product: "",
+            video: ""
+          },
+          {
+            id: "sponsor-part1-2members",
+            category: "برنامج العضو الراعي — الجزء الأول (2 أعضاء جدد)",
+            title: "شامبو ناتشرز بالثوم 615 ml — code 1529",
+            desc: "• 300 نقطة شخصية على الأقل خلال ديسمبر\n• تسجيل 2 أعضاء جدد مباشرين\n• كل عضو يحقق 300 نقطة على فاتورة واحدة أو تراكمي خلال شهر ديسمبر\n• الهدية: شامبو ناتشرز بالثوم 615 ml (code 1529)",
+            poster: "",
+            product: "",
+            video: ""
+          },
+          {
+            id: "sponsor-part2-5members",
+            category: "برنامج العضو الراعي — الجزء الثاني (5 أعضاء جدد)",
+            title: "برفان جولدن تاتش — code 5894",
+            desc: "• 300 نقطة شخصية على الأقل خلال ديسمبر\n• تسجيل 5 أعضاء جدد مباشرين\n• كل عضو يحقق 300 نقطة على فاتورة واحدة أو تراكمي خلال شهر ديسمبر\n• الهدية: برفان جولدن تاتش (code 5894)",
+            poster: "",
+            product: "",
+            video: ""
+          }
+        ],
+        activations: [
+          {
+            id: "act-p1-2-6",
+            category: "الفترة الأولى: من 2 إلى 6 ديسمبر",
+            title: "اسبراي رومانس + سبرينج مزيل العرق بالعنبر — code 4496 + 5632",
+            desc: "• الفترة: من 2 إلى 6 ديسمبر\n• عدد النقاط المطلوبة: 400 نقطة\n• الهدية: اسبراي رومانس + سبرينج مزيل العرق بالعنبر (code 4496 + 5632)",
+            poster: "",
+            product: "",
+            video: ""
+          },
+          {
+            id: "act-p2-7-13",
+            category: "الفترة الثانية: من 7 إلى 13 ديسمبر",
+            title: "شاور تندر 2 لتر — code 1312",
+            desc: "• الفترة: من 7 إلى 13 ديسمبر\n• عدد النقاط المطلوبة: 550 نقطة\n• الهدية: شاور تندر 2 لتر (code 1312)",
+            poster: "",
+            product: "",
+            video: ""
+          },
+          {
+            id: "act-p3-14-19",
+            category: "الفترة الثالثة: من 14 إلى 19 ديسمبر",
+            title: "برفان بينك 50 ml — code 5896",
+            desc: "• الفترة: من 14 إلى 19 ديسمبر\n• عدد النقاط المطلوبة: 450 نقطة\n• الهدية: برفان بينك 50 ml (code 5896)",
+            poster: "",
+            product: "",
+            video: ""
+          },
+          {
+            id: "act-p4-20-25",
+            category: "الفترة الرابعة: من 20 إلى 25 ديسمبر",
+            title: "شامبو كليوباترا 615 مل — code 1740",
+            desc: "• الفترة: من 20 إلى 25 ديسمبر\n• عدد النقاط المطلوبة: 350 نقطة\n• الهدية: شامبو كليوباترا 615 مل (code 1740)",
+            poster: "",
+            product: "",
+            video: ""
+          }
+        ]
+      };
+    }
 
     function loadDB() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(DB_KEY);
         if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
-          return JSON.parse(JSON.stringify(defaultData));
+          const init = { "2026-12": getDec2026Seed() };
+          localStorage.setItem(DB_KEY, JSON.stringify(init));
+          return init;
         }
-        const parsed = JSON.parse(raw);
-        return {
-          offers: Array.isArray(parsed.offers) ? parsed.offers : [],
-          activations: Array.isArray(parsed.activations) ? parsed.activations : []
-        };
+        return JSON.parse(raw);
       } catch (e) {
-        return JSON.parse(JSON.stringify(defaultData));
+        return { "2026-12": getDec2026Seed() };
       }
     }
 
     function saveDB(db) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      } catch (e) {}
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+      } catch (e) {
+        alert("تعذر الحفظ بسبب حجم الوسائط الكبير. جرّب صورة أصغر.");
+      }
     }
 
-    function switchTab(tabName) {
-      currentTab = tabName;
-      const sponsorsSec = document.getElementById("tab-sponsors");
-      const activationsSec = document.getElementById("tab-activations");
-      const navSponsors = document.getElementById("nav-sponsors");
-      const navActivations = document.getElementById("nav-activations");
+    function getCurrentPeriodKey() {
+      const y = document.getElementById("yearSelect").value;
+      const m = document.getElementById("monthSelect").value;
+      return `${y}-${m}`;
+    }
 
-      if (tabName === "sponsors") {
-        sponsorsSec.style.display = "block";
-        activationsSec.style.display = "none";
-        navSponsors.classList.add("active");
-        navActivations.classList.remove("active");
-      } else {
-        sponsorsSec.style.display = "none";
-        activationsSec.style.display = "block";
-        navActivations.classList.add("active");
-        navSponsors.classList.remove("active");
+    function ensureMonthBucket(db, key) {
+      if (!db[key]) {
+        db[key] = key === "2026-12" ? getDec2026Seed() : { offers: [], activations: [] };
       }
+      if (!Array.isArray(db[key].offers)) db[key].offers = [];
+      if (!Array.isArray(db[key].activations)) db[key].activations = [];
+      return db[key];
+    }
+
+    function addNewYear() {
+      const yearInput = prompt("أدخل السنة الجديدة (مثال: 2028):");
+      if (!yearInput) return;
+      const cleanYear = yearInput.trim();
+      if (!/^\d{4}$/.test(cleanYear)) {
+        alert("من فضلك أدخل سنة مكونة من 4 أرقام مثل 2028.");
+        return;
+      }
+      const select = document.getElementById("yearSelect");
+      const exists = Array.from(select.options).some(o => o.value === cleanYear);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = cleanYear;
+        opt.textContent = cleanYear;
+        select.appendChild(opt);
+      }
+      select.value = cleanYear;
+      onPeriodChange();
+    }
+
+    function onPeriodChange() {
+      render();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tab-sponsors").style.display = tab === "sponsors" ? "block" : "none";
+      document.getElementById("tab-activations").style.display = tab === "activations" ? "block" : "none";
+      document.getElementById("nav-sponsors").classList.toggle("active", tab === "sponsors");
+      document.getElementById("nav-activations").classList.toggle("active", tab === "activations");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -548,112 +692,161 @@
     }
 
     function render() {
+      const y = document.getElementById("yearSelect").value;
+      const m = document.getElementById("monthSelect").value;
+      const monthLabel = MONTH_NAMES[m] || m;
+      document.getElementById("headerTitle").textContent = `مساعد MY WAY — ${monthLabel} ${y}`;
+
       const db = loadDB();
-      renderList("sponsorsList", db.offers, "offer", "لا توجد برامج عضو راعي حالياً. اضغط «+ إضافة برنامج راعي» للبدء.");
-      renderList("activationsList", db.activations, "activation", "لا توجد تنشيطات حالياً. اضغط «+ إضافة تنشيط» للبدء.");
+      const bucket = ensureMonthBucket(db, `${y}-${m}`);
+
+      renderGroupedItems("sponsorsList", bucket.offers, "offer", OFFER_CATEGORIES, `لا توجد عروض عضو راعي في ${monthLabel} ${y}.`);
+      renderGroupedItems("activationsList", bucket.activations, "activation", ACTIVATION_CATEGORIES, `لا توجد فترات تنشيط مسجلة في ${monthLabel} ${y}.`);
     }
 
-    function renderList(containerId, items, type, emptyText) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
+    function renderCardHtml(item, type) {
+      const imgs = [];
+      if (item.poster) imgs.push(`<img src="${item.poster}" alt="بوستر" class="media-thumb" onclick="openImageModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.poster)}')" />`);
+      if (item.product) imgs.push(`<img src="${item.product}" alt="هدية" class="media-thumb" onclick="openImageModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.product)}')" />`);
 
-      if (!items.length) {
-        container.innerHTML = `<div class="empty-state">${escapeHtml(emptyText)}</div>`;
-        return;
-      }
-
-      container.innerHTML = items.map(item => `
+      return `
         <article class="card">
-          <h3 class="card-title">${escapeHtml(item.title)}</h3>
-          <p class="card-desc">${escapeHtml(item.desc)}</p>
-          ${item.image ? `
-            <div class="card-preview-box">
-              <img src="${item.image}" alt="${escapeHtml(item.title)}" class="card-preview-img" onclick="openImageModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.image)}')" />
-            </div>
-          ` : ""}
+          ${item.category ? `<span class="card-badge">${esc(item.category)}</span>` : ""}
+          <h3 class="card-title">${esc(item.title)}</h3>
+          <p class="card-desc">${esc(item.desc)}</p>
+          ${imgs.length ? `<div class="media-grid">${imgs.join("")}</div>` : ""}
+          ${item.video ? `<div style="margin-bottom:10px;"><video src="${item.video}" controls style="width:100%;max-height:200px;border-radius:12px;"></video></div>` : ""}
           <div class="card-actions">
             <button type="button" class="btn btn-soft btn-sm" onclick="openGiftModal('${item.id}', '${type}')">🎁 مشاهدة الهدية</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="openFormModal('${type}', '${item.id}')">تعديل</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}', '${type}')">حذف</button>
           </div>
         </article>
-      `).join("");
+      `;
     }
 
-    function openModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (modal) modal.classList.add("open");
+    function renderGroupedItems(targetId, list, type, categories, emptyMsg) {
+      const el = document.getElementById(targetId);
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-box">${esc(emptyMsg)}</div>`;
+        return;
+      }
+
+      let html = "";
+      const usedIds = new Set();
+
+      categories.forEach(cat => {
+        const matched = list.filter(item => item.category === cat);
+        if (matched.length) {
+          html += `<h3 class="sub-group-title">${esc(cat)}</h3>`;
+          matched.forEach(item => {
+            usedIds.add(item.id);
+            html += renderCardHtml(item, type);
+          });
+        }
+      });
+
+      const others = list.filter(item => !usedIds.has(item.id));
+      if (others.length) {
+        html += `<h3 class="sub-group-title">عروض إضافية</h3>`;
+        others.forEach(item => {
+          html += renderCardHtml(item, type);
+        });
+      }
+
+      el.innerHTML = html;
     }
 
-    function closeModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (modal) modal.classList.remove("open");
-      if (modalId === "giftModal" && typewriterTimer) {
-        clearInterval(typewriterTimer);
-        typewriterTimer = null;
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "giftModal" && typewriterInterval) {
+        clearInterval(typewriterInterval);
+        typewriterInterval = null;
       }
     }
 
-    function backdropClose(event, modalId) {
-      if (event.target && event.target.id === modalId) {
-        closeModal(modalId);
-      }
+    function backdropClose(e, id) {
+      if (e.target && e.target.id === id) closeModal(id);
     }
 
-    function openFormModal(type, itemId = "") {
+    function readFileAsDataURL(inputEl, callback) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => callback(ev.target.result || "");
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("posterInput").addEventListener("change", e => readFileAsDataURL(e.target, v => tempMedia.poster = v));
+    document.getElementById("productInput").addEventListener("change", e => readFileAsDataURL(e.target, v => tempMedia.product = v));
+    document.getElementById("videoInput").addEventListener("change", e => readFileAsDataURL(e.target, v => tempMedia.video = v));
+
+    function populateCategories(type, selectedValue) {
+      const select = document.getElementById("itemCategory");
+      const cats = type === "offer" ? OFFER_CATEGORIES : ACTIVATION_CATEGORIES;
+      select.innerHTML = cats.map(c => `<option value="${esc(c)}" ${c === selectedValue ? "selected" : ""}>${esc(c)}</option>`).join("");
+    }
+
+    function openFormModal(type, id = "") {
       const db = loadDB();
-      const list = type === "offer" ? db.offers : db.activations;
-      const existing = itemId ? list.find(x => x.id === itemId) : null;
+      const bucket = ensureMonthBucket(db, getCurrentPeriodKey());
+      const list = type === "offer" ? bucket.offers : bucket.activations;
+      const item = id ? list.find(x => x.id === id) : null;
+      const defaultCat = type === "offer" ? OFFER_CATEGORIES[0] : ACTIVATION_CATEGORIES[0];
 
       document.getElementById("itemType").value = type;
-      document.getElementById("itemId").value = existing ? existing.id : "";
-      document.getElementById("itemTitle").value = existing ? existing.title : "";
-      document.getElementById("itemDesc").value = existing ? existing.desc : "";
-      document.getElementById("itemImageInput").value = "";
-      pendingImageData = existing ? (existing.image || "") : "";
+      document.getElementById("itemId").value = item ? item.id : "";
+      populateCategories(type, item ? (item.category || defaultCat) : defaultCat);
+      document.getElementById("itemTitle").value = item ? item.title : "";
+      document.getElementById("itemDesc").value = item ? item.desc : "";
+      document.getElementById("posterInput").value = "";
+      document.getElementById("productInput").value = "";
+      document.getElementById("videoInput").value = "";
 
-      document.getElementById("formModalTitle").textContent = existing
-        ? (type === "offer" ? "تعديل برنامج راعي" : "تعديل تنشيط")
-        : (type === "offer" ? "إضافة برنامج راعي" : "إضافة تنشيط");
+      tempMedia = {
+        poster: item ? (item.poster || "") : "",
+        product: item ? (item.product || "") : "",
+        video: item ? (item.video || "") : ""
+      };
+
+      document.getElementById("formModalTitle").textContent = item
+        ? (type === "offer" ? "تعديل عرض / برنامج" : "تعديل فترة تنشيط")
+        : (type === "offer" ? "إضافة عرض / برنامج" : "إضافة فترة تنشيط");
 
       openModal("formModal");
     }
-
-    document.getElementById("itemImageInput").addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        pendingImageData = ev.target.result || "";
-      };
-      reader.readAsDataURL(file);
-    });
 
     document.getElementById("itemForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const type = document.getElementById("itemType").value;
       const id = document.getElementById("itemId").value;
+      const category = document.getElementById("itemCategory").value;
       const title = document.getElementById("itemTitle").value.trim();
       const desc = document.getElementById("itemDesc").value.trim();
       if (!title || !desc) return;
 
       const db = loadDB();
-      const key = type === "offer" ? "offers" : "activations";
+      const bucket = ensureMonthBucket(db, getCurrentPeriodKey());
+      const prop = type === "offer" ? "offers" : "activations";
+
+      const payload = {
+        id: id || `${type}-${Date.now()}`,
+        category,
+        title,
+        desc,
+        poster: tempMedia.poster,
+        product: tempMedia.product,
+        video: tempMedia.video
+      };
 
       if (id) {
-        db[key] = db[key].map(item => item.id === id ? {
-          ...item,
-          title,
-          desc,
-          image: pendingImageData
-        } : item);
+        bucket[prop] = bucket[prop].map(x => x.id === id ? payload : x);
       } else {
-        db[key].unshift({
-          id: type + "-" + Date.now(),
-          title,
-          desc,
-          image: pendingImageData
-        });
+        bucket[prop].unshift(payload);
       }
 
       saveDB(db);
@@ -664,42 +857,45 @@
     function deleteItem(id, type) {
       if (!confirm("هل أنت متأكد من الحذف؟")) return;
       const db = loadDB();
-      const key = type === "offer" ? "offers" : "activations";
-      db[key] = db[key].filter(item => item.id !== id);
+      const bucket = ensureMonthBucket(db, getCurrentPeriodKey());
+      const prop = type === "offer" ? "offers" : "activations";
+      bucket[prop] = bucket[prop].filter(x => x.id !== id);
       saveDB(db);
       render();
     }
 
-    function openImageModal(encodedTitle, encodedImg) {
-      document.getElementById("imageModalTitle").textContent = decodeURIComponent(encodedTitle);
-      document.getElementById("fullPreviewImage").src = decodeURIComponent(encodedImg);
+    function openImageModal(encTitle, encSrc) {
+      document.getElementById("imageModalTitle").textContent = decodeURIComponent(encTitle);
+      document.getElementById("fullImagePreview").src = decodeURIComponent(encSrc);
       openModal("imageModal");
     }
 
     function openGiftModal(id, type) {
       const db = loadDB();
-      const list = type === "offer" ? db.offers : db.activations;
+      const bucket = ensureMonthBucket(db, getCurrentPeriodKey());
+      const list = type === "offer" ? bucket.offers : bucket.activations;
       const item = list.find(x => x.id === id);
       if (!item) return;
 
       document.getElementById("giftModalTitle").textContent = "🎉 " + item.title;
-      const previewWrap = document.getElementById("giftPreviewWrap");
-      previewWrap.innerHTML = item.image
-        ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" style="max-width:100%;max-height:170px;border-radius:12px;margin-bottom:8px;" />`
+      const mediaWrap = document.getElementById("giftMediaWrap");
+      const imgSrc = item.product || item.poster || "";
+      mediaWrap.innerHTML = imgSrc
+        ? `<img src="${imgSrc}" alt="${esc(item.title)}" style="max-width:100%;max-height:175px;border-radius:12px;margin-top:8px;" />`
         : "";
 
-      const fullMessage = `${item.title}\n\n${item.desc}`;
-      const target = document.getElementById("typewriterText");
-      target.textContent = "";
+      const fullText = `${item.category ? item.category + "\n" : ""}${item.title}\n\n${item.desc}`;
+      const box = document.getElementById("typewriterText");
+      box.textContent = "";
 
-      if (typewriterTimer) clearInterval(typewriterTimer);
-      let idx = 0;
-      typewriterTimer = setInterval(() => {
-        target.textContent += fullMessage.charAt(idx);
-        idx++;
-        if (idx >= fullMessage.length) {
-          clearInterval(typewriterTimer);
-          typewriterTimer = null;
+      if (typewriterInterval) clearInterval(typewriterInterval);
+      let i = 0;
+      typewriterInterval = setInterval(() => {
+        box.textContent += fullText.charAt(i);
+        i++;
+        if (i >= fullText.length) {
+          clearInterval(typewriterInterval);
+          typewriterInterval = null;
         }
       }, 22);
 
@@ -715,40 +911,40 @@
       canvas.height = window.innerHeight;
 
       const colors = ["#e91e8c", "#ff9800", "#4caf50", "#2196f3", "#ffeb3b", "#9c27b0"];
-      const pieces = Array.from({ length: 75 }, () => ({
+      const bits = Array.from({ length: 70 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * -canvas.height,
         w: 6 + Math.random() * 6,
         h: 4 + Math.random() * 5,
-        vy: 2.5 + Math.random() * 4,
+        vy: 2.5 + Math.random() * 3.8,
         vx: -1.5 + Math.random() * 3,
         rot: Math.random() * Math.PI * 2,
-        vRot: -0.1 + Math.random() * 0.2,
+        vr: -0.1 + Math.random() * 0.2,
         color: colors[Math.floor(Math.random() * colors.length)]
       }));
 
-      let frames = 0;
-      function draw() {
-        frames++;
+      let step = 0;
+      function tick() {
+        step++;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.y += p.vy;
-          p.x += p.vx;
-          p.rot += p.vRot;
+        bits.forEach(b => {
+          b.y += b.vy;
+          b.x += b.vx;
+          b.rot += b.vr;
           ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
           ctx.restore();
         });
-        if (frames < 110) {
-          requestAnimationFrame(draw);
+        if (step < 105) {
+          requestAnimationFrame(tick);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
       }
-      requestAnimationFrame(draw);
+      requestAnimationFrame(tick);
     }
 
     render();
