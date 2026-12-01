@@ -36,7 +36,7 @@ jobs:
           mkdir -p www
           cp index.html www/
           if [ -f "privacy.html" ]; then cp privacy.html www/; fi
-          if [ -f "app-fix.js" ]; then cp app-fix.js www/; fi
+          if [ -f "icon.png" ]; then cp icon.png www/; fi
 
       - name: Add Android Platform & Sync
         run: |
@@ -45,6 +45,32 @@ jobs:
           fi
           npx cap copy android
           npx cap sync android
+
+      - name: Apply App Name and Icon from icon.png
+        run: |
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">MY WAY</string>|g' android/app/src/main/res/values/strings.xml || true
+          if [ -f "icon.png" ] && command -v convert >/dev/null 2>&1; then
+            for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "android/app/src/main/res/$d"
+              case "$d" in
+                mipmap-mdpi) s=48 ;;
+                mipmap-hdpi) s=72 ;;
+                mipmap-xhdpi) s=96 ;;
+                mipmap-xxhdpi) s=144 ;;
+                mipmap-xxxhdpi) s=192 ;;
+              esac
+              convert icon.png -resize ${s}x${s}! "android/app/src/main/res/$d/ic_launcher.png"
+              convert icon.png -resize ${s}x${s}! "android/app/src/main/res/$d/ic_launcher_round.png"
+              convert icon.png -resize ${s}x${s}! "android/app/src/main/res/$d/ic_launcher_foreground.png"
+            done
+          elif [ -f "icon.png" ]; then
+            for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "android/app/src/main/res/$d"
+              cp icon.png "android/app/src/main/res/$d/ic_launcher.png"
+              cp icon.png "android/app/src/main/res/$d/ic_launcher_round.png"
+              cp icon.png "android/app/src/main/res/$d/ic_launcher_foreground.png"
+            done
+          fi
 
       - name: Build Debug APK
         run: |
