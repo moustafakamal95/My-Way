@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY WAY</title>
+  <title>MY WAY — مرجع الموظفين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -39,10 +39,10 @@
     }
 
     body {
-      padding-bottom: 112px;
+      padding-bottom: 116px;
     }
 
-    /* شاشة المقدمة التعريفية 4 ثواني */
+    /* شاشة مقدمة 4 ثواني */
     #introSplash {
       position: fixed;
       inset: 0;
@@ -78,7 +78,6 @@
       margin: 0 0 8px;
       font-size: 32px;
       font-weight: 900;
-      letter-spacing: 0.4px;
     }
 
     .splash-author {
@@ -153,6 +152,7 @@
       direction: ltr;
       unicode-bidi: isolate;
       font-size: 12.5px;
+      cursor: pointer;
     }
 
     .code-badge.amber {
@@ -179,7 +179,7 @@
 
     .brand-name {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
     }
 
@@ -190,6 +190,7 @@
       background: rgba(255, 255, 255, 0.16);
       padding: 8px;
       border-radius: 14px;
+      margin-bottom: 10px;
     }
 
     .picker-select {
@@ -201,6 +202,24 @@
       font-weight: 800;
       color: var(--text);
       background: #fff;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.96);
     }
 
     .page-wrap {
@@ -240,6 +259,45 @@
       padding: 15px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
+    }
+
+    .product-row-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .product-name {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .product-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .product-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .track-badge {
@@ -363,15 +421,15 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 9px 13px;
+      padding: 8px 11px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       text-decoration: none;
     }
 
@@ -392,6 +450,11 @@
       color: #1e3a8a;
     }
 
+    .btn-copy {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
     .btn-export {
       background: #f4f0ff;
       color: #5b21b6;
@@ -404,13 +467,13 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 580px) {
       .card-actions {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -446,7 +509,6 @@
       background: #141620;
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
       transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
 
     .flipbook-3d-page.turn-anim {
@@ -474,7 +536,7 @@
       gap: 8px;
     }
 
-    /* كارت التعريف بالمصمم وروابط التواصل */
+    /* بطاقة المصمم وروابط التواصل والنسخ الاحتياطي */
     .creator-footer-card {
       background: #fff;
       border: 1px solid var(--line);
@@ -489,7 +551,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -513,17 +575,17 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .social-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       text-decoration: none;
       border: none;
@@ -558,19 +620,19 @@
       background: #fff;
       border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 8px 10px 11px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 8px 11px;
       z-index: 40;
     }
 
     .nav-item {
       border: none;
       background: transparent;
-      border-radius: 14px;
-      padding: 7px 4px;
+      border-radius: 13px;
+      padding: 7px 2px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
@@ -707,7 +769,6 @@
       color: #ffffff;
     }
 
-    /* نوافذ التحرير والإعدادات */
     .edit-modal {
       display: none;
       position: fixed;
@@ -770,6 +831,27 @@
       min-height: 86px;
     }
 
+    .toast-msg {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141824;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -783,7 +865,7 @@
 <body>
   <!-- شاشة مقدمة 4 ثواني -->
   <div id="introSplash">
-    <div class="splash-badge">MY WAY • تجربة عرض احترافية</div>
+    <div class="splash-badge">MY WAY • مرجع الموظفين</div>
     <h1 class="splash-title">MY WAY</h1>
     <div class="splash-author">تصميم واعداد مصطفى كمال مصطفي</div>
     <p id="splashCustomText" class="splash-bio"></p>
@@ -819,6 +901,11 @@
         <option value="12" selected>ديسمبر</option>
       </select>
     </div>
+
+    <div class="search-row">
+      <input type="search" id="quickSearchInput" class="search-input" placeholder="ابحث عن أي منتج بالاسم، الحروف، أو الكود..." oninput="render()" />
+      <button type="button" class="btn btn-light" style="padding:9px 12px;" onclick="clearSearch()">مسح</button>
+    </div>
   </header>
 
   <main class="page-wrap">
@@ -840,7 +927,16 @@
       <div id="activationsBox"></div>
     </section>
 
-    <!-- 3. الكتالوج PDF ثلاثي الأبعاد والمتحرك -->
+    <!-- 3. دليل المنتجات والأكواد -->
+    <section id="sec-products" style="display:none;">
+      <div class="section-top">
+        <h2 class="section-main-title">🛍️ دليل المنتجات والأكواد</h2>
+        <button type="button" class="btn btn-primary" onclick="openProductModal()">+ إضافة منتج</button>
+      </div>
+      <div id="productsBox"></div>
+    </section>
+
+    <!-- 4. الكتالوج PDF ثلاثي الأبعاد والمتحرك -->
     <section id="sec-catalog" style="display:none;">
       <div class="section-top">
         <h2 class="section-main-title">📖 الكتالوج المتحرك (3D)</h2>
@@ -873,11 +969,18 @@
       </div>
     </section>
 
-    <!-- بطاقة المصمم وأيقونات التواصل -->
+    <!-- بطاقة المصمم وأيقونات التواصل والنسخ الاحتياطي -->
     <footer class="creator-footer-card">
       <div class="creator-top">
         <p class="creator-signature">تصميم واعداد مصطفى كمال مصطفي</p>
-        <button type="button" class="btn btn-edit" onclick="openProfileModal()">تعديل بياناتي</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-edit" onclick="exportBackupJson()">نسخة احتياطية</button>
+          <label class="btn btn-edit" style="margin:0;">
+            استعادة
+            <input type="file" accept="application/json" onchange="importBackupJson(this)" style="display:none;" />
+          </label>
+          <button type="button" class="btn btn-edit" onclick="openProfileModal()">تعديل بياناتي</button>
+        </div>
       </div>
       <p id="footerBioText" class="creator-about"></p>
       <div class="social-row">
@@ -902,11 +1005,17 @@
       <span>🎯</span>
       <span>التنشيطات</span>
     </button>
+    <button type="button" id="navProducts" class="nav-item" onclick="switchTab('products')">
+      <span>🛍️</span>
+      <span>المنتجات</span>
+    </button>
     <button type="button" id="navCatalog" class="nav-item" onclick="switchTab('catalog')">
       <span>📖</span>
       <span>الكتالوج</span>
     </button>
   </nav>
+
+  <div id="toastBox" class="toast-msg"></div>
 
   <!-- صورة كاملة -->
   <div id="imgModal" class="img-modal" onclick="closeImgModal()">
@@ -975,6 +1084,39 @@
     </div>
   </div>
 
+  <!-- إضافة / تعديل منتج في الدليل -->
+  <div id="productModal" class="edit-modal" onclick="if(event.target.id==='productModal')closeProductModal()">
+    <div class="edit-box" onclick="event.stopPropagation()">
+      <div class="edit-head">
+        <h3 id="productModalTitle" style="margin:0;font-size:16px;font-weight:900;">إضافة منتج</h3>
+        <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProductModal()">×</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="prId" />
+        <div class="field">
+          <label for="prName">اسم المنتج</label>
+          <input type="text" id="prName" required placeholder="مثال: برفان سبورتي نايت 30 مل" />
+        </div>
+        <div class="field">
+          <label for="prCode">كود المنتج</label>
+          <input type="text" id="prCode" required placeholder="مثال: 5825" />
+        </div>
+        <div class="field">
+          <label for="prCategory">التصنيف / القسم</label>
+          <input type="text" id="prCategory" placeholder="مثال: عطور / عناية / هدايا" />
+        </div>
+        <div class="field">
+          <label for="prNotes">ملاحظات للموظف</label>
+          <input type="text" id="prNotes" placeholder="مثال: هدية الأعضاء الجدد من 2 إلى 15 ديسمبر" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeProductModal()">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- نافذة تعديل بيانات المصمم والواتساب والفيسبوك -->
   <div id="profileModal" class="edit-modal" onclick="if(event.target.id==='profileModal')closeProfileModal()">
     <div class="edit-box" onclick="event.stopPropagation()">
@@ -1004,7 +1146,7 @@
   </div>
 
   <script>
-    const DB_KEY = "myway_complete_edition_2026_2060_v1";
+    const DB_KEY = "myway_staff_ref_2026_2060_v2";
     const PROFILE_KEY = "myway_creator_profile_v1";
     const MONTHS = {
       "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
@@ -1029,13 +1171,52 @@
     let catalogAutoTimer = null;
     let storedPdfDataUrl = "";
     let storedPdfName = "myway-catalog.pdf";
+    let toastTimer = null;
+
+    function normalizeAr(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .trim();
+    }
+
+    function notifyToast(msg) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function copyTextValue(txt, label) {
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => notifyToast(`تم نسخ ${label}`)).catch(() => fallbackCopy(txt, label));
+      } else {
+        fallbackCopy(txt, label);
+      }
+    }
+
+    function fallbackCopy(txt, label) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      notifyToast(`تم نسخ ${label}`);
+    }
 
     function getProfile() {
       try {
         const raw = localStorage.getItem(PROFILE_KEY);
         if (!raw) {
           return {
-            introText: "أهلاً بكم في تطبيق MY WAY\nإعداد وتنسيق العروض والهدايا والتنشيطات باحترافية.",
+            introText: "مرجع سريع ومباشر للموظفين لمتابعة المنتجات والأكواد والعروض والهدايا والتنشيطات بدقة.",
             whatsapp: "",
             facebook: "https://facebook.com"
           };
@@ -1043,7 +1224,7 @@
         return JSON.parse(raw);
       } catch (e) {
         return {
-          introText: "أهلاً بكم في تطبيق MY WAY",
+          introText: "مرجع سريع ومباشر للموظفين لمتابعة المنتجات والأكواد والعروض والهدايا والتنشيطات بدقة.",
           whatsapp: "",
           facebook: "https://facebook.com"
         };
@@ -1056,11 +1237,8 @@
       document.getElementById("footerBioText").textContent = p.introText || "";
 
       const cleanPhone = String(p.whatsapp || "").replace(/[^\d]/g, "");
-      const waEl = document.getElementById("waLinkBtn");
-      waEl.href = cleanPhone ? `https://wa.me/${cleanPhone}` : "https://wa.me/";
-
-      const fbEl = document.getElementById("fbLinkBtn");
-      fbEl.href = (p.facebook && p.facebook.trim()) ? p.facebook.trim() : "https://facebook.com";
+      document.getElementById("waLinkBtn").href = cleanPhone ? `https://wa.me/${cleanPhone}` : "https://wa.me/";
+      document.getElementById("fbLinkBtn").href = (p.facebook && p.facebook.trim()) ? p.facebook.trim() : "https://facebook.com";
     }
 
     function dismissIntro() {
@@ -1091,6 +1269,7 @@
       localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
       applyProfileToUI();
       closeProfileModal();
+      notifyToast("تم حفظ البيانات");
     });
 
     function initYearsRange() {
@@ -1191,6 +1370,16 @@
             cover: "",
             bottle: ""
           }
+        ],
+        products: [
+          { id: "pr-1", name: "برفان سبورتي نايت 30 مل", code: "5825", category: "هدايا العضو الراعي", notes: "الأعضاء الجدد من 2 إلى 15 ديسمبر" },
+          { id: "pr-2", name: "شامبو ناتشرز بالثوم 615 مل", code: "1529", category: "هدايا المسار الأول", notes: "مسار 2 أعضاء خلال ديسمبر" },
+          { id: "pr-3", name: "برفان جولدن تاتش", code: "5894", category: "هدايا المسار الثاني", notes: "مسار 5 أعضاء خلال ديسمبر" },
+          { id: "pr-4", name: "اسبراي رومانس", code: "4496", category: "تنشيطات ديسمبر", notes: "فترة من 2 إلى 6 ديسمبر — 400 نقطة" },
+          { id: "pr-5", name: "سبرينج مزيل العرق بالعنبر", code: "5632", category: "تنشيطات ديسمبر", notes: "فترة من 2 إلى 6 ديسمبر — 400 نقطة" },
+          { id: "pr-6", name: "شاور تندر 2 لتر", code: "1312", category: "تنشيطات ديسمبر", notes: "فترة من 7 إلى 13 ديسمبر — 550 نقطة" },
+          { id: "pr-7", name: "برفان بينك 50 مل", code: "5896", category: "تنشيطات ديسمبر", notes: "فترة من 14 إلى 19 ديسمبر — 450 نقطة" },
+          { id: "pr-8", name: "شامبو كليوباترا 615 مل", code: "1740", category: "تنشيطات ديسمبر", notes: "فترة من 20 إلى 25 ديسمبر — 350 نقطة" }
         ]
       };
     }
@@ -1223,21 +1412,29 @@
     }
 
     function getBucket(db, k) {
-      if (!db[k]) db[k] = k === "2026-12" ? defaultDec2026() : { sponsors: [], activations: [] };
+      if (!db[k]) db[k] = k === "2026-12" ? defaultDec2026() : { sponsors: [], activations: [], products: [] };
       if (!Array.isArray(db[k].sponsors)) db[k].sponsors = [];
       if (!Array.isArray(db[k].activations)) db[k].activations = [];
+      if (!Array.isArray(db[k].products)) db[k].products = [];
       return db[k];
     }
 
     function switchTab(tab) {
       document.getElementById("sec-sponsors").style.display = tab === "sponsors" ? "block" : "none";
       document.getElementById("sec-activations").style.display = tab === "activations" ? "block" : "none";
+      document.getElementById("sec-products").style.display = tab === "products" ? "block" : "none";
       document.getElementById("sec-catalog").style.display = tab === "catalog" ? "block" : "none";
 
       document.getElementById("navSponsors").classList.toggle("active", tab === "sponsors");
       document.getElementById("navActivations").classList.toggle("active", tab === "activations");
+      document.getElementById("navProducts").classList.toggle("active", tab === "products");
       document.getElementById("navCatalog").classList.toggle("active", tab === "catalog");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      document.getElementById("quickSearchInput").value = "";
+      render();
     }
 
     function esc(s) {
@@ -1248,20 +1445,100 @@
       return esc(str).replace(/(\b\d+(?:\s*[+\-x×/]\s*\d+)*\b)/g, '<span class="num-pill">$1</span>');
     }
 
+    function matchesSearch(item, qNorm) {
+      if (!qNorm) return true;
+      const hay = normalizeAr(`${item.program || ""} ${item.track || ""} ${item.period || ""} ${item.desc || ""} ${item.giftName || ""} ${item.code || ""} ${item.name || ""} ${item.category || ""} ${item.notes || ""}`);
+      return hay.includes(qNorm);
+    }
+
     function render() {
       const y = document.getElementById("yearSel").value;
       const m = document.getElementById("monthSel").value;
+      const qNorm = normalizeAr(document.getElementById("quickSearchInput").value || "");
       document.getElementById("periodLabel").textContent = `${MONTHS[m] || m} ${y}`;
 
       const db = loadDB();
       const b = getBucket(db, `${y}-${m}`);
 
-      renderProgramGroups("sponsorsBox", b.sponsors, "sponsor", SPONSOR_PROGRAMS);
-      renderProgramGroups("activationsBox", b.activations, "activation", ACT_PROGRAMS);
+      renderProgramGroups("sponsorsBox", b.sponsors.filter(x => matchesSearch(x, qNorm)), "sponsor", SPONSOR_PROGRAMS);
+      renderProgramGroups("activationsBox", b.activations.filter(x => matchesSearch(x, qNorm)), "activation", ACT_PROGRAMS);
+      renderProductsList("productsBox", b.products.filter(x => matchesSearch(x, qNorm)));
+    }
+
+    function renderProductsList(targetId, items) {
+      const el = document.getElementById(targetId);
+      if (!items.length) {
+        el.innerHTML = `<div class="empty-box">لا توجد منتجات مطابقة لبحثك.</div>`;
+        return;
+      }
+      el.innerHTML = items.map(p => `
+        <div class="product-row-card">
+          <div class="product-info">
+            <h4 class="product-name">${highlightNums(p.name)}</h4>
+            <div class="product-meta">${p.category ? `${esc(p.category)} • ` : ""}${esc(p.notes || "")}</div>
+          </div>
+          <div class="product-right">
+            ${p.code ? `<span class="code-badge" onclick="copyTextValue('${esc(p.code)}', 'الكود')">كود: ${esc(p.code)}</span>` : ""}
+            <button type="button" class="btn btn-copy" onclick="copyTextValue('${esc(`${p.name} — كود: ${p.code || ""}`)}', 'المنتج والكود')">نسخ</button>
+            <button type="button" class="btn btn-edit" onclick="openProductModal('${p.id}')">تعديل</button>
+            <button type="button" class="btn btn-del" onclick="deleteProduct('${p.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openProductModal(id = "") {
+      const db = loadDB();
+      const b = getBucket(db, curKey());
+      const item = id ? b.products.find(x => x.id === id) : null;
+
+      document.getElementById("prId").value = item ? item.id : "";
+      document.getElementById("prName").value = item ? item.name : "";
+      document.getElementById("prCode").value = item ? item.code : "";
+      document.getElementById("prCategory").value = item ? (item.category || "") : "";
+      document.getElementById("prNotes").value = item ? (item.notes || "") : "";
+      document.getElementById("productModalTitle").textContent = item ? "تعديل منتج" : "إضافة منتج";
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    document.getElementById("productForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = document.getElementById("prId").value;
+      const rec = {
+        id: id || `pr-${Date.now()}`,
+        name: document.getElementById("prName").value.trim(),
+        code: document.getElementById("prCode").value.trim(),
+        category: document.getElementById("prCategory").value.trim(),
+        notes: document.getElementById("prNotes").value.trim()
+      };
+      if (!rec.name || !rec.code) return;
+
+      const db = loadDB();
+      const b = getBucket(db, curKey());
+      b.products = id ? b.products.map(x => x.id === id ? rec : x) : [rec, ...b.products];
+      saveDB(db);
+      render();
+      closeProductModal();
+      notifyToast("تم حفظ المنتج");
+    });
+
+    function deleteProduct(id) {
+      if (!confirm("تأكيد حذف المنتج؟")) return;
+      const db = loadDB();
+      const b = getBucket(db, curKey());
+      b.products = b.products.filter(x => x.id !== id);
+      saveDB(db);
+      render();
+      notifyToast("تم حذف المنتج");
     }
 
     function cardHtml(item, kind) {
       const img = item.cover || item.bottle || "";
+      const copySummary = `${item.program}\n${item.period ? `الفترة: ${item.period}\n` : ""}${item.desc}\nالهدية: ${item.giftName}${item.code ? ` | كود: ${item.code}` : ""}`;
       return `
         <article class="card" id="card-${item.id}">
           ${item.track ? `<span class="track-badge ${item.isSecondTrack ? "second" : ""}">${esc(item.track)}</span>` : ""}
@@ -1278,12 +1555,13 @@
           <p class="cond-text">${highlightNums(item.desc)}</p>
           <div class="gift-summary-box">
             <span class="gift-name-txt">🎁 ${highlightNums(item.giftName)}</span>
-            ${item.code ? `<span class="code-badge ${item.isSecondTrack ? "amber" : ""}">كود: ${esc(item.code)}</span>` : ""}
+            ${item.code ? `<span class="code-badge ${item.isSecondTrack ? "amber" : ""}" onclick="copyTextValue('${esc(item.code)}', 'الكود')">كود: ${esc(item.code)}</span>` : ""}
           </div>
           <div class="card-actions">
+            <button type="button" class="btn btn-copy" onclick="copyTextValue(${JSON.stringify(copySummary)}, 'النص')">نسخ</button>
             <button type="button" class="btn btn-edit" onclick="openEditor('${kind}', '${item.id}')">تعديل</button>
-            <button type="button" class="btn btn-export" onclick="exportCardAsPng('${item.id}')">🖼 صورة</button>
-            <button type="button" class="btn btn-export" onclick="exportCardAsPdf('${item.id}', '${kind}')">📄 PDF</button>
+            <button type="button" class="btn btn-export" onclick="exportCardAsPng('${item.id}')">صورة</button>
+            <button type="button" class="btn btn-export" onclick="exportCardAsPdf('${item.id}')">PDF</button>
             <button type="button" class="btn btn-del" onclick="deleteItem('${item.id}', '${kind}')">حذف</button>
           </div>
         </article>
@@ -1293,7 +1571,7 @@
     function renderProgramGroups(targetId, list, kind, groups) {
       const el = document.getElementById(targetId);
       if (!list.length) {
-        el.innerHTML = `<div class="empty-box">لا توجد بيانات مسجلة في هذه الفترة.</div>`;
+        el.innerHTML = `<div class="empty-box">لا توجد بيانات مطابقة في هذه الفترة.</div>`;
         return;
       }
       let out = "";
@@ -1311,6 +1589,48 @@
         rest.forEach(it => { out += cardHtml(it, kind); });
       }
       el.innerHTML = out;
+    }
+
+    /* تصدير واستعادة نسخة احتياطية */
+    function exportBackupJson() {
+      const payload = {
+        app: "MY WAY",
+        exportedAt: new Date().toISOString(),
+        data: loadDB(),
+        profile: getProfile()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `myway-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      notifyToast("تم تصدير النسخة الاحتياطية");
+    }
+
+    function importBackupJson(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.data) {
+            saveDB(parsed.data);
+          }
+          if (parsed && parsed.profile) {
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(parsed.profile));
+            applyProfileToUI();
+          }
+          render();
+          notifyToast("تمت استعادة النسخة الاحتياطية");
+        } catch (e) {
+          alert("ملف النسخة الاحتياطية غير صالح.");
+        }
+      };
+      r.readAsText(f);
+      input.value = "";
     }
 
     /* تحميل الكارت كصورة PNG */
@@ -1332,7 +1652,7 @@
       ctx.fillRect(0, 0, canvas.width, 92);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 28px Cairo, Tahoma, sans-serif";
+      ctx.font = "bold 26px Cairo, Tahoma, sans-serif";
       ctx.textAlign = "right";
       ctx.fillText(`MY WAY — ${item.program}`, 725, 56);
 
@@ -1366,7 +1686,7 @@
       ctx.fillStyle = "#fdebf3";
       ctx.fillRect(36, y - 24, 688, 92);
       ctx.fillStyle = "#9c0a52";
-      ctx.font = "bold 24px Cairo, Tahoma, sans-serif";
+      ctx.font = "bold 23px Cairo, Tahoma, sans-serif";
       ctx.fillText(`الهدية: ${item.giftName}${item.code ? `  |  كود: ${item.code}` : ""}`, 700, y + 30);
 
       ctx.fillStyle = "#6b7280";
@@ -1463,7 +1783,7 @@
             showCatalogPage(0);
             return;
           } catch (err) {
-            statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة أو إعادة المحاولة.";
+            statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة.";
           }
         } else {
           statusEl.textContent = "تم حفظ ملف PDF؛ يمكنك تحميله مباشرة.";
@@ -1621,12 +1941,13 @@
       if (!saveDB(db)) {
         rec.cover = rec.cover ? rec.cover.slice(0, 180000) : "";
         if (!saveDB(db)) {
-          alert("مساحة التخزين ممتلئة؛ احذف بعض العناصر القديمة أو ارفع صورة واحدة فقط.");
+          alert("مساحة التخزين ممتلئة؛ صدّر نسخة احتياطية أو احذف بعض العناصر القديمة.");
           return;
         }
       }
       render();
       closeEditor();
+      notifyToast("تم الحفظ");
     });
 
     function deleteItem(id, kind) {
@@ -1637,6 +1958,7 @@
       b[prop] = b[prop].filter(x => x.id !== id);
       saveDB(db);
       render();
+      notifyToast("تم الحذف");
     }
 
     function openGiftStage(id, kind) {
