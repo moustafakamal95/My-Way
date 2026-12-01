@@ -36,6 +36,7 @@ jobs:
           mkdir -p www
           cp index.html www/
           if [ -f "privacy.html" ]; then cp privacy.html www/; fi
+          if [ -f "app-fix.js" ]; then cp app-fix.js www/; fi
 
       - name: Add Android Platform & Sync
         run: |
