@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --primary: #e91e63;
@@ -39,10 +38,10 @@
       color: var(--text-main);
       font-family: "Cairo", system-ui, sans-serif;
       min-height: 100vh;
-      padding-bottom: 105px;
+      padding-bottom: 110px;
     }
 
-    /* شاشة المقدمة */
+    /* شاشة الانطلاق */
     #introSplash {
       position: fixed;
       inset: 0;
@@ -204,12 +203,12 @@
     }
     .cover-img {
       width: 100%;
-      max-height: 250px;
+      max-height: 240px;
       object-fit: cover;
       display: block;
     }
     .cover-empty {
-      height: 135px;
+      height: 125px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -401,6 +400,7 @@
       line-height: 1.9;
       font-weight: 800;
       white-space: pre-line;
+      cursor: pointer;
     }
     #confettiCanvas {
       position: fixed;
@@ -450,6 +450,34 @@
       font-weight: 600;
     }
     .field textarea { min-height: 82px; }
+
+    /* معاينة الصورة المصغرة في التعديل */
+    .img-preview-box {
+      margin-top: 6px;
+      position: relative;
+      display: inline-block;
+    }
+    .img-preview-thumb {
+      max-width: 120px;
+      max-height: 90px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+    }
+    .btn-remove-img {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
 
     /* صورة كاملة */
     .img-lightbox {
@@ -509,6 +537,25 @@
       box-shadow: 0 6px 15px rgba(233, 30, 99, 0.3);
     }
     .nav-icon { font-size: 18px; }
+
+    /* التنبيهات */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -525,7 +572,7 @@
     </div>
   </div>
 
-  <!-- الهيدر بدون خانة بحث -->
+  <!-- الهيدر الرئيسي -->
   <header class="app-header">
     <div class="header-top">
       <h1 class="brand-title">MY WAY</h1>
@@ -569,27 +616,36 @@
       <div id="activationsList"></div>
     </section>
 
-    <!-- أقسام الدليل والكتالوج بانتظار الترتيب خطوة بخطوة -->
+    <!-- قسم الدليل والكتالوج جاهزين للخطوات القادمة -->
     <section id="tab-guide" style="display:none;">
       <div style="background:#fff;border-radius:20px;padding:24px;text-align:center;color:var(--text-muted);font-weight:800;">
-        قسم الدليل جاهز للترتيب في الخطوة التالية.
+        قسم الدليل الشامل جاهز للترتيب في الخطوة التالية.
       </div>
     </section>
 
     <section id="tab-catalog" style="display:none;">
       <div style="background:#fff;border-radius:20px;padding:24px;text-align:center;color:var(--text-muted);font-weight:800;">
-        قسم الكتالوج جاهز للترتيب في الخطوة التالية.
+        قسم الكتالوج التفاعلي جاهز للترتيب في الخطوة التالية.
       </div>
     </section>
 
+    <!-- الفوتر مع زر نسخ الشهر السابق وحفظ نسخة احتياطية -->
     <footer style="text-align:center;margin-top:26px;padding:18px;color:var(--text-muted);">
-      <p style="font-weight:900;color:var(--primary-dark);margin:0 0 6px;">تصميم واعداد مصطفى كمال مصطفي</p>
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+      <p style="font-weight:900;color:var(--primary-dark);margin:0 0 10px;">تصميم واعداد مصطفى كمال مصطفي</p>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="btn-action" style="background:#e0f2fe;color:#0369a1;font-size:11.5px;padding:6px 12px;border-radius:99px;" onclick="copyPreviousMonthOffers()">📋 نسخ عروض الشهر السابق</button>
+        <button type="button" class="btn-action" style="background:#f1f5f9;color:var(--text-main);font-size:11.5px;padding:6px 12px;border-radius:99px;" onclick="exportDataBackup()">💾 تصدير نسخة احتياطية</button>
+        <button type="button" class="btn-action" style="background:#f1f5f9;color:var(--text-main);font-size:11.5px;padding:6px 12px;border-radius:99px;" onclick="triggerImportData()">📂 استعادة نسخة احتياطية</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importDataBackup(event)" />
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;">
         <a href="https://wa.me/" target="_blank" style="background:#22c55e;color:#fff;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:12px;">💬 واتساب</a>
         <a href="https://facebook.com" target="_blank" style="background:#2563eb;color:#fff;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:12px;">f فيسبوك</a>
       </div>
     </footer>
   </main>
+
+  <div id="toast" class="toast"></div>
 
   <!-- عرض الصورة الكاملة -->
   <div id="imgLightbox" class="img-lightbox" onclick="closeImgLightbox()">
@@ -597,18 +653,18 @@
     <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
   </div>
 
-  <!-- شاشة العرض التوضيحي للهدية -->
+  <!-- شاشة العرض التوضيحي للهدية (3D + كونفيتي + كتابة ذكية) -->
   <div id="giftModal" class="gift-modal">
     <canvas id="confettiCanvas"></canvas>
     <button type="button" class="modal-close" onclick="closeGiftModal()">×</button>
     <div class="stage-box">
       <div id="gift3dFrame" class="gift-3d-frame"></div>
       <h3 id="stageHeading" style="margin:0 0 12px;font-size:18px;font-weight:900;"></h3>
-      <div id="stageBody" class="stage-text"></div>
+      <div id="stageBody" class="stage-text" onclick="revealFullGiftText()" title="اضغط لإظهار النص كاملاً"></div>
     </div>
   </div>
 
-  <!-- نافذة إضافة / تعديل -->
+  <!-- نافذة إضافة / تعديل مع المعاينة الفورية -->
   <div id="editorModal" class="editor-modal" onclick="if(event.target.id==='editorModal')closeEditor()">
     <div class="editor-card" onclick="event.stopPropagation()">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -631,7 +687,7 @@
           <input type="text" id="fPeriod" placeholder="مثال: شهر ديسمبر أو من 2 حتي 15 ديسمبر" />
         </div>
         <div class="field">
-          <label for="fDesc">الشروط</label>
+          <label for="fDesc">الشروط الكاملة</label>
           <textarea id="fDesc" required></textarea>
         </div>
         <div class="field">
@@ -645,10 +701,18 @@
         <div class="field">
           <label for="fCover">صورة الغلاف / العرض</label>
           <input type="file" id="fCover" accept="image/*" />
+          <div id="coverPreviewBox" class="img-preview-box" style="display:none;">
+            <img id="coverPreviewImg" class="img-preview-thumb" src="" alt="معاينة" />
+            <button type="button" class="btn-remove-img" onclick="removeDraftImage('cover')">×</button>
+          </div>
         </div>
         <div class="field">
           <label for="fGiftImg">صورة الهدية (للعرض التوضيحي المتحرك)</label>
           <input type="file" id="fGiftImg" accept="image/*" />
+          <div id="giftPreviewBox" class="img-preview-box" style="display:none;">
+            <img id="giftPreviewImg" class="img-preview-thumb" src="" alt="معاينة" />
+            <button type="button" class="btn-remove-img" onclick="removeDraftImage('giftImg')">×</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn-action" style="background:#f1f5f9;flex:0 0 auto;padding:10px 16px;" onclick="closeEditor()">إلغاء</button>
@@ -692,8 +756,16 @@
     const ACT_GROUPS = ["تنشيطات شهر ديسمبر"];
 
     let draftImgs = { cover: "", giftImg: "" };
+    let currentFullGiftText = "";
     let typeTimer = null;
     let stopConfetti = false;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
 
     function closeSplash() {
       document.getElementById("introSplash").classList.add("hide");
@@ -900,14 +972,45 @@
       reader.readAsDataURL(file);
     }
 
+    function updatePreviewDisplays() {
+      const cBox = document.getElementById("coverPreviewBox");
+      const cImg = document.getElementById("coverPreviewImg");
+      if (draftImgs.cover) {
+        cImg.src = draftImgs.cover;
+        cBox.style.display = "inline-block";
+      } else {
+        cBox.style.display = "none";
+      }
+
+      const gBox = document.getElementById("giftPreviewBox");
+      const gImg = document.getElementById("giftPreviewImg");
+      if (draftImgs.giftImg) {
+        gImg.src = draftImgs.giftImg;
+        gBox.style.display = "inline-block";
+      } else {
+        gBox.style.display = "none";
+      }
+    }
+
+    function removeDraftImage(type) {
+      if (type === "cover") {
+        draftImgs.cover = "";
+        document.getElementById("fCover").value = "";
+      } else {
+        draftImgs.giftImg = "";
+        document.getElementById("fGiftImg").value = "";
+      }
+      updatePreviewDisplays();
+    }
+
     document.getElementById("fCover").addEventListener("change", function(e) {
       const f = e.target.files && e.target.files[0];
-      if (f) readCompressedImage(f, 960, 0.78, v => { draftImgs.cover = v; });
+      if (f) readCompressedImage(f, 960, 0.78, v => { draftImgs.cover = v; updatePreviewDisplays(); });
     });
 
     document.getElementById("fGiftImg").addEventListener("change", function(e) {
       const f = e.target.files && e.target.files[0];
-      if (f) readCompressedImage(f, 760, 0.82, v => { draftImgs.giftImg = v; });
+      if (f) readCompressedImage(f, 760, 0.82, v => { draftImgs.giftImg = v; updatePreviewDisplays(); });
     });
 
     function openEditor(kind, id = "") {
@@ -932,6 +1035,7 @@
         cover: item ? (item.cover || "") : "",
         giftImg: item ? (item.giftImg || "") : ""
       };
+      updatePreviewDisplays();
 
       document.getElementById("editorTitle").textContent = item ? "تعديل" : "إضافة";
       document.getElementById("editorModal").classList.add("open");
@@ -968,16 +1072,18 @@
       saveStore(db);
       renderOffers();
       closeEditor();
+      showToast("تم الحفظ بنجاح!");
     });
 
     function removeOffer(id, kind) {
-      if (!confirm("تأكيد الحذف؟")) return;
+      if (!confirm("تأكيد حذف هذا العرض؟")) return;
       const db = loadStore();
       const bucket = getPeriodBucket(db, currentPeriodKey());
       const prop = kind === "sponsor" ? "sponsors" : "activations";
       bucket[prop] = bucket[prop].filter(x => x.id !== id);
       saveStore(db);
       renderOffers();
+      showToast("تم الحذف.");
     }
 
     function openImgLightbox(enc) {
@@ -1004,22 +1110,30 @@
         ? `<div class="gift-3d-inner"><img src="${imgSrc}" alt="${esc(item.gift)}" /></div>`
         : `<div class="gift-3d-inner" style="font-size:66px;">🎁</div>`;
 
-      const fullText = `${item.desc}\n\n🎁 الهدية: ${item.gift}${item.code ? `\n🏷️ الكود: ${item.code}` : ""}`;
+      currentFullGiftText = `${item.desc}\n\n🎁 الهدية: ${item.gift}${item.code ? `\n🏷️ الكود: ${item.code}` : ""}`;
       const bodyEl = document.getElementById("stageBody");
       bodyEl.textContent = "";
       if (typeTimer) clearInterval(typeTimer);
 
       let idx = 0;
       typeTimer = setInterval(() => {
-        bodyEl.textContent += fullText.charAt(idx);
+        bodyEl.textContent += currentFullGiftText.charAt(idx);
         idx++;
-        if (idx >= fullText.length) {
+        if (idx >= currentFullGiftText.length) {
           clearInterval(typeTimer);
           typeTimer = null;
         }
-      }, 26);
+      }, 24);
 
       startGiftConfetti();
+    }
+
+    function revealFullGiftText() {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+      document.getElementById("stageBody").textContent = currentFullGiftText;
     }
 
     function closeGiftModal() {
@@ -1075,6 +1189,67 @@
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
+    }
+
+    // نسخ عروض الشهر السابق
+    function copyPreviousMonthOffers() {
+      const curYear = parseInt(document.getElementById("yearSelect").value, 10);
+      const curMonth = parseInt(document.getElementById("monthSelect").value, 10);
+
+      let prevM = curMonth - 1;
+      let prevY = curYear;
+      if (prevM < 1) { prevM = 12; prevY -= 1; }
+      const prevKey = `${prevY}-${String(prevM).padStart(2, '0')}`;
+
+      const db = loadStore();
+      const prevBucket = db[prevKey];
+      if (!prevBucket || (!prevBucket.sponsors.length && !prevBucket.activations.length)) {
+        showToast("لا توجد عروض في الشهر السابق لنسخها!");
+        return;
+      }
+
+      if (!confirm(`هل تريد نسخ عروض (${MONTHS[String(prevM).padStart(2, '0')]} ${prevY}) إلى الشهر الحالي؟`)) return;
+
+      const curKey = currentPeriodKey();
+      db[curKey] = JSON.parse(JSON.stringify(prevBucket));
+      saveStore(db);
+      renderOffers();
+      showToast("تم نسخ عروض الشهر السابق بنجاح!");
+    }
+
+    // تصدير واستعادة البيانات (JSON)
+    function exportDataBackup() {
+      const db = loadStore();
+      const str = JSON.stringify(db, null, 2);
+      const blob = new Blob([str], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MYWAY_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast("تم تصدير النسخة الاحتياطية.");
+    }
+
+    function triggerImportData() {
+      document.getElementById("importFileInput").click();
+    }
+
+    function importDataBackup(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed === "object") {
+            saveStore(parsed);
+            renderOffers();
+            showToast("تم استعادة النسخة الاحتياطية بنجاح!");
+          }
+        } catch (err) {
+          alert("ملف غير صالح.");
+        }
+      };
+      reader.readAsText(file);
     }
 
     renderOffers();
