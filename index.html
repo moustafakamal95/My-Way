@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY WAY</title>
+  <title>MY WAY — مرجع الموظفين الشامل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -39,7 +39,7 @@
     }
 
     body {
-      padding-bottom: 116px;
+      padding-bottom: 120px;
     }
 
     /* شاشة مقدمة 4 ثواني */
@@ -223,7 +223,7 @@
     }
 
     .page-wrap {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 16px 14px;
     }
@@ -438,6 +438,92 @@
       }
     }
 
+    /* تنسيقات الجداول الخاصة بالدليل الشامل */
+    .data-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .data-card-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+
+    .custom-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 12.5px;
+      min-width: 480px;
+    }
+
+    .custom-table th {
+      background: #fce4ec;
+      color: #880e4f;
+      font-weight: 900;
+      padding: 9px 11px;
+      border: 1px solid #f8bbd0;
+      white-space: nowrap;
+    }
+
+    .custom-table td {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .custom-table tr:nth-child(even) {
+      background: #fafafd;
+    }
+
+    .custom-table tr:hover {
+      background: #f5f5fc;
+    }
+
+    .sub-tabs-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     /* قسم الكتالوج صفحتين جنب بعض مثل الكتاب + تكبير وتصغير */
     .catalog-upload-panel {
       background: linear-gradient(145deg, #ffffff 0%, #fff6fb 100%);
@@ -626,7 +712,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      padding: 8px 8px 11px;
+      padding: 8px 6px 11px;
       z-index: 40;
     }
 
@@ -636,7 +722,7 @@
       border-radius: 13px;
       padding: 7px 2px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
@@ -651,7 +737,6 @@
       color: var(--primary);
     }
 
-    /* صورة كاملة */
     .img-modal {
       display: none;
       position: fixed;
@@ -673,7 +758,6 @@
       border-radius: 16px;
     }
 
-    /* شاشة عرض الهدية 3D والكونفيتي على خلفية سوداء بدون كلمة المشهد */
     .gift-stage-modal {
       display: none;
       position: fixed;
@@ -869,10 +953,10 @@
 <body>
   <!-- شاشة مقدمة 4 ثواني -->
   <div id="introSplash">
-    <div class="splash-badge">MY WAY • مرجع الموظفين</div>
+    <div class="splash-badge">MY WAY • مرجع الموظفين الشامل</div>
     <h1 class="splash-title">MY WAY</h1>
     <div class="splash-author">تصميم واعداد مصطفى كمال مصطفي</div>
-    <p id="splashCustomText" class="splash-bio">مرجع سريع ومباشر للموظفين لمتابعة العروض والهدايا والتنشيطات والكتالوج بدقة.</p>
+    <p id="splashCustomText" class="splash-bio">مرجع سريع ومباشر للموظفين لمتابعة العروض، الهدايا، التنشيطات، الكتالوج، والمناطق والأرقام والمستويات.</p>
     <div class="splash-bar-wrap">
       <div class="splash-bar-fill"></div>
     </div>
@@ -904,7 +988,7 @@
     </div>
 
     <div class="search-row">
-      <input type="search" id="quickSearchInput" class="search-input" placeholder="ابحث بالاسم أو الحروف أو الكود..." oninput="render()" />
+      <input type="search" id="quickSearchInput" class="search-input" placeholder="ابحث بالاسم، الكود، المنطقة، أو الفرع..." oninput="render()" />
       <button type="button" class="btn btn-light" style="padding:9px 12px;" onclick="clearSearch()">مسح</button>
     </div>
   </header>
@@ -928,13 +1012,21 @@
       <div id="activationsBox"></div>
     </section>
 
-    <!-- 3. البحث في منتجات الكتالوج (يعمل بعد تحميل الكتالوج) -->
-    <section id="sec-products" style="display:none;">
+    <!-- 3. دليل البيانات المرجعي (المناطق والأرقام والمستويات ورقم الفرع) -->
+    <section id="sec-reference-guide" style="display:none;">
       <div class="section-top">
-        <h2 class="section-main-title">🔍 بحث منتجات الكتالوج</h2>
-        <button type="button" class="btn btn-primary" onclick="switchTab('catalog')">رفع / عرض الكتالوج</button>
+        <h2 class="section-main-title">📋 دليل البيانات الشامل</h2>
       </div>
-      <div id="catalogSearchBox"></div>
+
+      <div class="sub-tabs-row">
+        <button type="button" class="sub-tab-btn active" onclick="switchRefSubTab('all', this)">الكل</button>
+        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('regions', this)">المناطق وخطوط السير</button>
+        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('levels', this)">كشف المستويات</button>
+        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('contacts', this)">أرقام الفرع والشحن</button>
+        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('branches', this)">أرقام الفروع الكودية</button>
+      </div>
+
+      <div id="referenceGuideContent"></div>
     </section>
 
     <!-- 4. الكتالوج PDF صفحتين جنب بعض مثل الكتاب + تكبير وتصغير -->
@@ -976,6 +1068,7 @@
           <button type="button" class="btn btn-light" onclick="resetCatalogZoom()">100%</button>
         </div>
       </div>
+      <div id="catalogSearchBox"></div>
     </section>
 
     <!-- بطاقة المصمم وأيقونات التواصل والنسخ الاحتياطي -->
@@ -990,7 +1083,7 @@
           </label>
         </div>
       </div>
-      <p class="creator-about">مرجع متكامل للموظفين لمتابعة عروض وهدايا وتنشيطات MY WAY وتصفح الكتالوج بسهولة.</p>
+      <p class="creator-about">مرجع متكامل ومباشر للموظفين لمتابعة عروض وهدايا وتنشيطات MY WAY، المناطق، المستويات، وأرقام الفروع.</p>
       <div class="social-row">
         <a id="waLinkBtn" href="https://wa.me/" target="_blank" rel="noopener" class="social-btn social-wa">
           <span>💬</span>
@@ -1013,9 +1106,9 @@
       <span>🎯</span>
       <span>التنشيطات</span>
     </button>
-    <button type="button" id="navProducts" class="nav-item" onclick="switchTab('products')">
-      <span>🔍</span>
-      <span>المنتجات</span>
+    <button type="button" id="navRefGuide" class="nav-item" onclick="switchTab('refGuide')">
+      <span>📋</span>
+      <span>دليل البيانات</span>
     </button>
     <button type="button" id="navCatalog" class="nav-item" onclick="switchTab('catalog')">
       <span>📖</span>
@@ -1117,6 +1210,129 @@
       "تنشيطات شهر ديسمبر"
     ];
 
+    /* البيانات المستخرجة من الصور */
+    const REFERENCE_DATA = {
+      // 1. كشف خطوط السير لمناطق شحن الفيوم
+      shippingRoutes: [
+        {
+          region: "اطسا الغرق",
+          areas: ["مفارق ابو النور", "بحبيح", "الحجر", "عتامنة المظاطله", "اللاهون", "هوارة المقطع", "هوارة عدلان", "مساكن التجارة", "الحمام", "دمافين", "الحمودات", "معجون", "دقلو", "الشونة", "شدموه", "العوينات", "الصعيدي", "المحمودية", "الوابور الجديدة", "قرية عك", "ابو صير", "قرية حويل", "منشية بغداد", "منشية عبد المجيد", "منشية الجزائر", "منشية محمد فهمي", "الفيوم الجديدة", "حجز دفتنو"]
+        },
+        {
+          region: "ابشواي هريت",
+          areas: ["مفارق فارون", "يوسف الصديق", "اللواشنه", "النزله", "طهار", "جردو", "ابو عش", "دسييا", "مناشي الخطيب", "المشرك قبلي", "الخريجين", "الخواجات", "عزبة المزارع", "الخلطه", "الابعديه", "قصر الجبالي", "عزبة الشيمي", "اباظه", "المقراني", "السنجأ", "مطول", "حنا حبيب", "ابو دنقاش", "الحامولي", "شعلان", "منشية رحمي", "عزبة جبل سعد", "عزبة ذكي صالح"]
+        },
+        {
+          region: "ابشواي سنهور",
+          areas: ["فيديمين", "ابو شنب", "كحك بحري وقبلي", "كفر عبود", "شكشوك", "العوني", "المشرك بحري", "الرواشديه", "غيضان", "نقاليقه", "زاويه الكرادسه", "بني صالح", "السيليين", "الخالديه", "مدخل وليده", "بريش الشرقية والغربية", "العلويه", "طحاوي", "الراغبي", "عزبة رحيل", "عزبة سلود", "قرية تونس", "الجيلاني", "عزبة عوض", "الشونه", "عزبة معوف", "عزبة تونس", "ابو لطيفه قرية ( 300 )"]
+        },
+        {
+          region: "ابشواي المطاعني",
+          areas: ["ابو كسا", "ابو جنشو", "الحريشي", "النصارية", "العجميين", "ثلاث", "المندره", "الشيخ فضل", "قصر بياض", "سترو القبليه", "كفر عمرو", "عزبة بهنس", "قرية زيد", "البويره", "الاحمديه الجديده", "هويدي عزبة رسلان", "طحاوي", "العطفي", "السنباط", "عزبة الاربعين", "القرابه", "نزله بشير بجوار السنباط", "الحرشاوية", "عزبة بدوي"]
+        },
+        {
+          region: "مركز طاميه",
+          areas: ["دوّار جبله", "سرسنا", "مكتبة الفردوس", "الروضه", "منشية الجمال", "عزبة عفيفتي", "المدينه الصناعيه", "الاخصاص", "مطرطارس", "المقاتله", "دار السلام", "الزريبية", "معصرة صاوي", "كفر محفوظ", "فرفس", "اصلان", "الفاهشيه", "عزبة نجيب الغربي", "كفر عميره", "قرية بشير", "الحمراية الشرقية", "الروبيات", "العزيزية", "عزبة التفتيش"]
+        },
+        {
+          region: "مركز سنورس",
+          areas: ["ترسا", "الكيلو 72", "كوم اوشيم", "قصر رشوان", "جرفس", "الكعابي الجديده", "ابهيت الحجر", "الزاويه الخضراء", "الإعلام", "الملاحه", "قنطره ابو شنيف", "بيهمو", "فانوس", "عزبة الظالم", "بني عثمان", "الشغنب", "عزبة وهدان", "ابو عيطه", "عزبة عبد العظيم"]
+        },
+        {
+          region: "اطسا تطون",
+          areas: ["قلمشاه", "منيا الحيط", "قصر الباسل", "ابو جندير", "دمو", "العدوه", "سيلا", "العامريه", "بحر ابو المير", "نوارة", "حشمت قبلي وبحري", "القاسميه الجديده", "طريق الغرق", "عزبة البويره", "المختلطه", "منشاة علوي", "قرية خلفا", "البسيونية", "قرية ابو السعود", "كفور النيل", "دار العزب", "اللاهون", "الونايسه", "منشية ظافر", "منشية رمزي", "الشهداء", "قرية عاشور", "عزبة حنا", "عزبة الكاشف", "عزبة خورشيد", "عزبة الشركه"]
+        }
+      ],
+
+      // 2. كشف مكافآت المستويات الجديدة
+      levelsBonus: [
+        { level: "3%", minPoints: 200, maxPoints: 599, minBonus: 13, maxBonus: 39, cond: "عضو جديد بـ 50 نقطة", reqPoints: 50 },
+        { level: "6%", minPoints: 600, maxPoints: 1199, minBonus: 78, maxBonus: 155, cond: "عضو جديد بـ 50 نقطة", reqPoints: 50 },
+        { level: "9%", minPoints: 1200, maxPoints: 2399, minBonus: 233, maxBonus: 466, cond: "عضوان جديدان بـ 50 نقطة", reqPoints: 75 },
+        { level: "12%", minPoints: 2400, maxPoints: 3999, minBonus: 622, maxBonus: 1037, cond: "عضوان جديدان بـ 50 نقطة", reqPoints: 75 },
+        { level: "15%", minPoints: 4000, maxPoints: 6599, minBonus: 1296, maxBonus: 2138, cond: "3 أعضاء جدد بـ 50 نقطة", reqPoints: 100 },
+        { level: "18%", minPoints: 6600, maxPoints: 9999, minBonus: 2566, maxBonus: 3888, cond: "3 أعضاء جدد بـ 50 نقطة", reqPoints: 150 },
+        { level: "21%", minPoints: 10000, maxPoints: 10000, minBonus: 4536, maxBonus: 4536, cond: "4 أعضاء جدد بـ 50 نقطة", reqPoints: 200 }
+      ],
+
+      // 3. أرقام الفرع وخدمة العملاء والشحن والمندوبين
+      branchContacts: {
+        staff: [
+          { role: "مدير الفرع", name: "أ / أحمد زكريا", phone: "01021396111" },
+          { role: "كبير الموظفين / خ.ف", name: "أ / عبدالرحمن حسين", phone: "01021292666" },
+          { role: "محاسب الفرع", name: "أ / خالد زكريا", phone: "01006663285" },
+          { role: "شحن الكاش", name: "أفنان محمد / إسراء سيد", phone: "01002706942" },
+          { role: "خدمة عملاء الفرع", name: "أ / ريهام", phone: "01029961047" }
+        ],
+        shippingStaff: [
+          { role: "محاسب الشحن", name: "أ / أحمد ذكي", phone: "01000824283" },
+          { role: "خدمة عملاء الشحن", name: "مصطفي كمال مصطفي", phone: "01050460054" },
+          { role: "خدمة عملاء الشحن", name: "أحمد أسامة", phone: "01026036276" }
+        ],
+        couriers: [
+          { role: "مندوب شحن (زون 4)", name: "عمرو يحيي", phone: "01069987199" },
+          { role: "مندوب شحن (زون 3)", name: "محمود منصور", phone: "01068895885" },
+          { role: "مندوب شحن (زون 2)", name: "عمرو يحيي", phone: "01069987199" },
+          { role: "مندوب شحن (زون 1)", name: "محمود عبدالفتاح", phone: "01064777916" },
+          { role: "مندوب شحن (زون 6)", name: "محمود منصور", phone: "01068895885" },
+          { role: "مندوب شحن (زون 7)", name: "عمرو يحيي", phone: "01069987199" },
+          { role: "مندوب شحن (زون 5)", name: "محمود عبدالفتاح", phone: "01064777916" },
+          { role: "مندوب شحن", name: "محمود منصور", phone: "01117315852" },
+          { role: "مندوب شحن", name: "وليد صابر", phone: "01090220255" }
+        ]
+      },
+
+      // 4. أرقام افتتاحية الفروع الكودية
+      branchCodes: [
+        { name: "اسوان", code: "37" },
+        { name: "اسيوط", code: "63" },
+        { name: "اكتوبر", code: "53" },
+        { name: "الاسماعيلية", code: "14" },
+        { name: "الاقصر", code: "70" },
+        { name: "البحيرة", code: "65" },
+        { name: "الجيزة", code: "56" },
+        { name: "الخليفة", code: "10" },
+        { name: "الرمل", code: "02" },
+        { name: "السويس", code: "33" },
+        { name: "السيوف", code: "57" },
+        { name: "الشحن", code: "11" },
+        { name: "الشرقية", code: "34" },
+        { name: "العجمي", code: "19" },
+        { name: "الغردقة", code: "67" },
+        { name: "الف مسكن", code: "32" },
+        { name: "الفيوم", code: "66" },
+        { name: "القلج", code: "43" },
+        { name: "المحلة", code: "51" },
+        { name: "المطرية", code: "55" },
+        { name: "المعادي", code: "09" },
+        { name: "المنصورة", code: "36" },
+        { name: "المنوفية", code: "54" },
+        { name: "المنيا", code: "06" },
+        { name: "المهندسين", code: "44" },
+        { name: "الوراق", code: "61" },
+        { name: "بنى سويف", code: "13" },
+        { name: "بور سعيد", code: "03" },
+        { name: "حلوان", code: "07" },
+        { name: "دمياط", code: "05" },
+        { name: "سوهاج", code: "59" },
+        { name: "شبرا", code: "16" },
+        { name: "شبرا الخيمة", code: "60" },
+        { name: "شحن اسيوط", code: "73" },
+        { name: "شحن الدلتا", code: "72" },
+        { name: "شحن المنصورة", code: "68" },
+        { name: "شحن بني سويف", code: "71" },
+        { name: "شحن ميامي", code: "69" },
+        { name: "طنطا", code: "35" },
+        { name: "فيصل", code: "08" },
+        { name: "قنا", code: "64" },
+        { name: "كفر الشيخ", code: "62" },
+        { name: "م نصر", code: "58" },
+        { name: "محرم بك", code: "52" },
+        { name: "مطروح", code: "39" },
+        { name: "ميامي", code: "18" }
+      ]
+    };
+
     let draftMedia = { cover: "", bottle: "" };
     let typewriterTimer = null;
     let stageStopped = false;
@@ -1127,6 +1343,7 @@
     let storedPdfDataUrl = "";
     let storedPdfName = "myway-catalog.pdf";
     let toastTimer = null;
+    let currentRefSubTab = "all";
 
     function normalizeAr(str) {
       return String(str || "")
@@ -1275,7 +1492,6 @@
       };
     }
 
-    /* دمج واسترجاع أي بيانات قديمة من مفاتيح سابقة تلقائياً */
     function loadDB() {
       try {
         let master = {};
@@ -1347,14 +1563,25 @@
     function switchTab(tab) {
       document.getElementById("sec-sponsors").style.display = tab === "sponsors" ? "block" : "none";
       document.getElementById("sec-activations").style.display = tab === "activations" ? "block" : "none";
-      document.getElementById("sec-products").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("sec-reference-guide").style.display = tab === "refGuide" ? "block" : "none";
       document.getElementById("sec-catalog").style.display = tab === "catalog" ? "block" : "none";
 
       document.getElementById("navSponsors").classList.toggle("active", tab === "sponsors");
       document.getElementById("navActivations").classList.toggle("active", tab === "activations");
-      document.getElementById("navProducts").classList.toggle("active", tab === "products");
+      document.getElementById("navRefGuide").classList.toggle("active", tab === "refGuide");
       document.getElementById("navCatalog").classList.toggle("active", tab === "catalog");
+
+      if (tab === "refGuide") {
+        renderReferenceGuide();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchRefSubTab(sub, btn) {
+      currentRefSubTab = sub;
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReferenceGuide();
     }
 
     function clearSearch() {
@@ -1374,6 +1601,182 @@
       if (!qNorm) return true;
       const hay = normalizeAr(`${item.program || ""} ${item.track || ""} ${item.period || ""} ${item.desc || ""} ${item.giftName || ""} ${item.code || ""}`);
       return hay.includes(qNorm);
+    }
+
+    /* عرض الدليل المرجعي الشامل (المناطق والأرقام والمستويات) */
+    function renderReferenceGuide() {
+      const qNorm = normalizeAr(document.getElementById("quickSearchInput").value || "");
+      const container = document.getElementById("referenceGuideContent");
+      let html = "";
+
+      const showAll = currentRefSubTab === "all";
+
+      // 1. المناطق وخطوط السير
+      if (showAll || currentRefSubTab === "regions") {
+        const filteredRegs = REFERENCE_DATA.shippingRoutes.map(r => {
+          const matchReg = normalizeAr(r.region).includes(qNorm);
+          const matchedAreas = r.areas.filter(a => normalizeAr(a).includes(qNorm));
+          if (!qNorm || matchReg || matchedAreas.length > 0) {
+            return {
+              region: r.region,
+              areas: qNorm && !matchReg ? matchedAreas : r.areas
+            };
+          }
+          return null;
+        }).filter(Boolean);
+
+        if (filteredRegs.length > 0) {
+          html += `
+            <div class="data-card">
+              <div class="data-card-title">📍 المناطق وخطوط السير لشحن الفيوم</div>
+              <div class="custom-table-wrap">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>المنطقة / المركز</th>
+                      <th>القاطعات والقرى التابعة</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filteredRegs.map(r => `
+                      <tr>
+                        <td style="font-weight:900;color:var(--primary-dark);">${esc(r.region)}</td>
+                        <td>${r.areas.map(a => `<span style="display:inline-block;background:#f0f2f8;padding:2px 7px;margin:2px;border-radius:6px;">${esc(a)}</span>`).join(" ")}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // 2. كشف المكافآت والمستويات
+      if (showAll || currentRefSubTab === "levels") {
+        const filteredLevels = REFERENCE_DATA.levelsBonus.filter(l => {
+          if (!qNorm) return true;
+          return normalizeAr(`${l.level} ${l.cond} ${l.minPoints} ${l.minBonus}`).includes(qNorm);
+        });
+
+        if (filteredLevels.length > 0) {
+          html += `
+            <div class="data-card">
+              <div class="data-card-title">📊 كشف مكافآت المستويات الجديدة</div>
+              <div class="custom-table-wrap">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>إسم المستوى</th>
+                      <th>النقاط المطلوبة</th>
+                      <th>النقاط الشخصية / الأعضاء الجدد</th>
+                      <th>مكافأة المستوى (من)</th>
+                      <th>مكافأة المستوى (إلى)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filteredLevels.map(l => `
+                      <tr>
+                        <td style="font-weight:900;color:var(--primary-dark);">${l.level}</td>
+                        <td>${l.minPoints} : ${l.maxPoints}</td>
+                        <td><span class="num-pill">${l.reqPoints}</span> نقطة (${esc(l.cond)})</td>
+                        <td style="color:#16a34a;font-weight:900;">${l.minBonus} ج.م</td>
+                        <td style="color:#16a34a;font-weight:900;">${l.maxBonus} ج.م</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // 3. أرقام الفرع والمندوبين
+      if (showAll || currentRefSubTab === "contacts") {
+        const allContacts = [
+          ...REFERENCE_DATA.branchContacts.staff,
+          ...REFERENCE_DATA.branchContacts.shippingStaff,
+          ...REFERENCE_DATA.branchContacts.couriers
+        ];
+
+        const filteredContacts = allContacts.filter(c => {
+          if (!qNorm) return true;
+          return normalizeAr(`${c.role} ${c.name} ${c.phone}`).includes(qNorm);
+        });
+
+        if (filteredContacts.length > 0) {
+          html += `
+            <div class="data-card">
+              <div class="data-card-title">📞 أرقام الفرع والشحن والمندوبين</div>
+              <div class="custom-table-wrap">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>الصفة / الوظيفة</th>
+                      <th>الاسم</th>
+                      <th>رقم المحمول</th>
+                      <th>نسخ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filteredContacts.map(c => `
+                      <tr>
+                        <td>${esc(c.role)}</td>
+                        <td style="font-weight:900;">${esc(c.name)}</td>
+                        <td style="direction:ltr;text-align:right;font-weight:900;color:var(--primary-dark);">${c.phone}</td>
+                        <td><button type="button" class="btn btn-copy" style="padding:3px 8px;font-size:11px;" onclick="copyTextValue('${c.phone}', '${esc(c.name)}')">نسخ الرقم</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // 4. أرقام افتتاحية الفروع
+      if (showAll || currentRefSubTab === "branches") {
+        const filteredBranches = REFERENCE_DATA.branchCodes.filter(b => {
+          if (!qNorm) return true;
+          return normalizeAr(`${b.name} ${b.code}`).includes(qNorm);
+        });
+
+        if (filteredBranches.length > 0) {
+          html += `
+            <div class="data-card">
+              <div class="data-card-title">🏢 أرقام افتتاحية الفروع الكودية</div>
+              <div class="custom-table-wrap">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>الفرع</th>
+                      <th>الرقم الكودي للفرع</th>
+                      <th>نسخ الكود</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filteredBranches.map(b => `
+                      <tr>
+                        <td style="font-weight:900;">${esc(b.name)}</td>
+                        <td><span class="code-badge">${b.code}</span></td>
+                        <td><button type="button" class="btn btn-copy" style="padding:3px 8px;font-size:11px;" onclick="copyTextValue('${b.code}', 'كود فرع ${esc(b.name)}')">نسخ الكود</button></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (!html) {
+        html = `<div class="empty-box">لا توجد بيانات مطابقة لبحثك في الدليل الشامل.</div>`;
+      }
+
+      container.innerHTML = html;
     }
 
     function renderCatalogSearch(qNorm) {
@@ -1434,6 +1837,7 @@
       renderProgramGroups("sponsorsBox", b.sponsors.filter(x => matchesSearch(x, qNorm)), "sponsor", SPONSOR_PROGRAMS);
       renderProgramGroups("activationsBox", b.activations.filter(x => matchesSearch(x, qNorm)), "activation", ACT_PROGRAMS);
       renderCatalogSearch(qNorm);
+      renderReferenceGuide();
     }
 
     function cardHtml(item, kind) {
@@ -1491,7 +1895,6 @@
       el.innerHTML = out;
     }
 
-    /* تصدير واستعادة نسخة احتياطية */
     function exportBackupJson() {
       const payload = {
         app: "MY WAY",
@@ -1530,7 +1933,6 @@
       input.value = "";
     }
 
-    /* تحميل الكارت كصورة PNG */
     function exportCardAsPng(id) {
       const db = loadDB();
       const b = getBucket(db, curKey());
@@ -1596,7 +1998,6 @@
       link.click();
     }
 
-    /* تحميل الكارت كملف PDF */
     function exportCardAsPdf(id) {
       const db = loadDB();
       const b = getBucket(db, curKey());
@@ -1637,7 +2038,6 @@
       win.document.close();
     }
 
-    /* معالجة الكتالوج PDF واستخراج النصوص والصفحات لعرضها صفحتين جنب بعض */
     document.getElementById("catalogPdfInput").addEventListener("change", async function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
