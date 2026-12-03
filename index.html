@@ -38,10 +38,10 @@
       color: var(--text-main);
       font-family: "Cairo", system-ui, sans-serif;
       min-height: 100vh;
-      padding-bottom: 110px;
+      padding-bottom: 115px;
     }
 
-    /* شاشة الانطلاق */
+    /* شاشة المقدمة */
     #introSplash {
       position: fixed;
       inset: 0;
@@ -147,7 +147,7 @@
 
     /* المحتوى العام */
     .container {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -170,8 +170,33 @@
       border-right: 4px solid var(--primary);
     }
 
+    /* تبويبات الدليل الداخلية */
+    .guide-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .subtab-btn {
+      border: 1.5px solid var(--border-color);
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(233, 30, 99, 0.25);
+    }
+
     /* كروت العروض */
-    .offer-card {
+    .offer-card, .info-card {
       background: var(--surface);
       border-radius: var(--radius-lg);
       padding: 16px;
@@ -203,7 +228,7 @@
     }
     .cover-img {
       width: 100%;
-      max-height: 240px;
+      max-height: 250px;
       object-fit: cover;
       display: block;
     }
@@ -297,15 +322,181 @@
     .code-tag.second {
       background: #b45309;
     }
+
+    /* شارات المناطق والقرى */
+    .route-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .route-title-badge {
+      background: var(--primary-gradient);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .area-badges-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .area-badge {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .route-meta-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.8;
+    }
+    .route-meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px dashed #fcd34d;
+      padding: 4px 0;
+    }
+    .route-meta-row:last-child { border-bottom: none; }
+
+    /* كروت المستويات */
+    .level-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .level-pct-pill {
+      background: #fef08a;
+      color: #713f12;
+      border: 1px solid #eab308;
+      padding: 5px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .level-points-pill {
+      background: #fdf2f8;
+      color: var(--primary-dark);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .level-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .level-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .level-stat span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    /* كروت الأرقام والأكواد */
+    .contact-row-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .contact-role-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+    .contact-phones-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .phone-chip {
+      background: #0f172a;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 900;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .branch-codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .branch-code-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .branch-code-num {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* أزرار التحكم */
     .card-actions-clean {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-top: 8px;
     }
     .btn-action {
       border: none;
       border-radius: 12px;
-      padding: 10px;
+      padding: 9px 12px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
@@ -313,23 +504,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
     .btn-add {
       background: var(--primary);
       color: #fff;
       border-radius: 99px;
-      padding: 8px 16px;
-      font-size: 12.5px;
+      padding: 7px 15px;
+      font-size: 12px;
     }
-    .btn-edit {
-      background: #eff6ff;
-      color: var(--edit);
-    }
-    .btn-del {
-      background: #fef2f2;
-      color: var(--danger);
-    }
+    .btn-edit { background: #eff6ff; color: var(--edit); }
+    .btn-del { background: #fef2f2; color: var(--danger); }
 
     /* شاشة العرض التوضيحي للهدية */
     .gift-modal {
@@ -366,8 +551,8 @@
       z-index: 410;
     }
     .gift-3d-frame {
-      width: 180px;
-      height: 180px;
+      width: 185px;
+      height: 185px;
       margin: 0 auto 22px;
       perspective: 900px;
       display: flex;
@@ -427,7 +612,7 @@
     .editor-card {
       background: #fff;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       border-radius: 22px;
       padding: 18px;
       max-height: 88vh;
@@ -449,9 +634,8 @@
       font-size: 13.5px;
       font-weight: 600;
     }
-    .field textarea { min-height: 82px; }
+    .field textarea { min-height: 85px; }
 
-    /* معاينة الصورة المصغرة في التعديل */
     .img-preview-box {
       margin-top: 6px;
       position: relative;
@@ -538,7 +722,6 @@
     }
     .nav-icon { font-size: 18px; }
 
-    /* التنبيهات */
     .toast {
       position: fixed;
       top: 20px;
@@ -572,15 +755,15 @@
     </div>
   </div>
 
-  <!-- الهيدر الرئيسي -->
+  <!-- الهيدر بدون بحث -->
   <header class="app-header">
     <div class="header-top">
       <h1 class="brand-title">MY WAY</h1>
       <span class="period-badge" id="periodDisplay">ديسمبر 2026</span>
     </div>
     <div class="controls-grid">
-      <select id="yearSelect" class="select-input" onchange="renderOffers()"></select>
-      <select id="monthSelect" class="select-input" onchange="renderOffers()">
+      <select id="yearSelect" class="select-input" onchange="renderAll()"></select>
+      <select id="monthSelect" class="select-input" onchange="renderAll()">
         <option value="01">يناير</option>
         <option value="02">فبراير</option>
         <option value="03">مارس</option>
@@ -602,7 +785,7 @@
     <section id="tab-sponsors">
       <div class="section-title">
         <span>🎁 برامج العضو الراعي</span>
-        <button type="button" class="btn-action btn-add" onclick="openEditor('sponsor')">+ إضافة برنامج</button>
+        <button type="button" class="btn-action btn-add" onclick="openOfferEditor('sponsor')">+ إضافة برنامج</button>
       </div>
       <div id="sponsorsList"></div>
     </section>
@@ -611,25 +794,61 @@
     <section id="tab-activations" style="display:none;">
       <div class="section-title">
         <span>🎯 التنشيطات</span>
-        <button type="button" class="btn-action btn-add" onclick="openEditor('activation')">+ إضافة تنشيط</button>
+        <button type="button" class="btn-action btn-add" onclick="openOfferEditor('activation')">+ إضافة تنشيط</button>
       </div>
       <div id="activationsList"></div>
     </section>
 
-    <!-- قسم الدليل والكتالوج جاهزين للخطوات القادمة -->
+    <!-- قسم 3: الدليل الشامل -->
     <section id="tab-guide" style="display:none;">
-      <div style="background:#fff;border-radius:20px;padding:24px;text-align:center;color:var(--text-muted);font-weight:800;">
-        قسم الدليل الشامل جاهز للترتيب في الخطوة التالية.
+      <div class="guide-subtabs">
+        <button type="button" class="subtab-btn active" id="subtab-routes" onclick="setGuideSubtab('routes')">📍 المناطق وخطوط السير</button>
+        <button type="button" class="subtab-btn" id="subtab-levels" onclick="setGuideSubtab('levels')">📊 كشف المستويات</button>
+        <button type="button" class="subtab-btn" id="subtab-contacts" onclick="setGuideSubtab('contacts')">📞 أرقام الفروع والمناديب</button>
+      </div>
+
+      <!-- فرع 1: المناطق وخطوط السير -->
+      <div id="guide-panel-routes">
+        <div class="section-title">
+          <span>كشف خطوط السير لمناطق شحن الفيوم</span>
+          <button type="button" class="btn-action btn-add" onclick="openGuideModal('route')">+ إضافة خط سير</button>
+        </div>
+        <div id="routesContainer"></div>
+      </div>
+
+      <!-- فرع 2: كشف المستويات -->
+      <div id="guide-panel-levels" style="display:none;">
+        <div class="section-title">
+          <span>مكافآت المستويات الجديدة</span>
+          <button type="button" class="btn-action btn-add" onclick="openGuideModal('level')">+ إضافة مستوى</button>
+        </div>
+        <div id="levelsContainer"></div>
+      </div>
+
+      <!-- فرع 3: أرقام الفروع والمناديب وأكواد الفروع -->
+      <div id="guide-panel-contacts" style="display:none;">
+        <div class="section-title">
+          <span>أرقام الفروع وخدمة العملاء والشحن والمناديب</span>
+          <button type="button" class="btn-action btn-add" onclick="openGuideModal('contact')">+ إضافة رقم</button>
+        </div>
+        <div id="contactsContainer"></div>
+
+        <div class="section-title" style="margin-top:20px;">
+          <span>أكواد الفروع (الفرع / الرقم)</span>
+          <button type="button" class="btn-action btn-add" onclick="openGuideModal('branchCode')">+ إضافة فرع</button>
+        </div>
+        <div id="branchCodesContainer"></div>
       </div>
     </section>
 
+    <!-- قسم 4: الكتالوج التفاعلي جاهز للخطوة التالية -->
     <section id="tab-catalog" style="display:none;">
-      <div style="background:#fff;border-radius:20px;padding:24px;text-align:center;color:var(--text-muted);font-weight:800;">
+      <div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:800;">
         قسم الكتالوج التفاعلي جاهز للترتيب في الخطوة التالية.
       </div>
     </section>
 
-    <!-- الفوتر مع زر نسخ الشهر السابق وحفظ نسخة احتياطية -->
+    <!-- الفوتر -->
     <footer style="text-align:center;margin-top:26px;padding:18px;color:var(--text-muted);">
       <p style="font-weight:900;color:var(--primary-dark);margin:0 0 10px;">تصميم واعداد مصطفى كمال مصطفي</p>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -653,7 +872,7 @@
     <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
   </div>
 
-  <!-- شاشة العرض التوضيحي للهدية (3D + كونفيتي + كتابة ذكية) -->
+  <!-- شاشة العرض التوضيحي للهدية -->
   <div id="giftModal" class="gift-modal">
     <canvas id="confettiCanvas"></canvas>
     <button type="button" class="modal-close" onclick="closeGiftModal()">×</button>
@@ -664,12 +883,12 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة / تعديل مع المعاينة الفورية -->
-  <div id="editorModal" class="editor-modal" onclick="if(event.target.id==='editorModal')closeEditor()">
+  <!-- نافذة إضافة / تعديل العروض -->
+  <div id="editorModal" class="editor-modal" onclick="if(event.target.id==='editorModal')closeOfferEditor()">
     <div class="editor-card" onclick="event.stopPropagation()">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
         <h3 id="editorTitle" style="margin:0;font-size:16px;font-weight:900;">إضافة</h3>
-        <button type="button" style="border:none;background:#f1f5f9;border-radius:10px;padding:4px 10px;font-weight:900;cursor:pointer;" onclick="closeEditor()">×</button>
+        <button type="button" style="border:none;background:#f1f5f9;border-radius:10px;padding:4px 10px;font-weight:900;cursor:pointer;" onclick="closeOfferEditor()">×</button>
       </div>
       <form id="editorForm">
         <input type="hidden" id="fId" />
@@ -680,11 +899,11 @@
         </div>
         <div class="field">
           <label for="fTrack">الشارة / المسار / الفترة</label>
-          <input type="text" id="fTrack" placeholder="مثال: المسار / العرض الأول أو من 2 إلى 6 ديسمبر" />
+          <input type="text" id="fTrack" />
         </div>
         <div class="field">
           <label for="fPeriod">المدة</label>
-          <input type="text" id="fPeriod" placeholder="مثال: شهر ديسمبر أو من 2 حتي 15 ديسمبر" />
+          <input type="text" id="fPeriod" />
         </div>
         <div class="field">
           <label for="fDesc">الشروط الكاملة</label>
@@ -715,7 +934,26 @@
           </div>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn-action" style="background:#f1f5f9;flex:0 0 auto;padding:10px 16px;" onclick="closeEditor()">إلغاء</button>
+          <button type="button" class="btn-action" style="background:#f1f5f9;flex:0 0 auto;padding:10px 16px;" onclick="closeOfferEditor()">إلغاء</button>
+          <button type="submit" class="btn-action btn-add" style="border-radius:12px;flex:0 0 auto;padding:10px 20px;">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل عناصر الدليل -->
+  <div id="guideModal" class="editor-modal" onclick="if(event.target.id==='guideModal')closeGuideModal()">
+    <div class="editor-card" onclick="event.stopPropagation()">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 id="guideModalTitle" style="margin:0;font-size:16px;font-weight:900;">تعديل الدليل</h3>
+        <button type="button" style="border:none;background:#f1f5f9;border-radius:10px;padding:4px 10px;font-weight:900;cursor:pointer;" onclick="closeGuideModal()">×</button>
+      </div>
+      <form id="guideForm">
+        <input type="hidden" id="gType" />
+        <input type="hidden" id="gId" />
+        <div id="guideFieldsBox"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn-action" style="background:#f1f5f9;flex:0 0 auto;padding:10px 16px;" onclick="closeGuideModal()">إلغاء</button>
           <button type="submit" class="btn-action btn-add" style="border-radius:12px;flex:0 0 auto;padding:10px 20px;">حفظ</button>
         </div>
       </form>
@@ -779,6 +1017,210 @@
       opt.textContent = y;
       if (y === 2026) opt.selected = true;
       yearSel.appendChild(opt);
+    }
+
+    function defaultGuideData() {
+      return {
+        routes: [
+          {
+            id: "rt-1",
+            name: "اطسا تطون",
+            areas: [
+              "قلمشاه", "منيا الحيط", "قصر الباسل", "ابو جندير", "دمو", "العدوه", "سيلا",
+              "العامريه", "بحر ابو المير", "نواره", "هاشم قبلي وبحري", "القاسميه الجديده",
+              "طريق الغابه", "عزبه البوره", "المختلطه", "منشأة علوي", "قرية خلفا",
+              "البسيونيه", "قرية ابو السعود", "كفور النيل", "دار العزب", "قلهائه",
+              "الونابسه", "منشية ظافر", "منشية رمزى", "السعده", "عزبة عاشور",
+              "عزبه حنا", "عزبة الكاشف", "عزبه خورشيد", "عزبة الشركه"
+            ],
+            schedule: "الاحد/الثلاثاء/الخميس",
+            courier: "محمود عبد الفتاح",
+            phones: "01064777916",
+            zone: "زون 5",
+            branchPhones: "أ / أحمد زكريا م.ف — 01021396111",
+            shippingPhones: "أ / أحمد زكي م.ش — 01000824283"
+          },
+          {
+            id: "rt-2",
+            name: "مركز سنورس",
+            areas: [
+              "ترسا", "الكيلو 72", "كوم اوشيم", "قصر رشوان", "جرفس", "الكعابي الجديده",
+              "ابهيت الحجر", "الزاويه الخضراء", "الإعلام", "الملاحه", "قنطره ابو شنيف",
+              "بيهمو", "فالوس", "عزبة الظالم", "بني عثمان", "الشول", "عزبة وهدان",
+              "ابو عيطه", "عزبة عبدالعظيم"
+            ],
+            schedule: "الاحد/الثلاثاء/الخميس",
+            courier: "عمرو يحيي",
+            phones: "01069987199",
+            zone: "زون 7",
+            branchPhones: "أ / عبد الرحمن ك.ف — 01021292666",
+            shippingPhones: "أ / مصطفى كمال خ.ع.ش — 01050460054"
+          },
+          {
+            id: "rt-3",
+            name: "مركز طاميه",
+            areas: [
+              "دوار جبله", "سرسنا", "مكتبة الفردوس", "الروضه", "منشية الجمال",
+              "عزبه عفيفي", "المدينه الصناعيه", "الاخصاص", "مطرطارس", "المقاتله",
+              "دار السلام", "الزريبي", "معصره صاوي", "كفر محفوظ", "فرقاص",
+              "اصلان", "الفاهميه", "عزبة نجيب الغربى", "كفر عميره", "قرية بشير",
+              "الحمرايه الشرقيه", "الروبيات", "العزيزيه", "عزبة التفتيش"
+            ],
+            schedule: "الاحد/الثلاثاء/الخميس",
+            courier: "محمود منصور",
+            phones: "01068895885",
+            zone: "زون 6",
+            branchPhones: "أ / أحمد فرحات خ.ع.ف — 01094957234 / محمول 0842072257 ارضي",
+            shippingPhones: "أ / أحمد اسامه خ.ع.ش — 01026036276"
+          },
+          {
+            id: "rt-4",
+            name: "ابشواي المطافي",
+            areas: [
+              "ابو كسا", "ابو جنشو", "الحريشي", "النصاريه", "العجميين", "ثلاث",
+              "المندره", "الشيخ فضل", "قصر بياض", "سترو القبليه", "كفر عمرو",
+              "عزبة بهنس", "قرية زيد", "البوره", "الحمديه الجديده", "هويدى عزبة رسلان",
+              "طحاوى", "العصامي", "السنباط", "عزبة الاربعين", "الغرابه",
+              "نزله بشير بجوار السنباط", "الخرجاويه", "عزبه بدوى"
+            ],
+            schedule: "السبت/الاثنين/الاربعاء",
+            courier: "محمود عبد الفتاح",
+            phones: "01064777916",
+            zone: "زون 1",
+            branchPhones: "أ / ريهام خ.ع.ف — 01029961047",
+            shippingPhones: "الخط الساخن — 19482"
+          },
+          {
+            id: "rt-5",
+            name: "ابشواي سنهور",
+            areas: [
+              "فيديمين", "ابو شنب", "كحك بحري وقبلى", "كفر عبود", "شكشوك", "العوني",
+              "المشرك بحري", "الرواشديه", "غيضان", "نقاليفه", "زاويه الكرادسه",
+              "بنى صالح", "السبيلين", "الخالده", "مدخل وليده", "بريش الشرقيه والغربيه",
+              "العلويه", "طماوى", "الزغيبي", "عزبة رحيل", "عزبة سلود", "قرية تونس",
+              "الجيلاني", "عزبة عوض", "الشونه", "عزبة معيوف", "عزبة تونس",
+              "ابو لطيفه قرية ( 300 )", "سنرو البحريه", "هويدى", "التوفيقيه",
+              "عزبة الصعايده", "صميده صالح", "عزبة السعديه"
+            ],
+            schedule: "السبت/الاثنين/الاربعاء",
+            courier: "عمرو يحيي",
+            phones: "01069987199",
+            zone: "زون 2",
+            branchPhones: "الارضي للفرع — 0842072257",
+            shippingPhones: "الارضي للفرع — 0842072257"
+          },
+          {
+            id: "rt-6",
+            name: "ابشواي هريت",
+            areas: [
+              "مفارق قارون", "يوسف الصديق", "اللواشته", "النزله", "طهار", "جردو",
+              "دسبيا", "مناشي الخطيب", "المشرك قبلى", "الخريجين", "الخواجات",
+              "عائلة المزارع", "الخلطه", "الابعديه", "قصر الجبالي", "عزبه الشيمي",
+              "اباالله", "المقراني", "السنجا", "مطلول", "حنا حبيب", "ابو عنقاش",
+              "الحامولي", "شعلان", "منشية رحمي", "عزبة جبل سعد", "عزبة ذكى صالح",
+              "عزبة ذكى صالح", "ابوعصايم البرياشي", "البيطار", "مفارق وقرية خلف"
+            ],
+            schedule: "السبت/الاثنين/الاربعاء",
+            courier: "محمود منصور",
+            phones: "01068895885",
+            zone: "زون 3",
+            branchPhones: "الارضي للفرع — 0842072257",
+            shippingPhones: "الارضي للفرع — 0842072257"
+          },
+          {
+            id: "rt-7",
+            name: "اطسا الغرق",
+            areas: [
+              "مفارق ابو النور", "بحبيح", "الحجر", "عتامنة الجعافره", "اللاهون",
+              "هوارة المقطع", "هوارة عدلان", "مساكن التجارة", "الحمام", "دمشقين",
+              "الحمودات", "معجون", "دفنو", "الشوتيه", "شدموه", "العوينات",
+              "الصعيدي", "المحموديه", "الوابور الجديدة", "قرية عنك", "ابو صير",
+              "قرية حويل", "منشية بغداد", "منشية عبد المجيد", "منشية الجزائر",
+              "منشية محمد فهمي", "الفيوم الجديده", "حجز دفنو", "عزبة ابو جليل",
+              "منيل غيضان", "سنيفر", "معصرة عرفه", "الصوافنه", "عزبة السريره",
+              "قرية طما", "عزبة زكريا", "سنوفر", "ابو دفيه", "كوبري مشرف",
+              "مساكن ابو حامد", "عزبة الصعيدي", "الفيوم الجديدة"
+            ],
+            schedule: "الاحد/الثلاثاء/الخميس",
+            courier: "عمرو يحيي",
+            phones: "01069987199",
+            zone: "زون 4",
+            branchPhones: "الارضي للفرع — 0842072257",
+            shippingPhones: "الارضي للفرع — 0842072257"
+          }
+        ],
+        levels: [
+          { id: "lv-1", level: "3%", points: "200 : 599", reqPoints: "50", reqMembers: "عضو جديد ب 50 نقطه", bonusFrom: "13", bonusTo: "39" },
+          { id: "lv-2", level: "6%", points: "600 : 1199", reqPoints: "50", reqMembers: "عضو جديد ب 50 نقطه", bonusFrom: "78", bonusTo: "155" },
+          { id: "lv-3", level: "9%", points: "1200 : 2399", reqPoints: "75", reqMembers: "عضوين جدد ب 50 نقطه", bonusFrom: "233", bonusTo: "466" },
+          { id: "lv-4", level: "12%", points: "2400 : 3999", reqPoints: "75", reqMembers: "عضوين جدد ب 50 نقطه", bonusFrom: "622", bonusTo: "1037" },
+          { id: "lv-5", level: "15%", points: "4000 : 6599", reqPoints: "100", reqMembers: "3 أعضاء جدد ب 50 نقطه", bonusFrom: "1296", bonusTo: "2138" },
+          { id: "lv-6", level: "18%", points: "6600 : 9999", reqPoints: "150", reqMembers: "3 أعضاء جدد ب 50 نقطه", bonusFrom: "2566", bonusTo: "3888" },
+          { id: "lv-7", level: "21%", points: "10000", reqPoints: "200", reqMembers: "4 أعضاء جدد ب 50 نقطه", bonusFrom: "4536", bonusTo: "" }
+        ],
+        contacts: [
+          { id: "ct-1", group: "ارقام الفرع وخدمة العملاء", label: "مدير الفرع أ / أحمد زكريا", phones: "01021396111" },
+          { id: "ct-2", group: "ارقام الفرع وخدمة العملاء", label: "كام الفرع أ / عبدالرحمن حسين", phones: "01021292666" },
+          { id: "ct-3", group: "ارقام الفرع وخدمة العملاء", label: "محاسب الفرع أ / خالد زكريا", phones: "01006663285" },
+          { id: "ct-4", group: "ارقام الفرع وخدمة العملاء", label: "شحن الكاش / افنان محمد / اسراء سيد", phones: "01002706942" },
+          { id: "ct-5", group: "ارقام الفرع وخدمة العملاء", label: "خدمة عملاء الفرع أ / ريهام", phones: "01029961047" },
+          { id: "ct-6", group: "ارقام الشحن وخدمة العملاء", label: "محاسب الشحن أ / أحمد ذكي", phones: "01000824283" },
+          { id: "ct-7", group: "ارقام الشحن وخدمة العملاء", label: "خدمة عملاء الشحن / مصطفي كمال", phones: "01050460054" },
+          { id: "ct-8", group: "ارقام الشحن وخدمة العملاء", label: "خدمة عملاء الشحن / أحمد اسامه", phones: "01026036276" },
+          { id: "ct-9", group: "ارقام المناديب", label: "مندوب / محمود منصور", phones: "01117315852 - 01068895885" },
+          { id: "ct-10", group: "ارقام المناديب", label: "مندوب / محمود عبدالفتاح", phones: "01064777916 - 01098627288" },
+          { id: "ct-11", group: "ارقام المناديب", label: "مندوب / عمرو يحيي", phones: "01069987199 - 01068019483" },
+          { id: "ct-12", group: "ارقام المناديب", label: "مندوب / وليد صابر", phones: "01090220255" }
+        ],
+        branchCodes: [
+          { id: "bc-1", branch: "اسوان", code: "37" },
+          { id: "bc-2", branch: "اسيوط", code: "63" },
+          { id: "bc-3", branch: "اكتوبر", code: "53" },
+          { id: "bc-4", branch: "الاسماعيلية", code: "14" },
+          { id: "bc-5", branch: "الاقصر", code: "70" },
+          { id: "bc-6", branch: "البحيرة", code: "65" },
+          { id: "bc-7", branch: "الجيزة", code: "56" },
+          { id: "bc-8", branch: "الخليفة", code: "10" },
+          { id: "bc-9", branch: "الرمل", code: "02" },
+          { id: "bc-10", branch: "السويس", code: "33" },
+          { id: "bc-11", branch: "السيوف", code: "57" },
+          { id: "bc-12", branch: "الشحن", code: "11" },
+          { id: "bc-13", branch: "الشرقية", code: "34" },
+          { id: "bc-14", branch: "العجمي", code: "19" },
+          { id: "bc-15", branch: "الغردقة", code: "67" },
+          { id: "bc-16", branch: "الف مسكن", code: "32" },
+          { id: "bc-17", branch: "الفيوم", code: "66" },
+          { id: "bc-18", branch: "القلج", code: "43" },
+          { id: "bc-19", branch: "المحلة", code: "51" },
+          { id: "bc-20", branch: "المطرية", code: "55" },
+          { id: "bc-21", branch: "المعادى", code: "09" },
+          { id: "bc-22", branch: "المنصورة", code: "36" },
+          { id: "bc-23", branch: "المنوفية", code: "54" },
+          { id: "bc-24", branch: "المنيا", code: "06" },
+          { id: "bc-25", branch: "المهندسين", code: "44" },
+          { id: "bc-26", branch: "الوراق", code: "61" },
+          { id: "bc-27", branch: "بنى سويف", code: "13" },
+          { id: "bc-28", branch: "بورسعيد", code: "03" },
+          { id: "bc-29", branch: "حلوان", code: "07" },
+          { id: "bc-30", branch: "دمياط", code: "05" },
+          { id: "bc-31", branch: "سوهاج", code: "59" },
+          { id: "bc-32", branch: "شبرا", code: "16" },
+          { id: "bc-33", branch: "شبرا الخيمة", code: "60" },
+          { id: "bc-34", branch: "شحن اسيوط", code: "73" },
+          { id: "bc-35", branch: "شحن الدلتا", code: "72" },
+          { id: "bc-36", branch: "شحن المنصورة", code: "68" },
+          { id: "bc-37", branch: "شحن بنى سويف", code: "71" },
+          { id: "bc-38", branch: "شحن مياميي", code: "69" },
+          { id: "bc-39", branch: "طنطا", code: "35" },
+          { id: "bc-40", branch: "فيصل", code: "08" },
+          { id: "bc-41", branch: "قنا", code: "64" },
+          { id: "bc-42", branch: "كفر الشيخ", code: "62" },
+          { id: "bc-43", branch: "م نصر", code: "58" },
+          { id: "bc-44", branch: "محرم بك", code: "52" },
+          { id: "bc-45", branch: "مطروح", code: "39" },
+          { id: "bc-46", branch: "ميامي", code: "18" }
+        ]
+      };
     }
 
     function defaultDec() {
@@ -846,7 +1288,8 @@
             cover: "",
             giftImg: ""
           }
-        ]
+        ],
+        guide: defaultGuideData()
       };
     }
 
@@ -869,9 +1312,16 @@
     }
 
     function getPeriodBucket(db, key) {
-      if (!db[key]) db[key] = key === "2026-12" ? defaultDec() : { sponsors: [], activations: [] };
+      if (!db[key]) {
+        db[key] = key === "2026-12" ? defaultDec() : { sponsors: [], activations: [], guide: defaultGuideData() };
+      }
       if (!Array.isArray(db[key].sponsors)) db[key].sponsors = [];
       if (!Array.isArray(db[key].activations)) db[key].activations = [];
+      if (!db[key].guide) db[key].guide = defaultGuideData();
+      if (!Array.isArray(db[key].guide.routes)) db[key].guide.routes = [];
+      if (!Array.isArray(db[key].guide.levels)) db[key].guide.levels = [];
+      if (!Array.isArray(db[key].guide.contacts)) db[key].guide.contacts = [];
+      if (!Array.isArray(db[key].guide.branchCodes)) db[key].guide.branchCodes = [];
       return db[key];
     }
 
@@ -887,12 +1337,20 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function setGuideSubtab(subKey) {
+      ["routes", "levels", "contacts"].forEach(k => {
+        document.getElementById(`subtab-${k}`).classList.toggle("active", k === subKey);
+        document.getElementById(`guide-panel-${k}`).style.display = k === subKey ? "block" : "none";
+      });
+    }
+
+    /* ================= العروض ================= */
     function renderOfferCard(item, kind) {
       const preview = item.cover || item.giftImg || "";
       return `
         <article class="offer-card">
           ${item.track ? `<span class="offer-tag ${item.second ? "second" : ""}">${esc(item.track)}</span>` : ""}
-          <div class="cover-box" onclick="${preview ? `openImgLightbox('${encodeURIComponent(preview)}')` : `openEditor('${kind}', '${item.id}')`}">
+          <div class="cover-box" onclick="${preview ? `openImgLightbox('${encodeURIComponent(preview)}')` : `openOfferEditor('${kind}', '${item.id}')`}">
             ${preview
               ? `<img src="${preview}" alt="${esc(item.gift)}" class="cover-img" />`
               : `<div class="cover-empty"><span>لا توجد صورة غلاف</span><span style="font-size:11.5px;color:#475569;">اضغط تعديل لرفع صورة</span></div>`
@@ -908,7 +1366,7 @@
             ${item.code ? `<span class="code-tag ${item.second ? "second" : ""}">كود: ${esc(item.code)}</span>` : ""}
           </div>
           <div class="card-actions-clean">
-            <button type="button" class="btn-action btn-edit" onclick="openEditor('${kind}', '${item.id}')">تعديل</button>
+            <button type="button" class="btn-action btn-edit" onclick="openOfferEditor('${kind}', '${item.id}')">تعديل</button>
             <button type="button" class="btn-action btn-del" onclick="removeOffer('${item.id}', '${kind}')">حذف</button>
           </div>
         </article>
@@ -918,7 +1376,7 @@
     function renderGroupSection(containerId, items, kind, groups) {
       const box = document.getElementById(containerId);
       if (!items.length) {
-        box.innerHTML = `<div style="background:#fff;border-radius:18px;padding:24px;text-align:center;color:var(--text-muted);font-weight:700;">لا توجد عناصر مسجلة في هذه الفترة.</div>`;
+        box.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد عناصر مسجلة في هذه الفترة.</div>`;
         return;
       }
       let html = "";
@@ -938,7 +1396,111 @@
       box.innerHTML = html;
     }
 
-    function renderOffers() {
+    /* ================= الدليل ================= */
+    function renderGuide(guide) {
+      // 1. المناطق وخطوط السير
+      const routesBox = document.getElementById("routesContainer");
+      if (!guide.routes.length) {
+        routesBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد خطوط سير مسجلة.</div>`;
+      } else {
+        routesBox.innerHTML = guide.routes.map(rt => {
+          const badges = (rt.areas || []).map(a => `<span class="area-badge">${esc(a)}</span>`).join("");
+          return `
+            <article class="info-card">
+              <div class="route-header-bar">
+                <span class="route-title-badge">${esc(rt.name)}</span>
+                <span class="period-pill" style="margin:0;">${(rt.areas || []).length} منطقة / قرية</span>
+              </div>
+              <div class="area-badges-grid">${badges}</div>
+              <div class="route-meta-box">
+                <div class="route-meta-row"><span>جدول الخروج: <strong>${esc(rt.schedule)}</strong></span><span>الزون: <strong>${esc(rt.zone)}</strong></span></div>
+                <div class="route-meta-row"><span>المندوب: <strong>${esc(rt.courier)}</strong></span><span style="direction:ltr;unicode-bidi:isolate;"><strong>${esc(rt.phones)}</strong></span></div>
+                <div class="route-meta-row"><span>أرقام الفرع وخدمة العملاء: <strong>${esc(rt.branchPhones)}</strong></span></div>
+                <div class="route-meta-row"><span>أرقام الشحن وخدمة العملاء: <strong>${esc(rt.shippingPhones)}</strong></span></div>
+              </div>
+              <div class="card-actions-clean">
+                <button type="button" class="btn-action btn-edit" onclick="openGuideModal('route', '${rt.id}')">تعديل</button>
+                <button type="button" class="btn-action btn-del" onclick="deleteGuideItem('route', '${rt.id}')">حذف</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // 2. كشف المستويات
+      const levelsBox = document.getElementById("levelsContainer");
+      if (!guide.levels.length) {
+        levelsBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد مستويات مسجلة.</div>`;
+      } else {
+        levelsBox.innerHTML = guide.levels.map(lv => `
+          <article class="info-card">
+            <div class="level-top">
+              <span class="level-pct-pill">مستوى ${esc(lv.level)}</span>
+              <span class="level-points-pill">نقاط المستوى: ${esc(lv.points)}</span>
+            </div>
+            <div class="level-details-grid">
+              <div class="level-stat"><span>النقاط المطلوبة لصرف المكافأة</span><strong>${esc(lv.reqPoints)}</strong></div>
+              <div class="level-stat"><span>نقاط شخصية أو أعضاء جدد</span><strong>${esc(lv.reqMembers)}</strong></div>
+              <div class="level-stat"><span>مكافأة الأعضاء (من)</span><strong>${esc(lv.bonusFrom)}</strong></div>
+              <div class="level-stat"><span>مكافأة الأعضاء (إلى)</span><strong>${esc(lv.bonusTo || "-")}</strong></div>
+            </div>
+            <div class="card-actions-clean">
+              <button type="button" class="btn-action btn-edit" onclick="openGuideModal('level', '${lv.id}')">تعديل</button>
+              <button type="button" class="btn-action btn-del" onclick="deleteGuideItem('level', '${lv.id}')">حذف</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // 3. أرقام الفروع والمناديب
+      const contactsBox = document.getElementById("contactsContainer");
+      const contactGroups = ["ارقام الفرع وخدمة العملاء", "ارقام الشحن وخدمة العملاء", "ارقام المناديب"];
+      let cHtml = "";
+      contactGroups.forEach(grp => {
+        const list = guide.contacts.filter(c => c.group === grp);
+        if (list.length) {
+          cHtml += `<h4 class="group-heading">${esc(grp)}</h4>`;
+          list.forEach(item => {
+            cHtml += `
+              <div class="contact-row-card">
+                <div class="contact-role-name">${esc(item.label)}</div>
+                <div class="contact-phones-wrap">
+                  <span class="phone-chip">${esc(item.phones)}</span>
+                  <button type="button" class="btn-action btn-edit" style="padding:5px 10px;" onclick="openGuideModal('contact', '${item.id}')">تعديل</button>
+                  <button type="button" class="btn-action btn-del" style="padding:5px 10px;" onclick="deleteGuideItem('contact', '${item.id}')">حذف</button>
+                </div>
+              </div>
+            `;
+          });
+        }
+      });
+      contactsBox.innerHTML = cHtml || `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد أرقام مسجلة.</div>`;
+
+      // 4. أكواد الفروع
+      const bcBox = document.getElementById("branchCodesContainer");
+      if (!guide.branchCodes.length) {
+        bcBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد أكواد فروع مسجلة.</div>`;
+      } else {
+        bcBox.innerHTML = `
+          <div class="branch-codes-grid">
+            ${guide.branchCodes.map(bc => `
+              <div class="branch-code-item">
+                <div>
+                  <div>${esc(bc.branch)}</div>
+                  <div style="margin-top:4px;"><span class="branch-code-num">${esc(bc.code)}</span></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <button type="button" class="btn-action btn-edit" style="padding:3px 7px;font-size:11px;" onclick="openGuideModal('branchCode', '${bc.id}')">تعديل</button>
+                  <button type="button" class="btn-action btn-del" style="padding:3px 7px;font-size:11px;" onclick="deleteGuideItem('branchCode', '${bc.id}')">حذف</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
       const y = document.getElementById("yearSelect").value;
       const m = document.getElementById("monthSelect").value;
       document.getElementById("periodDisplay").textContent = `${MONTHS[m] || m} ${y}`;
@@ -946,9 +1508,149 @@
       const bucket = getPeriodBucket(db, `${y}-${m}`);
       renderGroupSection("sponsorsList", bucket.sponsors, "sponsor", SPONSOR_GROUPS);
       renderGroupSection("activationsList", bucket.activations, "activation", ACT_GROUPS);
+      renderGuide(bucket.guide);
     }
 
-    function readCompressedImage(file, maxDim, quality, cb) {
+    /* ================= إضافة / تعديل الدليل ================= */
+    function openGuideModal(type, id = "") {
+      const db = loadStore();
+      const bucket = getPeriodBucket(db, currentPeriodKey());
+      const g = bucket.guide;
+      document.getElementById("gType").value = type;
+      document.getElementById("gId").value = id;
+
+      let item = null;
+      let fieldsHtml = "";
+
+      if (type === "route") {
+        item = id ? g.routes.find(x => x.id === id) : null;
+        document.getElementById("guideModalTitle").textContent = item ? "تعديل خط سير" : "إضافة خط سير";
+        fieldsHtml = `
+          <div class="field"><label>اسم خط السير</label><input type="text" id="gfName" value="${esc(item ? item.name : "")}" required /></div>
+          <div class="field"><label>المناطق والقرى (افصل بينهم بفاصلة أو سطر جديد)</label><textarea id="gfAreas" required>${esc(item ? (item.areas || []).join("، ") : "")}</textarea></div>
+          <div class="field"><label>جدول الخروج</label><input type="text" id="gfSchedule" value="${esc(item ? item.schedule : "")}" /></div>
+          <div class="field"><label>المندوب</label><input type="text" id="gfCourier" value="${esc(item ? item.courier : "")}" /></div>
+          <div class="field"><label>أرقام المحمول</label><input type="text" id="gfPhones" value="${esc(item ? item.phones : "")}" /></div>
+          <div class="field"><label>الزون</label><input type="text" id="gfZone" value="${esc(item ? item.zone : "")}" /></div>
+          <div class="field"><label>أرقام الفرع وخدمة العملاء</label><input type="text" id="gfBranchPhones" value="${esc(item ? item.branchPhones : "")}" /></div>
+          <div class="field"><label>أرقام الشحن وخدمة العملاء</label><input type="text" id="gfShippingPhones" value="${esc(item ? item.shippingPhones : "")}" /></div>
+        `;
+      } else if (type === "level") {
+        item = id ? g.levels.find(x => x.id === id) : null;
+        document.getElementById("guideModalTitle").textContent = item ? "تعديل مستوى" : "إضافة مستوى";
+        fieldsHtml = `
+          <div class="field"><label>اسم / نسبة المستوى</label><input type="text" id="gfLevel" value="${esc(item ? item.level : "")}" required /></div>
+          <div class="field"><label>نقاط المستوى</label><input type="text" id="gfPoints" value="${esc(item ? item.points : "")}" required /></div>
+          <div class="field"><label>النقاط المطلوبة لصرف المكافأة</label><input type="text" id="gfReqPoints" value="${esc(item ? item.reqPoints : "")}" /></div>
+          <div class="field"><label>نقاط شخصية أو أعضاء جدد</label><input type="text" id="gfReqMembers" value="${esc(item ? item.reqMembers : "")}" /></div>
+          <div class="field"><label>مكافأة الأعضاء (من)</label><input type="text" id="gfBonusFrom" value="${esc(item ? item.bonusFrom : "")}" /></div>
+          <div class="field"><label>مكافأة الأعضاء (إلى)</label><input type="text" id="gfBonusTo" value="${esc(item ? item.bonusTo : "")}" /></div>
+        `;
+      } else if (type === "contact") {
+        item = id ? g.contacts.find(x => x.id === id) : null;
+        document.getElementById("guideModalTitle").textContent = item ? "تعديل رقم" : "إضافة رقم";
+        const grpVal = item ? item.group : "ارقام الفرع وخدمة العملاء";
+        fieldsHtml = `
+          <div class="field"><label>التصنيف</label>
+            <select id="gfGroup">
+              <option value="ارقام الفرع وخدمة العملاء" ${grpVal === "ارقام الفرع وخدمة العملاء" ? "selected" : ""}>ارقام الفرع وخدمة العملاء</option>
+              <option value="ارقام الشحن وخدمة العملاء" ${grpVal === "ارقام الشحن وخدمة العملاء" ? "selected" : ""}>ارقام الشحن وخدمة العملاء</option>
+              <option value="ارقام المناديب" ${grpVal === "ارقام المناديب" ? "selected" : ""}>ارقام المناديب</option>
+            </select>
+          </div>
+          <div class="field"><label>الاسم / المسمى</label><input type="text" id="gfLabel" value="${esc(item ? item.label : "")}" required /></div>
+          <div class="field"><label>الأرقام</label><input type="text" id="gfContactPhones" value="${esc(item ? item.phones : "")}" required /></div>
+        `;
+      } else if (type === "branchCode") {
+        item = id ? g.branchCodes.find(x => x.id === id) : null;
+        document.getElementById("guideModalTitle").textContent = item ? "تعديل فرع" : "إضافة فرع";
+        fieldsHtml = `
+          <div class="field"><label>اسم الفرع</label><input type="text" id="gfBranch" value="${esc(item ? item.branch : "")}" required /></div>
+          <div class="field"><label>الرقم / الكود</label><input type="text" id="gfCode" value="${esc(item ? item.code : "")}" required /></div>
+        `;
+      }
+
+      document.getElementById("guideFieldsBox").innerHTML = fieldsHtml;
+      document.getElementById("guideModal").classList.add("open");
+    }
+
+    function closeGuideModal() {
+      document.getElementById("guideModal").classList.remove("open");
+    }
+
+    document.getElementById("guideForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const type = document.getElementById("gType").value;
+      const id = document.getElementById("gId").value;
+      const db = loadStore();
+      const bucket = getPeriodBucket(db, currentPeriodKey());
+      const g = bucket.guide;
+
+      if (type === "route") {
+        const rawAreas = document.getElementById("gfAreas").value;
+        const areas = rawAreas.split(/[،,\n]+/).map(s => s.trim()).filter(Boolean);
+        const rec = {
+          id: id || `rt-${Date.now()}`,
+          name: document.getElementById("gfName").value.trim(),
+          areas,
+          schedule: document.getElementById("gfSchedule").value.trim(),
+          courier: document.getElementById("gfCourier").value.trim(),
+          phones: document.getElementById("gfPhones").value.trim(),
+          zone: document.getElementById("gfZone").value.trim(),
+          branchPhones: document.getElementById("gfBranchPhones").value.trim(),
+          shippingPhones: document.getElementById("gfShippingPhones").value.trim()
+        };
+        g.routes = id ? g.routes.map(x => x.id === id ? rec : x) : [...g.routes, rec];
+      } else if (type === "level") {
+        const rec = {
+          id: id || `lv-${Date.now()}`,
+          level: document.getElementById("gfLevel").value.trim(),
+          points: document.getElementById("gfPoints").value.trim(),
+          reqPoints: document.getElementById("gfReqPoints").value.trim(),
+          reqMembers: document.getElementById("gfReqMembers").value.trim(),
+          bonusFrom: document.getElementById("gfBonusFrom").value.trim(),
+          bonusTo: document.getElementById("gfBonusTo").value.trim()
+        };
+        g.levels = id ? g.levels.map(x => x.id === id ? rec : x) : [...g.levels, rec];
+      } else if (type === "contact") {
+        const rec = {
+          id: id || `ct-${Date.now()}`,
+          group: document.getElementById("gfGroup").value,
+          label: document.getElementById("gfLabel").value.trim(),
+          phones: document.getElementById("gfContactPhones").value.trim()
+        };
+        g.contacts = id ? g.contacts.map(x => x.id === id ? rec : x) : [...g.contacts, rec];
+      } else if (type === "branchCode") {
+        const rec = {
+          id: id || `bc-${Date.now()}`,
+          branch: document.getElementById("gfBranch").value.trim(),
+          code: document.getElementById("gfCode").value.trim()
+        };
+        g.branchCodes = id ? g.branchCodes.map(x => x.id === id ? rec : x) : [...g.branchCodes, rec];
+      }
+
+      saveStore(db);
+      renderAll();
+      closeGuideModal();
+      showToast("تم حفظ بيانات الدليل!");
+    });
+
+    function deleteGuideItem(type, id) {
+      if (!confirm("تأكيد الحذف؟")) return;
+      const db = loadStore();
+      const bucket = getPeriodBucket(db, currentPeriodKey());
+      const g = bucket.guide;
+      if (type === "route") g.routes = g.routes.filter(x => x.id !== id);
+      if (type === "level") g.levels = g.levels.filter(x => x.id !== id);
+      if (type === "contact") g.contacts = g.contacts.filter(x => x.id !== id);
+      if (type === "branchCode") g.branchCodes = g.branchCodes.filter(x => x.id !== id);
+      saveStore(db);
+      renderAll();
+      showToast("تم الحذف.");
+    }
+
+    /* ================= صور العروض والهدية ================= */
+    function readHighQualityImage(file, maxDim, quality, cb) {
       const reader = new FileReader();
       reader.onload = function(ev) {
         const img = new Image();
@@ -1005,15 +1707,15 @@
 
     document.getElementById("fCover").addEventListener("change", function(e) {
       const f = e.target.files && e.target.files[0];
-      if (f) readCompressedImage(f, 960, 0.78, v => { draftImgs.cover = v; updatePreviewDisplays(); });
+      if (f) readHighQualityImage(f, 1400, 0.92, v => { draftImgs.cover = v; updatePreviewDisplays(); });
     });
 
     document.getElementById("fGiftImg").addEventListener("change", function(e) {
       const f = e.target.files && e.target.files[0];
-      if (f) readCompressedImage(f, 760, 0.82, v => { draftImgs.giftImg = v; updatePreviewDisplays(); });
+      if (f) readHighQualityImage(f, 1200, 0.94, v => { draftImgs.giftImg = v; updatePreviewDisplays(); });
     });
 
-    function openEditor(kind, id = "") {
+    function openOfferEditor(kind, id = "") {
       const db = loadStore();
       const bucket = getPeriodBucket(db, currentPeriodKey());
       const list = kind === "sponsor" ? bucket.sponsors : bucket.activations;
@@ -1041,7 +1743,7 @@
       document.getElementById("editorModal").classList.add("open");
     }
 
-    function closeEditor() {
+    function closeOfferEditor() {
       document.getElementById("editorModal").classList.remove("open");
     }
 
@@ -1070,8 +1772,8 @@
       const prop = kind === "sponsor" ? "sponsors" : "activations";
       bucket[prop] = id ? bucket[prop].map(x => x.id === id ? rec : x) : [rec, ...bucket[prop]];
       saveStore(db);
-      renderOffers();
-      closeEditor();
+      renderAll();
+      closeOfferEditor();
       showToast("تم الحفظ بنجاح!");
     });
 
@@ -1082,7 +1784,7 @@
       const prop = kind === "sponsor" ? "sponsors" : "activations";
       bucket[prop] = bucket[prop].filter(x => x.id !== id);
       saveStore(db);
-      renderOffers();
+      renderAll();
       showToast("تم الحذف.");
     }
 
@@ -1123,7 +1825,7 @@
           clearInterval(typeTimer);
           typeTimer = null;
         }
-      }, 24);
+      }, 22);
 
       startGiftConfetti();
     }
@@ -1153,7 +1855,7 @@
       c.height = window.innerHeight;
 
       const palette = ["#ff2a8d", "#ffd60a", "#00f5d4", "#ff7b00", "#a855f7", "#ffffff"];
-      const particles = Array.from({ length: 90 }, () => ({
+      const particles = Array.from({ length: 100 }, () => ({
         x: Math.random() * c.width,
         y: Math.random() * -c.height,
         w: 6 + Math.random() * 6,
@@ -1191,11 +1893,9 @@
       requestAnimationFrame(loop);
     }
 
-    // نسخ عروض الشهر السابق
     function copyPreviousMonthOffers() {
       const curYear = parseInt(document.getElementById("yearSelect").value, 10);
       const curMonth = parseInt(document.getElementById("monthSelect").value, 10);
-
       let prevM = curMonth - 1;
       let prevY = curYear;
       if (prevM < 1) { prevM = 12; prevY -= 1; }
@@ -1207,21 +1907,16 @@
         showToast("لا توجد عروض في الشهر السابق لنسخها!");
         return;
       }
-
-      if (!confirm(`هل تريد نسخ عروض (${MONTHS[String(prevM).padStart(2, '0')]} ${prevY}) إلى الشهر الحالي؟`)) return;
-
-      const curKey = currentPeriodKey();
-      db[curKey] = JSON.parse(JSON.stringify(prevBucket));
+      if (!confirm(`نسخ عروض (${MONTHS[String(prevM).padStart(2, '0')]} ${prevY}) إلى الشهر الحالي؟`)) return;
+      db[currentPeriodKey()] = JSON.parse(JSON.stringify(prevBucket));
       saveStore(db);
-      renderOffers();
-      showToast("تم نسخ عروض الشهر السابق بنجاح!");
+      renderAll();
+      showToast("تم نسخ العروض بنجاح!");
     }
 
-    // تصدير واستعادة البيانات (JSON)
     function exportDataBackup() {
       const db = loadStore();
-      const str = JSON.stringify(db, null, 2);
-      const blob = new Blob([str], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `MYWAY_Backup_${new Date().toISOString().slice(0,10)}.json`;
@@ -1242,8 +1937,8 @@
           const parsed = JSON.parse(ev.target.result);
           if (typeof parsed === "object") {
             saveStore(parsed);
-            renderOffers();
-            showToast("تم استعادة النسخة الاحتياطية بنجاح!");
+            renderAll();
+            showToast("تم استعادة النسخة الاحتياطية!");
           }
         } catch (err) {
           alert("ملف غير صالح.");
@@ -1252,7 +1947,7 @@
       reader.readAsText(file);
     }
 
-    renderOffers();
+    renderAll();
   </script>
 </body>
 </html>
