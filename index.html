@@ -2,976 +2,443 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY WAY — مرجع الموظفين الشامل</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
+  <title>MY WAY — المرجع الذكي للموظفين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --primary: #d81676;
-      --primary-dark: #9c0a52;
-      --primary-soft: #fdebf3;
-      --bg: #f4f5fa;
-      --card: #ffffff;
-      --text: #181d29;
-      --muted: #4b5565;
-      --line: #e6e9f2;
-      --danger: #d92d20;
-      --shadow: 0 12px 28px rgba(16, 24, 40, 0.07);
+      --primary: #e91e63;
+      --primary-dark: #880e4f;
+      --primary-gradient: linear-gradient(135deg, #ff2a8d 0%, #9c0a4e 100%);
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      --shadow-glow: 0 10px 20px rgba(233, 30, 99, 0.25);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Cairo", system-ui, -apple-system, Tahoma, Arial, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      overflow-y: auto;
+      outline: none;
     }
 
     body {
-      padding-bottom: 120px;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: "Cairo", system-ui, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 95px;
     }
 
-    /* شاشة مقدمة 4 ثواني */
+    /* شاشة المقدمة الذكية */
     #introSplash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 25% 20%, #ff2a8e 0%, #3a0724 45%, #070709 100%);
+      background: radial-gradient(circle at center, #2a081a 0%, #070709 100%);
       color: #fff;
-      z-index: 500;
+      z-index: 999;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
-
     #introSplash.hide {
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
     }
-
-    .splash-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 14px;
+    .splash-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
-
     .splash-title {
-      margin: 0 0 8px;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 900;
+      background: linear-gradient(90deg, #ff75b5, #ffb3d9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0 0 4px;
     }
-
-    .splash-author {
-      font-size: 17px;
-      font-weight: 900;
-      color: #ff9ed0;
-      margin-bottom: 14px;
-    }
-
-    .splash-bio {
-      max-width: 440px;
-      font-size: 14.5px;
-      line-height: 1.85;
+    .splash-subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
       font-weight: 700;
-      color: #f3f4f6;
-      margin: 0 0 22px;
-      white-space: pre-line;
+      margin-bottom: 20px;
     }
-
     .splash-bar-wrap {
-      width: 210px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.18);
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
-
     .splash-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #ff66b2, #ffd166);
-      animation: fill4s 4s linear forwards;
+      background: var(--primary-gradient);
+      animation: fillBar 4s linear forwards;
     }
+    @keyframes fillBar { to { width: 100%; } }
 
-    @keyframes fill4s {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
-
-    .splash-skip {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.1);
+    /* الهيدر العصري */
+    .app-header {
+      background: var(--primary-gradient);
       color: #fff;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 6px 16px;
-      border-radius: 999px;
-      cursor: pointer;
+      padding: 20px 16px 24px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: var(--shadow-glow);
     }
-
-    .num-pill {
-      display: inline-block;
-      background: #ffe0ee;
-      color: #a30b56;
-      font-weight: 900;
-      padding: 0 7px;
-      border-radius: 7px;
-      direction: ltr;
-      unicode-bidi: isolate;
-      margin: 0 2px;
-    }
-
-    .code-badge {
-      display: inline-block;
-      background: #141824;
-      color: #ffffff;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 9px;
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    .code-badge.amber {
-      background: #b45309;
-      color: #ffffff;
-    }
-
-    .top-header {
-      background: linear-gradient(135deg, #f01e8e 0%, var(--primary-dark) 100%);
-      color: #fff;
-      padding: 18px 16px 20px;
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-      box-shadow: 0 10px 26px rgba(156, 10, 82, 0.25);
-    }
-
-    .header-top-row {
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .period-badge {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
       gap: 10px;
       margin-bottom: 12px;
     }
-
-    .brand-name {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-    }
-
-    .period-picker {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 8px;
+    .select-input, .search-bar input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
       border-radius: 14px;
-      margin-bottom: 10px;
-    }
-
-    .picker-select {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text);
-      background: #fff;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .search-input {
-      flex: 1;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 13px;
+      padding: 10px 14px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-main);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
-
-    .page-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 16px 14px;
-    }
-
-    .section-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-main-title {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 900;
-    }
-
-    .program-heading {
-      margin: 20px 0 10px;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--primary-dark);
-      padding-right: 10px;
-      border-right: 4px solid var(--primary);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .track-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .track-badge.second {
-      background: #d97706;
-    }
-
-    .cover-wrap {
+    .search-bar {
       position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #eceff5;
-      border: 1px solid var(--line);
-      margin-bottom: 12px;
-      cursor: pointer;
     }
 
-    .cover-img {
-      width: 100%;
-      max-height: 255px;
-      object-fit: cover;
-      display: block;
+    /* المحتوى العام */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
     }
-
-    .cover-placeholder {
-      height: 148px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #b91c1c;
-      font-weight: 800;
-      font-size: 13.5px;
-      gap: 4px;
-    }
-
-    .cover-bar {
-      background: rgba(24, 29, 41, 0.78);
-      color: #fff;
-      text-align: center;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .card-title {
-      margin: 0 0 8px;
-      font-size: 16.5px;
+    .section-title {
+      font-size: 18px;
       font-weight: 900;
-    }
-
-    .date-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .watch-gift-btn {
-      width: 100%;
-      border: 1.5px solid #f5b8d5;
-      border-radius: 13px;
-      padding: 10px 14px;
-      background: #fff5fa;
-      color: var(--primary-dark);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .cond-text {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-      line-height: 1.85;
-      font-weight: 700;
-      color: var(--text);
-      white-space: pre-line;
-    }
-
-    .gift-summary-box {
-      background: #fafbfe;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 13px;
-      margin-bottom: 12px;
+      margin: 0 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
-    .gift-name-txt {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--primary-dark);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 999px;
-      padding: 9px 16px;
-    }
-
-    .btn-light {
-      background: #fff;
-      color: var(--primary-dark);
-    }
-
-    .btn-edit {
-      background: #eef3fb;
-      color: #1e3a8a;
-    }
-
-    .btn-copy {
-      background: #ecfdf5;
-      color: #047857;
-    }
-
-    .btn-export {
-      background: #f4f0ff;
-      color: #5b21b6;
-    }
-
-    .btn-del {
-      background: #fef2f2;
-      color: var(--danger);
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    @media (max-width: 580px) {
-      .card-actions {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    /* تنسيقات الجداول الخاصة بالدليل الشامل */
-    .data-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .data-card-title {
-      margin: 0 0 12px;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border-bottom: 2px solid var(--primary-soft);
-      padding-bottom: 8px;
-    }
-
-    .custom-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-    }
-
-    .custom-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: right;
-      font-size: 12.5px;
-      min-width: 480px;
-    }
-
-    .custom-table th {
-      background: #fce4ec;
-      color: #880e4f;
-      font-weight: 900;
-      padding: 9px 11px;
-      border: 1px solid #f8bbd0;
-      white-space: nowrap;
-    }
-
-    .custom-table td {
-      padding: 8px 11px;
-      border: 1px solid var(--line);
-      font-weight: 700;
-    }
-
-    .custom-table tr:nth-child(even) {
-      background: #fafafd;
-    }
-
-    .custom-table tr:hover {
-      background: #f5f5fc;
-    }
-
-    .sub-tabs-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
-
-    .sub-tab-btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .sub-tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* قسم الكتالوج صفحتين جنب بعض مثل الكتاب + تكبير وتصغير */
-    .catalog-upload-panel {
-      background: linear-gradient(145deg, #ffffff 0%, #fff6fb 100%);
-      border: 1.5px dashed #eb6aa8;
-      border-radius: 22px;
+    /* كروت العروض المبسطة بدون زحمة */
+    .offer-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
       padding: 18px;
       margin-bottom: 16px;
-      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
     }
-
-    .catalog-stage-3d {
-      background: #0b0c10;
-      border-radius: 24px;
-      padding: 18px 12px 24px;
-      color: #fff;
-      box-shadow: 0 18px 40px rgba(7, 7, 9, 0.25);
-      margin-bottom: 16px;
-      overflow: hidden;
+    .offer-tag {
+      display: inline-block;
+      background: #fdf2f8;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
     }
-
-    .book-viewport {
-      width: 100%;
-      overflow: auto;
-      padding: 8px 4px;
-      perspective: 1400px;
+    .offer-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 6px;
     }
-
-    .book-spread {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #1b1e29;
-      padding: 8px;
-      border-radius: 16px;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75);
-      transform-origin: center center;
-      transition: transform 0.25s ease;
+    .offer-desc {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.7;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
-
-    .book-spread.flip-next {
-      animation: bookFlipNext 0.55s ease;
-    }
-
-    .book-spread.flip-prev {
-      animation: bookFlipPrev 0.55s ease;
-    }
-
-    @keyframes bookFlipNext {
-      0% { transform: rotateY(-22deg) scale(0.97); opacity: 0.65; }
-      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
-    }
-
-    @keyframes bookFlipPrev {
-      0% { transform: rotateY(22deg) scale(0.97); opacity: 0.65; }
-      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
-    }
-
-    .book-leaf {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      min-height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .book-leaf img {
-      width: 100%;
-      height: auto;
-      display: block;
-      user-select: none;
-    }
-
-    .catalog-search-results {
-      margin-top: 14px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .catalog-hit-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
+    .gift-box-mini {
+      background: #faf5f8;
+      border: 1px dashed #f472b6;
+      border-radius: var(--radius-md);
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-
-    .catalog-controls {
+    .gift-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .card-actions-clean {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-action {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
+      gap: 6px;
+      transition: transform 0.1s ease;
     }
+    .btn-action:active { transform: scale(0.98); }
+    .btn-action-primary { background: var(--primary); color: #fff; }
+    .btn-action-soft { background: #f1f5f9; color: var(--text-main); }
 
-    /* بطاقة المصمم وروابط التواصل والنسخ الاحتياطي */
-    .creator-footer-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 16px;
-      margin-top: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .creator-top {
+    /* دليل البيانات المرجعي الاحترافي (بدون جداول متسحبة) */
+    .sub-nav-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scroll-behavior: smooth;
+    }
+    .sub-nav-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.2);
     }
 
-    .creator-signature {
-      margin: 0;
+    /* كروت القرى والمناطق الشيك */
+    .region-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+    }
+    .region-header {
       font-size: 15px;
       font-weight: 900;
       color: var(--primary-dark);
-    }
-
-    .creator-about {
-      margin: 0 0 12px;
-      font-size: 13px;
-      line-height: 1.75;
-      color: var(--muted);
-      font-weight: 700;
-      white-space: pre-line;
-    }
-
-    .social-row {
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
+      gap: 6px;
+    }
+    .village-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .village-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* كروت أرقام الفروع والمندوبين */
+    .contact-card-item {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Katanog Fullscreen Swiper */
+    .catalog-wrapper {
+      background: #090a0f;
+      border-radius: 24px;
+      padding: 16px;
+      color: #fff;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      position: relative;
+    }
+    .viewport-container {
+      width: 100%;
+      min-height: 380px;
+      max-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      touch-action: pan-x pan-y;
+      border-radius: 16px;
+      background: #12141d;
+    }
+    .spread-canvas-box {
+      display: flex;
+      gap: 8px;
+      transition: transform 0.25s ease-out;
+      transform-origin: center center;
+      max-width: 100%;
+    }
+    .spread-page-img {
+      max-width: 50%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    @media (orientation: portrait) {
+      .spread-canvas-box { flex-direction: column; }
+      .spread-page-img { max-width: 100%; max-height: 45vh; }
+    }
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .social-wa {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .social-fb {
-      background: #1877f2;
-      color: #fff;
-    }
-
-    .empty-box {
-      background: #fff;
-      border: 1.5px dashed #d6dce8;
-      border-radius: 18px;
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .bottom-nav {
+    /* النافبار الثابت العائم (Etisalat App Style) */
+    .floating-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--line);
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 6px 8px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      padding: 8px 6px 11px;
-      z-index: 40;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+      z-index: 100;
     }
-
-    .nav-item {
+    .nav-btn {
       border: none;
       background: transparent;
-      border-radius: 13px;
-      padding: 7px 2px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--muted);
-      cursor: pointer;
+      padding: 8px 4px;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-    }
-
-    .nav-item.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .img-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 12, 18, 0.94);
-      z-index: 120;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .img-modal.open {
-      display: flex;
-    }
-
-    .img-modal img {
-      max-width: 100%;
-      max-height: 84vh;
-      border-radius: 16px;
-    }
-
-    .gift-stage-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #070709;
-      color: #ffffff;
-      z-index: 130;
-      padding: 26px 16px 36px;
-      overflow-y: auto;
-    }
-
-    .gift-stage-modal.open {
-      display: block;
-    }
-
-    .close-btn {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 22px;
-      font-weight: 800;
-      cursor: pointer;
-      z-index: 160;
-    }
-
-    .stage-container {
-      max-width: 540px;
-      margin: 26px auto 0;
-      text-align: center;
-      position: relative;
-      z-index: 140;
-    }
-
-    .bottle-3d-frame {
-      width: 185px;
-      height: 185px;
-      margin: 0 auto 24px;
-      perspective: 900px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .bottle-3d-inner {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-      animation: bottleSpin3D 5.2s ease-in-out infinite;
-    }
-
-    .bottle-3d-inner img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 16px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
-    }
-
-    @keyframes bottleSpin3D {
-      0% { transform: rotateY(-28deg) rotateZ(-4deg) scale(0.96); }
-      50% { transform: rotateY(32deg) rotateZ(5deg) scale(1.06); }
-      100% { transform: rotateY(-28deg) rotateZ(-4deg) scale(0.96); }
-    }
-
-    .stage-headline {
-      margin: 0 0 12px;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .stage-typewriter {
-      font-size: 14.5px;
-      line-height: 1.95;
-      font-weight: 800;
-      color: #f3f4f6;
-      white-space: pre-line;
-      text-align: center;
-    }
-
-    .stage-typewriter .num-pill {
-      background: #ff1f8e;
-      color: #ffffff;
-    }
-
-    .stage-typewriter .code-badge {
-      background: #ff1f8e;
-      color: #ffffff;
-    }
-
-    .edit-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 18, 28, 0.7);
-      z-index: 150;
-      padding: 16px;
-      overflow-y: auto;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .edit-modal.open {
-      display: flex;
-    }
-
-    .edit-box {
-      background: #fff;
-      color: var(--text);
-      width: 100%;
-      max-width: 520px;
-      border-radius: 22px;
-      padding: 18px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .edit-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .field input, .field textarea, .field select {
-      width: 100%;
-      border: 1.5px solid #d5dbe8;
-      border-radius: 12px;
-      padding: 9px 12px;
+      gap: 3px;
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
     }
-
-    .field textarea {
-      min-height: 86px;
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(233, 30, 99, 0.3);
     }
+    .nav-icon { font-size: 18px; }
 
-    .toast-msg {
+    /* Modal / Toast */
+    .toast {
       position: fixed;
-      bottom: 76px;
+      top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #141824;
+      background: #0f172a;
       color: #fff;
-      padding: 8px 18px;
-      border-radius: 999px;
+      padding: 10px 20px;
+      border-radius: 99px;
       font-size: 12.5px;
       font-weight: 800;
-      z-index: 300;
+      z-index: 999;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.3s;
     }
-
-    .toast-msg.show {
-      opacity: 1;
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 135;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <!-- شاشة مقدمة 4 ثواني -->
+
+  <!-- شاشة الانطلاق -->
   <div id="introSplash">
-    <div class="splash-badge">MY WAY • مرجع الموظفين الشامل</div>
-    <h1 class="splash-title">MY WAY</h1>
-    <div class="splash-author">تصميم واعداد مصطفى كمال مصطفي</div>
-    <p id="splashCustomText" class="splash-bio">مرجع سريع ومباشر للموظفين لمتابعة العروض، الهدايا، التنشيطات، الكتالوج، والمناطق والأرقام والمستويات.</p>
-    <div class="splash-bar-wrap">
-      <div class="splash-bar-fill"></div>
+    <div class="splash-card">
+      <h1 class="splash-title">MY WAY</h1>
+      <div class="splash-subtitle">تصميم واعداد مصطفى كمال مصطفي</div>
+      <div class="splash-bar-wrap">
+        <div class="splash-bar-fill"></div>
+      </div>
+      <button type="button" style="background:rgba(255,255,255,0.15);border:none;color:#fff;padding:8px 20px;border-radius:99px;font-family:inherit;font-weight:800;cursor:pointer;" onclick="closeSplash()">دخول المرجع</button>
     </div>
-    <button type="button" class="splash-skip" onclick="dismissIntro()">دخول الآن</button>
   </div>
 
-  <header class="top-header">
-    <div class="header-top-row">
-      <h1 class="brand-name">MY WAY</h1>
-      <span id="periodLabel" style="font-size:13px;font-weight:800;">ديسمبر 2026</span>
+  <!-- الهيدر الرئيسي -->
+  <header class="app-header">
+    <div class="header-top">
+      <h1 class="brand-title">MY WAY</h1>
+      <span class="period-badge" id="periodDisplay">ديسمبر 2026</span>
     </div>
-
-    <div class="period-picker">
-      <select id="yearSel" class="picker-select" aria-label="السنة" onchange="render()"></select>
-      <select id="monthSel" class="picker-select" aria-label="الشهر" onchange="render()">
+    <div class="controls-grid">
+      <select id="yearSelect" class="select-input" onchange="updateView()"></select>
+      <select id="monthSelect" class="select-input" onchange="updateView()">
         <option value="01">يناير</option>
         <option value="02">فبراير</option>
         <option value="03">مارس</option>
@@ -986,1410 +453,369 @@
         <option value="12" selected>ديسمبر</option>
       </select>
     </div>
-
-    <div class="search-row">
-      <input type="search" id="quickSearchInput" class="search-input" placeholder="ابحث بالاسم، الكود، المنطقة، أو الفرع..." oninput="render()" />
-      <button type="button" class="btn btn-light" style="padding:9px 12px;" onclick="clearSearch()">مسح</button>
+    <div class="search-bar">
+      <input type="search" id="searchInput" placeholder="ابحث عن منطقتك، كود العرض، أو رقم المندوب..." oninput="updateView()" />
     </div>
   </header>
 
-  <main class="page-wrap">
-    <!-- 1. العضو الراعي -->
-    <section id="sec-sponsors">
-      <div class="section-top">
-        <h2 class="section-main-title">🎁 برامج العضو الراعي</h2>
-        <button type="button" class="btn btn-primary" onclick="openEditor('sponsor')">+ إضافة برنامج راعي</button>
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- قسم 1: العضو الراعي -->
+    <section id="tab-sponsors">
+      <div class="section-title">
+        <span>🎁 برامج العضو الراعي</span>
       </div>
-      <div id="sponsorsBox"></div>
+      <div id="sponsorsList"></div>
     </section>
 
-    <!-- 2. التنشيطات -->
-    <section id="sec-activations" style="display:none;">
-      <div class="section-top">
-        <h2 class="section-main-title">🎯 التنشيطات</h2>
-        <button type="button" class="btn btn-primary" onclick="openEditor('activation')">+ إضافة تنشيط</button>
+    <!-- قسم 2: التنشيطات -->
+    <section id="tab-activations" style="display:none;">
+      <div class="section-title">
+        <span>🎯 التنشيطات والعروض</span>
       </div>
-      <div id="activationsBox"></div>
+      <div id="activationsList"></div>
     </section>
 
-    <!-- 3. دليل البيانات المرجعي (المناطق والأرقام والمستويات ورقم الفرع) -->
-    <section id="sec-reference-guide" style="display:none;">
-      <div class="section-top">
-        <h2 class="section-main-title">📋 دليل البيانات الشامل</h2>
+    <!-- قسم 3: دليل البيانات المرجعي (المناطق والأرقام) -->
+    <section id="tab-guide" style="display:none;">
+      <div class="sub-nav-tabs">
+        <button type="button" class="sub-tab active" onclick="switchGuideTab('regions', this)">المناطق وخطوط السير</button>
+        <button type="button" class="sub-tab" onclick="switchGuideTab('levels', this)">كشف المستويات</button>
+        <button type="button" class="sub-tab" onclick="switchGuideTab('contacts', this)">أرقام الفرع والمندوبين</button>
+        <button type="button" class="sub-tab" onclick="switchGuideTab('branches', this)">أكواد الفروع</button>
       </div>
-
-      <div class="sub-tabs-row">
-        <button type="button" class="sub-tab-btn active" onclick="switchRefSubTab('all', this)">الكل</button>
-        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('regions', this)">المناطق وخطوط السير</button>
-        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('levels', this)">كشف المستويات</button>
-        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('contacts', this)">أرقام الفرع والشحن</button>
-        <button type="button" class="sub-tab-btn" onclick="switchRefSubTab('branches', this)">أرقام الفروع الكودية</button>
-      </div>
-
-      <div id="referenceGuideContent"></div>
+      <div id="guideContent"></div>
     </section>
 
-    <!-- 4. الكتالوج PDF صفحتين جنب بعض مثل الكتاب + تكبير وتصغير -->
-    <section id="sec-catalog" style="display:none;">
-      <div class="section-top">
-        <h2 class="section-main-title">📖 الكتالوج</h2>
-        <button type="button" id="downloadCatalogPdfBtn" class="btn btn-primary" onclick="downloadStoredCatalogPdf()" style="display:none;">⬇ تحميل الكتالوج PDF</button>
+    <!-- قسم 4: الكتالوج التفاعلي السريع -->
+    <section id="tab-catalog" style="display:none;">
+      <div class="section-title">
+        <span>📖 الكتالوج التفاعلي</span>
+      </div>
+      
+      <div style="background:#fff;border-radius:var(--radius-lg);padding:16px;text-align:center;margin-bottom:16px;border:1px dashed var(--primary);">
+        <p style="margin:0 0 8px;font-weight:800;font-size:13px;">اختر ملف الكتالوج بصيغة PDF لتصفحه بالسحب والتكبير:</p>
+        <input type="file" id="pdfFileInput" accept="application/pdf" style="max-width:100%;" />
+        <div id="pdfStatus" style="font-size:12px;font-weight:700;color:var(--primary);margin-top:6px;"></div>
       </div>
 
-      <div class="catalog-upload-panel">
-        <p style="margin:0 0 10px;font-size:13.5px;font-weight:800;">ارفع ملف الكتالوج PDF ليعرض صفحتين جنب بعض ككتاب مع تكبير وتصغير والبحث داخله</p>
-        <input type="file" id="catalogPdfInput" accept="application/pdf" style="max-width:340px;" />
-        <div id="catalogStatus" style="margin-top:8px;font-size:12.5px;font-weight:800;color:var(--primary-dark);"></div>
-      </div>
-
-      <div id="catalogViewerWrap" style="display:none;" class="catalog-stage-3d">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:12.5px;font-weight:800;">
-          <span id="catalogFileTitle">الكتالوج</span>
-          <span id="catalogPageCounter">صفحة 1-2</span>
-          <span id="catalogZoomLabel">100%</span>
-        </div>
-
-        <div class="book-viewport" id="bookViewport">
-          <div id="bookSpread" class="book-spread" onclick="nextCatalogSpread()">
-            <div class="book-leaf" onclick="event.stopPropagation(); prevCatalogSpread();">
-              <img id="bookLeftImg" src="" alt="الصفحة اليمنى" />
-            </div>
-            <div class="book-leaf" onclick="event.stopPropagation(); nextCatalogSpread();">
-              <img id="bookRightImg" src="" alt="الصفحة اليسرى" />
-            </div>
+      <div id="catalogViewer" class="catalog-wrapper" style="display:none;">
+        <div class="viewport-container" id="swiperViewport">
+          <div class="spread-canvas-box" id="spreadBox">
+            <img id="pageImgLeft" class="spread-page-img" src="" alt="صفحة 1" />
+            <img id="pageImgRight" class="spread-page-img" src="" alt="صفحة 2" />
           </div>
         </div>
 
-        <div class="catalog-controls">
-          <button type="button" class="btn btn-light" onclick="prevCatalogSpread()">← تقليب للخلف</button>
-          <button type="button" class="btn btn-light" onclick="nextCatalogSpread()">تقليب للأمام →</button>
-          <button type="button" class="btn btn-primary" onclick="zoomCatalog(0.25)">تكبير +</button>
-          <button type="button" class="btn btn-primary" onclick="zoomCatalog(-0.25)">تصغير -</button>
-          <button type="button" class="btn btn-light" onclick="resetCatalogZoom()">100%</button>
+        <div class="catalog-toolbar">
+          <button type="button" class="btn-action btn-action-soft" onclick="prevSpread()">الصفحة السابقة</button>
+          <span id="pageIndicator" style="font-size:12px;font-weight:800;">صفحة 1-2</span>
+          <button type="button" class="btn-action btn-action-soft" onclick="nextSpread()">الصفحة التالية</button>
+          <button type="button" class="btn-action btn-action-primary" onclick="zoomCatalog(0.2)">تكبير +</button>
+          <button type="button" class="btn-action btn-action-primary" onclick="zoomCatalog(-0.2)">تصغير -</button>
         </div>
       </div>
-      <div id="catalogSearchBox"></div>
     </section>
 
-    <!-- بطاقة المصمم وأيقونات التواصل والنسخ الاحتياطي -->
-    <footer class="creator-footer-card">
-      <div class="creator-top">
-        <p class="creator-signature">تصميم واعداد مصطفى كمال مصطفي</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-edit" onclick="exportBackupJson()">نسخة احتياطية</button>
-          <label class="btn btn-edit" style="margin:0;">
-            استعادة
-            <input type="file" accept="application/json" onchange="importBackupJson(this)" style="display:none;" />
-          </label>
-        </div>
-      </div>
-      <p class="creator-about">مرجع متكامل ومباشر للموظفين لمتابعة عروض وهدايا وتنشيطات MY WAY، المناطق، المستويات، وأرقام الفروع.</p>
-      <div class="social-row">
-        <a id="waLinkBtn" href="https://wa.me/" target="_blank" rel="noopener" class="social-btn social-wa">
-          <span>💬</span>
-          <span>واتساب</span>
-        </a>
-        <a id="fbLinkBtn" href="https://facebook.com" target="_blank" rel="noopener" class="social-btn social-fb">
-          <span>f</span>
-          <span>فيسبوك</span>
-        </a>
+    <!-- فوتر التوقيع الانيق -->
+    <footer style="text-align:center;margin-top:30px;padding:20px;color:var(--text-muted);">
+      <p style="font-weight:900;color:var(--primary-dark);margin:0 0 6px;">تصميم واعداد مصطفى كمال مصطفي</p>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+        <a href="https://wa.me/" target="_blank" style="background:#22c55e;color:#fff;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:12px;">💬 واتساب</a>
+        <a href="https://facebook.com" target="_blank" style="background:#2563eb;color:#fff;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:12px;">f فيسبوك</a>
       </div>
     </footer>
   </main>
 
-  <nav class="bottom-nav">
-    <button type="button" id="navSponsors" class="nav-item active" onclick="switchTab('sponsors')">
-      <span>🎁</span>
-      <span>العضو الراعي</span>
+  <!-- شريط التنقل السفلي العائم (Etisalat Style) -->
+  <nav class="floating-nav">
+    <button type="button" class="nav-btn active" id="btn-sponsors" onclick="setActiveTab('sponsors')">
+      <span class="nav-icon">🎁</span>
+      <span>الراعي</span>
     </button>
-    <button type="button" id="navActivations" class="nav-item" onclick="switchTab('activations')">
-      <span>🎯</span>
+    <button type="button" class="nav-btn" id="btn-activations" onclick="setActiveTab('activations')">
+      <span class="nav-icon">🎯</span>
       <span>التنشيطات</span>
     </button>
-    <button type="button" id="navRefGuide" class="nav-item" onclick="switchTab('refGuide')">
-      <span>📋</span>
-      <span>دليل البيانات</span>
+    <button type="button" class="nav-btn" id="btn-guide" onclick="setActiveTab('guide')">
+      <span class="nav-icon">📋</span>
+      <span>الدليل</span>
     </button>
-    <button type="button" id="navCatalog" class="nav-item" onclick="switchTab('catalog')">
-      <span>📖</span>
+    <button type="button" class="nav-btn" id="btn-catalog" onclick="setActiveTab('catalog')">
+      <span class="nav-icon">📖</span>
       <span>الكتالوج</span>
     </button>
   </nav>
 
-  <div id="toastBox" class="toast-msg"></div>
-
-  <!-- صورة كاملة -->
-  <div id="imgModal" class="img-modal" onclick="closeImgModal()">
-    <button type="button" class="close-btn" onclick="closeImgModal()">×</button>
-    <img id="imgModalTarget" src="" alt="" onclick="event.stopPropagation()" />
-  </div>
-
-  <!-- شاشة عرض الهدية ثلاثية الأبعاد والكونفيتي -->
-  <div id="giftStageModal" class="gift-stage-modal">
-    <canvas id="confettiCanvas"></canvas>
-    <button type="button" class="close-btn" onclick="closeGiftStage()">×</button>
-    <div class="stage-container">
-      <div id="stageBottleWrap" class="bottle-3d-frame"></div>
-      <h3 id="stageTitle" class="stage-headline"></h3>
-      <div id="stageTypewriter" class="stage-typewriter"></div>
-    </div>
-  </div>
-
-  <!-- إضافة / تعديل عرض أو تنشيط -->
-  <div id="editModal" class="edit-modal" onclick="if(event.target.id==='editModal')closeEditor()">
-    <div class="edit-box" onclick="event.stopPropagation()">
-      <div class="edit-head">
-        <h3 id="editModalTitle" style="margin:0;font-size:16px;font-weight:900;">إضافة</h3>
-        <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeEditor()">×</button>
-      </div>
-      <form id="editForm">
-        <input type="hidden" id="eId" />
-        <input type="hidden" id="eKind" />
-        <div class="field">
-          <label for="eProgram">القسم</label>
-          <select id="eProgram"></select>
-        </div>
-        <div class="field">
-          <label for="eTrack">الشارة / المسار / الفترة</label>
-          <input type="text" id="eTrack" placeholder="مثال: المسار / العرض الأول أو من 2 إلى 6 ديسمبر" />
-        </div>
-        <div class="field">
-          <label for="ePeriod">المدة</label>
-          <input type="text" id="ePeriod" placeholder="مثال: شهر ديسمبر أو من 2 حتي 15 ديسمبر" />
-        </div>
-        <div class="field">
-          <label for="eDesc">الشروط</label>
-          <textarea id="eDesc" required></textarea>
-        </div>
-        <div class="field">
-          <label for="eGiftName">اسم الهدية</label>
-          <input type="text" id="eGiftName" required />
-        </div>
-        <div class="field">
-          <label for="eCode">الكود</label>
-          <input type="text" id="eCode" />
-        </div>
-        <div class="field">
-          <label for="eCover">صورة الغلاف / البوستر</label>
-          <input type="file" id="eCover" accept="image/*" />
-        </div>
-        <div class="field">
-          <label for="eBottle">صورة الهدية (للعرض المتحرك)</label>
-          <input type="file" id="eBottle" accept="image/*" />
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn" style="background:#f1f3f8;" onclick="closeEditor()">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    const MASTER_DB_KEY = "myway_master_storage_v1";
-    const LEGACY_KEYS = [
-      "myway_staff_ref_2026_2060_v2",
-      "myway_staff_ref_2026_2060_v1",
-      "myway_complete_edition_2026_2060_v1",
-      "myway_3d_sponsor_2026_2060_v2",
-      "myway_3d_sponsor_2026_2060_v1"
-    ];
-
-    const MONTHS = {
-      "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
-      "05": "مايو", "06": "يونيو", "07": "يوليو", "08": "أغسطس",
-      "09": "سبتمبر", "10": "أكتوبر", "11": "نوفمبر", "12": "ديسمبر"
-    };
-
-    const SPONSOR_PROGRAMS = [
-      "1. برنامج العضو الراعي للأعضاء الجدد",
-      "2. برنامج العضو الراعي (مسار 2 أعضاء / مسار 5 أعضاء)"
-    ];
-
-    const ACT_PROGRAMS = [
-      "تنشيطات شهر ديسمبر"
-    ];
-
-    /* البيانات المستخرجة من الصور */
-    const REFERENCE_DATA = {
-      // 1. كشف خطوط السير لمناطق شحن الفيوم
-      shippingRoutes: [
-        {
-          region: "اطسا الغرق",
-          areas: ["مفارق ابو النور", "بحبيح", "الحجر", "عتامنة المظاطله", "اللاهون", "هوارة المقطع", "هوارة عدلان", "مساكن التجارة", "الحمام", "دمافين", "الحمودات", "معجون", "دقلو", "الشونة", "شدموه", "العوينات", "الصعيدي", "المحمودية", "الوابور الجديدة", "قرية عك", "ابو صير", "قرية حويل", "منشية بغداد", "منشية عبد المجيد", "منشية الجزائر", "منشية محمد فهمي", "الفيوم الجديدة", "حجز دفتنو"]
-        },
-        {
-          region: "ابشواي هريت",
-          areas: ["مفارق فارون", "يوسف الصديق", "اللواشنه", "النزله", "طهار", "جردو", "ابو عش", "دسييا", "مناشي الخطيب", "المشرك قبلي", "الخريجين", "الخواجات", "عزبة المزارع", "الخلطه", "الابعديه", "قصر الجبالي", "عزبة الشيمي", "اباظه", "المقراني", "السنجأ", "مطول", "حنا حبيب", "ابو دنقاش", "الحامولي", "شعلان", "منشية رحمي", "عزبة جبل سعد", "عزبة ذكي صالح"]
-        },
-        {
-          region: "ابشواي سنهور",
-          areas: ["فيديمين", "ابو شنب", "كحك بحري وقبلي", "كفر عبود", "شكشوك", "العوني", "المشرك بحري", "الرواشديه", "غيضان", "نقاليقه", "زاويه الكرادسه", "بني صالح", "السيليين", "الخالديه", "مدخل وليده", "بريش الشرقية والغربية", "العلويه", "طحاوي", "الراغبي", "عزبة رحيل", "عزبة سلود", "قرية تونس", "الجيلاني", "عزبة عوض", "الشونه", "عزبة معوف", "عزبة تونس", "ابو لطيفه قرية ( 300 )"]
-        },
-        {
-          region: "ابشواي المطاعني",
-          areas: ["ابو كسا", "ابو جنشو", "الحريشي", "النصارية", "العجميين", "ثلاث", "المندره", "الشيخ فضل", "قصر بياض", "سترو القبليه", "كفر عمرو", "عزبة بهنس", "قرية زيد", "البويره", "الاحمديه الجديده", "هويدي عزبة رسلان", "طحاوي", "العطفي", "السنباط", "عزبة الاربعين", "القرابه", "نزله بشير بجوار السنباط", "الحرشاوية", "عزبة بدوي"]
-        },
-        {
-          region: "مركز طاميه",
-          areas: ["دوّار جبله", "سرسنا", "مكتبة الفردوس", "الروضه", "منشية الجمال", "عزبة عفيفتي", "المدينه الصناعيه", "الاخصاص", "مطرطارس", "المقاتله", "دار السلام", "الزريبية", "معصرة صاوي", "كفر محفوظ", "فرفس", "اصلان", "الفاهشيه", "عزبة نجيب الغربي", "كفر عميره", "قرية بشير", "الحمراية الشرقية", "الروبيات", "العزيزية", "عزبة التفتيش"]
-        },
-        {
-          region: "مركز سنورس",
-          areas: ["ترسا", "الكيلو 72", "كوم اوشيم", "قصر رشوان", "جرفس", "الكعابي الجديده", "ابهيت الحجر", "الزاويه الخضراء", "الإعلام", "الملاحه", "قنطره ابو شنيف", "بيهمو", "فانوس", "عزبة الظالم", "بني عثمان", "الشغنب", "عزبة وهدان", "ابو عيطه", "عزبة عبد العظيم"]
-        },
-        {
-          region: "اطسا تطون",
-          areas: ["قلمشاه", "منيا الحيط", "قصر الباسل", "ابو جندير", "دمو", "العدوه", "سيلا", "العامريه", "بحر ابو المير", "نوارة", "حشمت قبلي وبحري", "القاسميه الجديده", "طريق الغرق", "عزبة البويره", "المختلطه", "منشاة علوي", "قرية خلفا", "البسيونية", "قرية ابو السعود", "كفور النيل", "دار العزب", "اللاهون", "الونايسه", "منشية ظافر", "منشية رمزي", "الشهداء", "قرية عاشور", "عزبة حنا", "عزبة الكاشف", "عزبة خورشيد", "عزبة الشركه"]
-        }
+    // البيانات المحفوظة والافتراضية
+    const DATA = {
+      sponsors: [
+        { id: "1", title: "1. برنامج العضو الراعي للأعضاء الجدد", desc: "سجلي علي الاقل 150 نقطة شخصية سجلي عضو جديد مباشر بطلبيه 150 نقطة خلال الفتره من 2 حتي 15 ديسمبر واحصلي علي برفان سبورتي نايت", gift: "برفان سبورتي نايت 30ml", code: "5825" },
+        { id: "2", title: "2. برنامج العضو الراعي (مسار 2 أعضاء)", desc: "سجلي 2 اعضاء جدد مباشرين كل عضو يحقق 300 نقطة علي فاتورة واحدة واحصلي علي", gift: "شامبو ناتشرز بالثوم 615ml", code: "1529" },
+        { id: "3", title: "3. برنامج العضو الراعي (مسار 5 أعضاء)", desc: "سجلي 5 اعضاء جدد مباشرين كل عضو يحقق 300 نقطة واحصلي علي", gift: "برفان جولدن تاتش", code: "5894" }
       ],
-
-      // 2. كشف مكافآت المستويات الجديدة
-      levelsBonus: [
-        { level: "3%", minPoints: 200, maxPoints: 599, minBonus: 13, maxBonus: 39, cond: "عضو جديد بـ 50 نقطة", reqPoints: 50 },
-        { level: "6%", minPoints: 600, maxPoints: 1199, minBonus: 78, maxBonus: 155, cond: "عضو جديد بـ 50 نقطة", reqPoints: 50 },
-        { level: "9%", minPoints: 1200, maxPoints: 2399, minBonus: 233, maxBonus: 466, cond: "عضوان جديدان بـ 50 نقطة", reqPoints: 75 },
-        { level: "12%", minPoints: 2400, maxPoints: 3999, minBonus: 622, maxBonus: 1037, cond: "عضوان جديدان بـ 50 نقطة", reqPoints: 75 },
-        { level: "15%", minPoints: 4000, maxPoints: 6599, minBonus: 1296, maxBonus: 2138, cond: "3 أعضاء جدد بـ 50 نقطة", reqPoints: 100 },
-        { level: "18%", minPoints: 6600, maxPoints: 9999, minBonus: 2566, maxBonus: 3888, cond: "3 أعضاء جدد بـ 50 نقطة", reqPoints: 150 },
-        { level: "21%", minPoints: 10000, maxPoints: 10000, minBonus: 4536, maxBonus: 4536, cond: "4 أعضاء جدد بـ 50 نقطة", reqPoints: 200 }
+      activations: [
+        { id: "a1", title: "تنشيط الفترة 2 إلى 6 ديسمبر", desc: "عدد النقاط المطلوبة: 400 نقطة", gift: "اسبراي رومانس + سبرينج مزيل العرق", code: "4496 + 5632" },
+        { id: "a2", title: "تنشيط الفترة 7 إلى 13 ديسمبر", desc: "عدد النقاط المطلوبة: 550 نقطة", gift: "شاور تندر 2 لتر", code: "1312" }
       ],
-
-      // 3. أرقام الفرع وخدمة العملاء والشحن والمندوبين
-      branchContacts: {
-        staff: [
-          { role: "مدير الفرع", name: "أ / أحمد زكريا", phone: "01021396111" },
-          { role: "كبير الموظفين / خ.ف", name: "أ / عبدالرحمن حسين", phone: "01021292666" },
-          { role: "محاسب الفرع", name: "أ / خالد زكريا", phone: "01006663285" },
-          { role: "شحن الكاش", name: "أفنان محمد / إسراء سيد", phone: "01002706942" },
-          { role: "خدمة عملاء الفرع", name: "أ / ريهام", phone: "01029961047" }
-        ],
-        shippingStaff: [
-          { role: "محاسب الشحن", name: "أ / أحمد ذكي", phone: "01000824283" },
-          { role: "خدمة عملاء الشحن", name: "مصطفي كمال مصطفي", phone: "01050460054" },
-          { role: "خدمة عملاء الشحن", name: "أحمد أسامة", phone: "01026036276" }
-        ],
-        couriers: [
-          { role: "مندوب شحن (زون 4)", name: "عمرو يحيي", phone: "01069987199" },
-          { role: "مندوب شحن (زون 3)", name: "محمود منصور", phone: "01068895885" },
-          { role: "مندوب شحن (زون 2)", name: "عمرو يحيي", phone: "01069987199" },
-          { role: "مندوب شحن (زون 1)", name: "محمود عبدالفتاح", phone: "01064777916" },
-          { role: "مندوب شحن (زون 6)", name: "محمود منصور", phone: "01068895885" },
-          { role: "مندوب شحن (زون 7)", name: "عمرو يحيي", phone: "01069987199" },
-          { role: "مندوب شحن (زون 5)", name: "محمود عبدالفتاح", phone: "01064777916" },
-          { role: "مندوب شحن", name: "محمود منصور", phone: "01117315852" },
-          { role: "مندوب شحن", name: "وليد صابر", phone: "01090220255" }
-        ]
-      },
-
-      // 4. أرقام افتتاحية الفروع الكودية
-      branchCodes: [
-        { name: "اسوان", code: "37" },
-        { name: "اسيوط", code: "63" },
-        { name: "اكتوبر", code: "53" },
-        { name: "الاسماعيلية", code: "14" },
-        { name: "الاقصر", code: "70" },
-        { name: "البحيرة", code: "65" },
-        { name: "الجيزة", code: "56" },
-        { name: "الخليفة", code: "10" },
-        { name: "الرمل", code: "02" },
-        { name: "السويس", code: "33" },
-        { name: "السيوف", code: "57" },
-        { name: "الشحن", code: "11" },
-        { name: "الشرقية", code: "34" },
-        { name: "العجمي", code: "19" },
-        { name: "الغردقة", code: "67" },
-        { name: "الف مسكن", code: "32" },
-        { name: "الفيوم", code: "66" },
-        { name: "القلج", code: "43" },
-        { name: "المحلة", code: "51" },
-        { name: "المطرية", code: "55" },
-        { name: "المعادي", code: "09" },
-        { name: "المنصورة", code: "36" },
-        { name: "المنوفية", code: "54" },
-        { name: "المنيا", code: "06" },
-        { name: "المهندسين", code: "44" },
-        { name: "الوراق", code: "61" },
-        { name: "بنى سويف", code: "13" },
-        { name: "بور سعيد", code: "03" },
-        { name: "حلوان", code: "07" },
-        { name: "دمياط", code: "05" },
-        { name: "سوهاج", code: "59" },
-        { name: "شبرا", code: "16" },
-        { name: "شبرا الخيمة", code: "60" },
-        { name: "شحن اسيوط", code: "73" },
-        { name: "شحن الدلتا", code: "72" },
-        { name: "شحن المنصورة", code: "68" },
-        { name: "شحن بني سويف", code: "71" },
-        { name: "شحن ميامي", code: "69" },
-        { name: "طنطا", code: "35" },
-        { name: "فيصل", code: "08" },
-        { name: "قنا", code: "64" },
-        { name: "كفر الشيخ", code: "62" },
-        { name: "م نصر", code: "58" },
-        { name: "محرم بك", code: "52" },
-        { name: "مطروح", code: "39" },
-        { name: "ميامي", code: "18" }
+      routes: [
+        { region: "اطسا الغرق", areas: ["مفارق ابو النور", "بحبيح", "الحجر", "عتامنة المظاطله", "اللاهون", "هوارة المقطع", "هوارة عدلان", "شدموه", "العوينات", "ابو صير", "منشية الجزائر"] },
+        { region: "ابشواي هريت", areas: ["مفارق فارون", "يوسف الصديق", "اللواشنه", "النزله", "طهار", "جردو", "دسييا", "الخريجين", "قصر الجبالي", "شعلان"] },
+        { region: "مركز طاميه", areas: ["دوّار جبله", "سرسنا", "مكتبة الفردوس", "الروضه", "منشية الجمال", "الاخصاص", "مطرطارس", "الزريبية", "فرفس"] },
+        { region: "مركز سنورس", areas: ["ترسا", "الكيلو 72", "كوم اوشيم", "قصر رشوان", "جرفس", "ابهيت الحجر", "الإعلام", "بيهمو"] }
+      ],
+      levels: [
+        { level: "3%", min: 200, max: 599, bonus: "13 : 39 ج.م", cond: "عضو جديد بـ 50 نقطة" },
+        { level: "6%", min: 600, max: 1199, bonus: "78 : 155 ج.م", cond: "عضو جديد بـ 50 نقطة" },
+        { level: "9%", min: 1200, max: 2399, bonus: "233 : 466 ج.م", cond: "عضوان جديدان بـ 50 نقطة" },
+        { level: "12%", min: 2400, max: 3999, bonus: "622 : 1037 ج.م", cond: "عضوان جديدان بـ 50 نقطة" },
+        { level: "15%", min: 4000, max: 6599, bonus: "1296 : 2138 ج.م", cond: "3 أعضاء جدد بـ 50 نقطة" }
+      ],
+      contacts: [
+        { role: "مدير الفرع", name: "أ / أحمد زكريا", phone: "01021396111" },
+        { role: "محاسب الفرع", name: "أ / خالد زكريا", phone: "01006663285" },
+        { role: "خدمة عملاء الشحن", name: "مصطفي كمال مصطفي", phone: "01050460054" },
+        { role: "مندوب شحن (زون 4)", name: "عمرو يحيي", phone: "01069987199" },
+        { role: "مندوب شحن (زون 3)", name: "محمود منصور", phone: "01068895885" }
+      ],
+      branches: [
+        { name: "الفيوم", code: "66" }, { name: "بنى سويف", code: "13" }, { name: "المنيا", code: "06" },
+        { name: "اسيوط", code: "63" }, { name: "الجيزة", code: "56" }, { name: "طنطا", code: "35" }
       ]
     };
 
-    let draftMedia = { cover: "", bottle: "" };
-    let typewriterTimer = null;
-    let stageStopped = false;
-    let catalogPages = [];
-    let catalogTextPages = [];
-    let spreadStartIdx = 0;
-    let catalogZoom = 1;
-    let storedPdfDataUrl = "";
-    let storedPdfName = "myway-catalog.pdf";
-    let toastTimer = null;
-    let currentRefSubTab = "all";
+    let activeGuideTab = 'regions';
+    let pdfPages = [];
+    let catalogIndex = 0;
+    let catalogZoomScale = 1;
 
-    function normalizeAr(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[أإآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/ؤ/g, "و")
-        .replace(/ئ/g, "ي")
-        .replace(/\s+/g, " ")
-        .trim();
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    function notifyToast(msg) {
-      const el = document.getElementById("toastBox");
-      el.textContent = msg;
-      el.classList.add("show");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    function copyToClipboard(txt, label) {
+      navigator.clipboard.writeText(txt).then(() => showToast(`تم نسخ ${label}`));
     }
 
-    function copyTextValue(txt, label) {
-      if (!txt) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => notifyToast(`تم نسخ ${label}`)).catch(() => fallbackCopy(txt, label));
-      } else {
-        fallbackCopy(txt, label);
-      }
-    }
-
-    function fallbackCopy(txt, label) {
-      const ta = document.createElement("textarea");
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      notifyToast(`تم نسخ ${label}`);
-    }
-
-    function dismissIntro() {
+    function closeSplash() {
       document.getElementById("introSplash").classList.add("hide");
     }
+    setTimeout(closeSplash, 4000);
 
-    setTimeout(dismissIntro, 4000);
-
-    function initYearsRange() {
-      const sel = document.getElementById("yearSel");
-      let html = "";
-      for (let y = 2026; y <= 2060; y++) {
-        html += `<option value="${y}" ${y === 2026 ? "selected" : ""}>${y}</option>`;
-      }
-      sel.innerHTML = html;
+    // بناء خيارات السنين 2026-2060
+    const yearSel = document.getElementById("yearSelect");
+    for (let y = 2026; y <= 2060; y++) {
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = y;
+      yearSel.appendChild(opt);
     }
 
-    function defaultDec2026() {
-      return {
-        sponsors: [
-          {
-            id: "sp-new-1",
-            program: "1. برنامج العضو الراعي للأعضاء الجدد",
-            track: "",
-            isSecondTrack: false,
-            period: "من 2 حتي 15 ديسمبر",
-            desc: "سجلي علي الاقل 150 نقطة شخصية سجلي عضو جديد مباشر بطلبيه 150 نقطة خلال الفتره من 2 حتي 15 ديسمبر واحصلي علي برفان سبورتي نايت",
-            giftName: "برفان سبورتي نايت 30ml",
-            code: "5825",
-            cover: "",
-            bottle: ""
-          },
-          {
-            id: "sp-track-2",
-            program: "2. برنامج العضو الراعي (مسار 2 أعضاء / مسار 5 أعضاء)",
-            track: "المسار / العرض الأول",
-            isSecondTrack: false,
-            period: "شهر ديسمبر",
-            desc: "سجلي علي الاقل 300 نقطة شخصية. سجلي 2 اعضاء جدد مباشرين كل عضو يحقق 300 نقطة علي فاتورة واحدة او تراكمي خلال شهر ديسمبر واحصلي علي",
-            giftName: "شامبو ناتشرز بالثوم 615ml",
-            code: "1529",
-            cover: "",
-            bottle: ""
-          },
-          {
-            id: "sp-track-5",
-            program: "2. برنامج العضو الراعي (مسار 2 أعضاء / مسار 5 أعضاء)",
-            track: "المسار / العرض الثاني",
-            isSecondTrack: true,
-            period: "شهر ديسمبر",
-            desc: "سجلي علي الاقل 300 نقطة شخصية. سجلي 5 اعضاء جدد مباشرين كل عضو يحقق 300 نقطة علي فاتورة واحدة او تراكمي خلال شهر ديسمبر واحصلي علي",
-            giftName: "برفان جولدن تاتش",
-            code: "5894",
-            cover: "",
-            bottle: ""
-          }
-        ],
-        activations: [
-          {
-            id: "act-p1",
-            program: "تنشيطات شهر ديسمبر",
-            track: "من 2 إلى 6 ديسمبر",
-            isSecondTrack: false,
-            period: "من 2 الي 6 ديسمبر",
-            desc: "عدد النقاط المطلوبة: 400 نقطة",
-            giftName: "اسبراي رومانس + سبرينج مزيل العرق بالعنبر",
-            code: "4496 + 5632",
-            cover: "",
-            bottle: ""
-          },
-          {
-            id: "act-p2",
-            program: "تنشيطات شهر ديسمبر",
-            track: "من 7 إلى 13 ديسمبر",
-            isSecondTrack: false,
-            period: "من 7 الي 13 ديسمبر",
-            desc: "عدد النقاط المطلوبة: 550 نقطة",
-            giftName: "شاور تندر 2 لتر",
-            code: "1312",
-            cover: "",
-            bottle: ""
-          },
-          {
-            id: "act-p3",
-            program: "تنشيطات شهر ديسمبر",
-            track: "من 14 إلى 19 ديسمبر",
-            isSecondTrack: false,
-            period: "من 14 الي 19 ديسمبر",
-            desc: "عدد النقاط المطلوبة: 450 نقطة",
-            giftName: "برفان بينك 50 ml",
-            code: "5896",
-            cover: "",
-            bottle: ""
-          },
-          {
-            id: "act-p4",
-            program: "تنشيطات شهر ديسمبر",
-            track: "من 20 إلى 25 ديسمبر",
-            isSecondTrack: false,
-            period: "من 20 الي 25 ديسمبر",
-            desc: "عدد النقاط المطلوبة: 350 نقطة",
-            giftName: "شامبو كليوباترا 615 مل",
-            code: "1740",
-            cover: "",
-            bottle: ""
-          }
-        ]
-      };
-    }
-
-    function loadDB() {
-      try {
-        let master = {};
-        const rawMaster = localStorage.getItem(MASTER_DB_KEY);
-        if (rawMaster) {
-          master = JSON.parse(rawMaster) || {};
-        }
-
-        LEGACY_KEYS.forEach(k => {
-          const rawOld = localStorage.getItem(k);
-          if (!rawOld) return;
-          try {
-            const oldObj = JSON.parse(rawOld);
-            if (!oldObj || typeof oldObj !== "object") return;
-            Object.keys(oldObj).forEach(periodKey => {
-              const bucket = oldObj[periodKey];
-              if (!bucket || typeof bucket !== "object") return;
-              if (!master[periodKey]) {
-                master[periodKey] = {
-                  sponsors: Array.isArray(bucket.sponsors) ? bucket.sponsors : [],
-                  activations: Array.isArray(bucket.activations) ? bucket.activations : []
-                };
-              } else {
-                const existingIds = new Set([
-                  ...(master[periodKey].sponsors || []).map(x => x.id),
-                  ...(master[periodKey].activations || []).map(x => x.id)
-                ]);
-                (bucket.sponsors || []).forEach(sp => {
-                  if (!existingIds.has(sp.id)) master[periodKey].sponsors.push(sp);
-                });
-                (bucket.activations || []).forEach(ac => {
-                  if (!existingIds.has(ac.id)) master[periodKey].activations.push(ac);
-                });
-              }
-            });
-          } catch (e) {}
-        });
-
-        if (!Object.keys(master).length) {
-          master = { "2026-12": defaultDec2026() };
-        }
-        localStorage.setItem(MASTER_DB_KEY, JSON.stringify(master));
-        return master;
-      } catch (e) {
-        return { "2026-12": defaultDec2026() };
-      }
-    }
-
-    function saveDB(db) {
-      try {
-        localStorage.setItem(MASTER_DB_KEY, JSON.stringify(db));
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function curKey() {
-      return `${document.getElementById("yearSel").value}-${document.getElementById("monthSel").value}`;
-    }
-
-    function getBucket(db, k) {
-      if (!db[k]) db[k] = k === "2026-12" ? defaultDec2026() : { sponsors: [], activations: [] };
-      if (!Array.isArray(db[k].sponsors)) db[k].sponsors = [];
-      if (!Array.isArray(db[k].activations)) db[k].activations = [];
-      return db[k];
-    }
-
-    function switchTab(tab) {
-      document.getElementById("sec-sponsors").style.display = tab === "sponsors" ? "block" : "none";
-      document.getElementById("sec-activations").style.display = tab === "activations" ? "block" : "none";
-      document.getElementById("sec-reference-guide").style.display = tab === "refGuide" ? "block" : "none";
-      document.getElementById("sec-catalog").style.display = tab === "catalog" ? "block" : "none";
-
-      document.getElementById("navSponsors").classList.toggle("active", tab === "sponsors");
-      document.getElementById("navActivations").classList.toggle("active", tab === "activations");
-      document.getElementById("navRefGuide").classList.toggle("active", tab === "refGuide");
-      document.getElementById("navCatalog").classList.toggle("active", tab === "catalog");
-
-      if (tab === "refGuide") {
-        renderReferenceGuide();
-      }
+    function setActiveTab(tabKey) {
+      document.querySelectorAll("main section").forEach(sec => sec.style.display = "none");
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      
+      document.getElementById(`tab-${tabKey}`).style.display = "block";
+      document.getElementById(`btn-${tabKey}`).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function switchRefSubTab(sub, btn) {
-      currentRefSubTab = sub;
-      document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
+    function switchGuideTab(subKey, btn) {
+      activeGuideTab = subKey;
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderReferenceGuide();
+      renderGuide();
     }
 
-    function clearSearch() {
-      document.getElementById("quickSearchInput").value = "";
-      render();
+    function updateView() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      renderSponsors(q);
+      renderActivations(q);
+      renderGuide(q);
     }
 
-    function esc(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function renderSponsors(q = "") {
+      const box = document.getElementById("sponsorsList");
+      const list = DATA.sponsors.filter(x => (x.title + x.desc + x.code).toLowerCase().includes(q));
+      box.innerHTML = list.map(item => `
+        <div class="offer-card">
+          <span class="offer-tag">عروض الراعي</span>
+          <h3 class="offer-title">${item.title}</h3>
+          <p class="offer-desc">${item.desc}</p>
+          <div class="gift-summary-box gift-box-mini">
+            <span class="gift-name">🎁 الهدية: ${item.gift}</span>
+            <span style="font-weight:900;background:#0f172a;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;">كود: ${item.code}</span>
+          </div>
+          <div class="card-actions-clean">
+            <button class="btn-action btn-action-primary" onclick="copyToClipboard('${item.code}', 'كود العرض')">نسخ الكود</button>
+            <button class="btn-action btn-action-soft" onclick="copyToClipboard('${item.title} - ${item.desc} - الهدية: ${item.gift}', 'تفاصيل العرض')">نسخ النص</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function highlightNums(str) {
-      return esc(str).replace(/(\b\d+(?:\s*[+\-x×/]\s*\d+)*\b)/g, '<span class="num-pill">$1</span>');
+    function renderActivations(q = "") {
+      const box = document.getElementById("activationsList");
+      const list = DATA.activations.filter(x => (x.title + x.desc + x.code).toLowerCase().includes(q));
+      box.innerHTML = list.map(item => `
+        <div class="offer-card">
+          <span class="offer-tag" style="background:#f0fdf4;color:#16a34a;">تنشيطات الشهر</span>
+          <h3 class="offer-title">${item.title}</h3>
+          <p class="offer-desc">${item.desc}</p>
+          <div class="gift-summary-box gift-box-mini">
+            <span class="gift-name">🎁 الهدية: ${item.gift}</span>
+            <span style="font-weight:900;background:#0f172a;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;">كود: ${item.code}</span>
+          </div>
+          <div class="card-actions-clean">
+            <button class="btn-action btn-action-primary" onclick="copyToClipboard('${item.code}', 'الكود')">نسخ الكود</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function matchesSearch(item, qNorm) {
-      if (!qNorm) return true;
-      const hay = normalizeAr(`${item.program || ""} ${item.track || ""} ${item.period || ""} ${item.desc || ""} ${item.giftName || ""} ${item.code || ""}`);
-      return hay.includes(qNorm);
-    }
-
-    /* عرض الدليل المرجعي الشامل (المناطق والأرقام والمستويات) */
-    function renderReferenceGuide() {
-      const qNorm = normalizeAr(document.getElementById("quickSearchInput").value || "");
-      const container = document.getElementById("referenceGuideContent");
+    function renderGuide(q = "") {
+      const box = document.getElementById("guideContent");
       let html = "";
 
-      const showAll = currentRefSubTab === "all";
-
-      // 1. المناطق وخطوط السير
-      if (showAll || currentRefSubTab === "regions") {
-        const filteredRegs = REFERENCE_DATA.shippingRoutes.map(r => {
-          const matchReg = normalizeAr(r.region).includes(qNorm);
-          const matchedAreas = r.areas.filter(a => normalizeAr(a).includes(qNorm));
-          if (!qNorm || matchReg || matchedAreas.length > 0) {
-            return {
-              region: r.region,
-              areas: qNorm && !matchReg ? matchedAreas : r.areas
-            };
+      if (activeGuideTab === 'regions') {
+        DATA.routes.forEach(r => {
+          if (!q || (r.region + r.areas.join("")).toLowerCase().includes(q)) {
+            html += `
+              <div class="region-card">
+                <div class="region-header">📍 خط سير: ${r.region}</div>
+                <div class="village-grid">
+                  ${r.areas.map(a => `<span class="village-chip">${a}</span>`).join("")}
+                </div>
+              </div>
+            `;
           }
-          return null;
-        }).filter(Boolean);
-
-        if (filteredRegs.length > 0) {
-          html += `
-            <div class="data-card">
-              <div class="data-card-title">📍 المناطق وخطوط السير لشحن الفيوم</div>
-              <div class="custom-table-wrap">
-                <table class="custom-table">
-                  <thead>
-                    <tr>
-                      <th>المنطقة / المركز</th>
-                      <th>القاطعات والقرى التابعة</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${filteredRegs.map(r => `
-                      <tr>
-                        <td style="font-weight:900;color:var(--primary-dark);">${esc(r.region)}</td>
-                        <td>${r.areas.map(a => `<span style="display:inline-block;background:#f0f2f8;padding:2px 7px;margin:2px;border-radius:6px;">${esc(a)}</span>`).join(" ")}</td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      // 2. كشف المكافآت والمستويات
-      if (showAll || currentRefSubTab === "levels") {
-        const filteredLevels = REFERENCE_DATA.levelsBonus.filter(l => {
-          if (!qNorm) return true;
-          return normalizeAr(`${l.level} ${l.cond} ${l.minPoints} ${l.minBonus}`).includes(qNorm);
         });
-
-        if (filteredLevels.length > 0) {
-          html += `
-            <div class="data-card">
-              <div class="data-card-title">📊 كشف مكافآت المستويات الجديدة</div>
-              <div class="custom-table-wrap">
-                <table class="custom-table">
-                  <thead>
-                    <tr>
-                      <th>إسم المستوى</th>
-                      <th>النقاط المطلوبة</th>
-                      <th>النقاط الشخصية / الأعضاء الجدد</th>
-                      <th>مكافأة المستوى (من)</th>
-                      <th>مكافأة المستوى (إلى)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${filteredLevels.map(l => `
-                      <tr>
-                        <td style="font-weight:900;color:var(--primary-dark);">${l.level}</td>
-                        <td>${l.minPoints} : ${l.maxPoints}</td>
-                        <td><span class="num-pill">${l.reqPoints}</span> نقطة (${esc(l.cond)})</td>
-                        <td style="color:#16a34a;font-weight:900;">${l.minBonus} ج.م</td>
-                        <td style="color:#16a34a;font-weight:900;">${l.maxBonus} ج.م</td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
+      } else if (activeGuideTab === 'levels') {
+        DATA.levels.forEach(l => {
+          if (!q || (l.level + l.bonus).toLowerCase().includes(q)) {
+            html += `
+              <div class="contact-card-item">
+                <div>
+                  <strong style="color:var(--primary-dark);font-size:15px;">مستوى ${l.level}</strong>
+                  <div style="font-size:12px;color:var(--text-muted);">${l.min} إلى ${l.max} نقطة</div>
+                </div>
+                <div style="text-align:left;">
+                  <span style="color:#16a34a;font-weight:900;">${l.bonus}</span>
+                </div>
               </div>
-            </div>
-          `;
-        }
-      }
-
-      // 3. أرقام الفرع والمندوبين
-      if (showAll || currentRefSubTab === "contacts") {
-        const allContacts = [
-          ...REFERENCE_DATA.branchContacts.staff,
-          ...REFERENCE_DATA.branchContacts.shippingStaff,
-          ...REFERENCE_DATA.branchContacts.couriers
-        ];
-
-        const filteredContacts = allContacts.filter(c => {
-          if (!qNorm) return true;
-          return normalizeAr(`${c.role} ${c.name} ${c.phone}`).includes(qNorm);
-        });
-
-        if (filteredContacts.length > 0) {
-          html += `
-            <div class="data-card">
-              <div class="data-card-title">📞 أرقام الفرع والشحن والمندوبين</div>
-              <div class="custom-table-wrap">
-                <table class="custom-table">
-                  <thead>
-                    <tr>
-                      <th>الصفة / الوظيفة</th>
-                      <th>الاسم</th>
-                      <th>رقم المحمول</th>
-                      <th>نسخ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${filteredContacts.map(c => `
-                      <tr>
-                        <td>${esc(c.role)}</td>
-                        <td style="font-weight:900;">${esc(c.name)}</td>
-                        <td style="direction:ltr;text-align:right;font-weight:900;color:var(--primary-dark);">${c.phone}</td>
-                        <td><button type="button" class="btn btn-copy" style="padding:3px 8px;font-size:11px;" onclick="copyTextValue('${c.phone}', '${esc(c.name)}')">نسخ الرقم</button></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      // 4. أرقام افتتاحية الفروع
-      if (showAll || currentRefSubTab === "branches") {
-        const filteredBranches = REFERENCE_DATA.branchCodes.filter(b => {
-          if (!qNorm) return true;
-          return normalizeAr(`${b.name} ${b.code}`).includes(qNorm);
-        });
-
-        if (filteredBranches.length > 0) {
-          html += `
-            <div class="data-card">
-              <div class="data-card-title">🏢 أرقام افتتاحية الفروع الكودية</div>
-              <div class="custom-table-wrap">
-                <table class="custom-table">
-                  <thead>
-                    <tr>
-                      <th>الفرع</th>
-                      <th>الرقم الكودي للفرع</th>
-                      <th>نسخ الكود</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${filteredBranches.map(b => `
-                      <tr>
-                        <td style="font-weight:900;">${esc(b.name)}</td>
-                        <td><span class="code-badge">${b.code}</span></td>
-                        <td><button type="button" class="btn btn-copy" style="padding:3px 8px;font-size:11px;" onclick="copyTextValue('${b.code}', 'كود فرع ${esc(b.name)}')">نسخ الكود</button></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      if (!html) {
-        html = `<div class="empty-box">لا توجد بيانات مطابقة لبحثك في الدليل الشامل.</div>`;
-      }
-
-      container.innerHTML = html;
-    }
-
-    function renderCatalogSearch(qNorm) {
-      const box = document.getElementById("catalogSearchBox");
-      if (!catalogPages.length) {
-        box.innerHTML = `<div class="empty-box">ارفع ملف الكتالوج PDF أولاً من تبويب «الكتالوج» ليتم تفعيل البحث في منتجاته.</div>`;
-        return;
-      }
-
-      if (!qNorm) {
-        box.innerHTML = `<div class="empty-box">الكتالوج جاهز (${catalogPages.length} صفحة). اكتب اسم المنتج أو الحروف أو الكود في خانة البحث بالأعلى.</div>`;
-        return;
-      }
-
-      const hits = [];
-      catalogTextPages.forEach((txt, idx) => {
-        if (normalizeAr(txt).includes(qNorm)) {
-          const snippet = txt.replace(/\s+/g, " ").trim().slice(0, 140);
-          hits.push({ pageNum: idx + 1, snippet });
-        }
-      });
-
-      if (!hits.length) {
-        box.innerHTML = `<div class="empty-box">لا توجد نتائج مطابقة في الكتالوج لبحثك.</div>`;
-        return;
-      }
-
-      box.innerHTML = `<div class="catalog-search-results">${
-        hits.map(h => `
-          <div class="catalog-hit-card">
-            <div style="flex:1;min-width:200px;">
-              <div style="font-size:14px;font-weight:900;color:var(--primary-dark);">صفحة ${h.pageNum} في الكتالوج</div>
-              <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px;">${esc(h.snippet || "مطابقة داخل الصفحة")}</div>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="jumpToCatalogPage(${h.pageNum})">فتح الصفحة</button>
-          </div>
-        `).join("")
-      }</div>`;
-    }
-
-    function jumpToCatalogPage(pageNum) {
-      if (!catalogPages.length) return;
-      const zeroIdx = Math.max(0, Math.min(catalogPages.length - 1, pageNum - 1));
-      spreadStartIdx = zeroIdx % 2 === 0 ? zeroIdx : zeroIdx - 1;
-      switchTab("catalog");
-      renderBookSpread("flip-next");
-    }
-
-    function render() {
-      const y = document.getElementById("yearSel").value;
-      const m = document.getElementById("monthSel").value;
-      const qNorm = normalizeAr(document.getElementById("quickSearchInput").value || "");
-      document.getElementById("periodLabel").textContent = `${MONTHS[m] || m} ${y}`;
-
-      const db = loadDB();
-      const b = getBucket(db, `${y}-${m}`);
-
-      renderProgramGroups("sponsorsBox", b.sponsors.filter(x => matchesSearch(x, qNorm)), "sponsor", SPONSOR_PROGRAMS);
-      renderProgramGroups("activationsBox", b.activations.filter(x => matchesSearch(x, qNorm)), "activation", ACT_PROGRAMS);
-      renderCatalogSearch(qNorm);
-      renderReferenceGuide();
-    }
-
-    function cardHtml(item, kind) {
-      const img = item.cover || item.bottle || "";
-      const copySummary = `${item.program}\n${item.period ? `الفترة: ${item.period}\n` : ""}${item.desc}\nالهدية: ${item.giftName}${item.code ? ` | كود: ${item.code}` : ""}`;
-      return `
-        <article class="card" id="card-${item.id}">
-          ${item.track ? `<span class="track-badge ${item.isSecondTrack ? "second" : ""}">${esc(item.track)}</span>` : ""}
-          <div class="cover-wrap" onclick="${img ? `openImgModal('${encodeURIComponent(img)}')` : `openEditor('${kind}', '${item.id}')`}">
-            ${img
-              ? `<img src="${img}" alt="${esc(item.giftName)}" class="cover-img" />`
-              : `<div class="cover-placeholder"><span>لا توجد صورة غلاف</span><span style="font-size:12px;color:#4b5565;">اضغط تعديل لرفع صورة</span></div>`
-            }
-            <div class="cover-bar">اضغط هنا لعرض تفاصيل الصورة الكاملة</div>
-          </div>
-          <h3 class="card-title">${esc(item.program)}</h3>
-          ${item.period ? `<div class="date-chip">📅 ${highlightNums(item.period)}</div>` : ""}
-          <button type="button" class="watch-gift-btn" onclick="openGiftStage('${item.id}', '${kind}')">▶ مشاهدة الهدية</button>
-          <p class="cond-text">${highlightNums(item.desc)}</p>
-          <div class="gift-summary-box">
-            <span class="gift-name-txt">🎁 ${highlightNums(item.giftName)}</span>
-            ${item.code ? `<span class="code-badge ${item.isSecondTrack ? "amber" : ""}" onclick="copyTextValue('${esc(item.code)}', 'الكود')">كود: ${esc(item.code)}</span>` : ""}
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-copy" onclick="copyTextValue(${JSON.stringify(copySummary)}, 'النص')">نسخ</button>
-            <button type="button" class="btn btn-edit" onclick="openEditor('${kind}', '${item.id}')">تعديل</button>
-            <button type="button" class="btn btn-export" onclick="exportCardAsPng('${item.id}')">صورة</button>
-            <button type="button" class="btn btn-export" onclick="exportCardAsPdf('${item.id}')">PDF</button>
-            <button type="button" class="btn btn-del" onclick="deleteItem('${item.id}', '${kind}')">حذف</button>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderProgramGroups(targetId, list, kind, groups) {
-      const el = document.getElementById(targetId);
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-box">لا توجد بيانات مسجلة في هذه الفترة.</div>`;
-        return;
-      }
-      let out = "";
-      const seen = new Set();
-      groups.forEach(grp => {
-        const items = list.filter(x => x.program === grp);
-        if (items.length) {
-          out += `<h3 class="program-heading">${highlightNums(grp)}</h3>`;
-          items.forEach(it => { seen.add(it.id); out += cardHtml(it, kind); });
-        }
-      });
-      const rest = list.filter(x => !seen.has(x.id));
-      if (rest.length) {
-        out += `<h3 class="program-heading">عروض إضافية</h3>`;
-        rest.forEach(it => { out += cardHtml(it, kind); });
-      }
-      el.innerHTML = out;
-    }
-
-    function exportBackupJson() {
-      const payload = {
-        app: "MY WAY",
-        exportedAt: new Date().toISOString(),
-        data: loadDB()
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `myway-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      notifyToast("تم تصدير النسخة الاحتياطية");
-    }
-
-    function importBackupJson(input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = function (ev) {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && parsed.data) {
-            saveDB(parsed.data);
-            render();
-            notifyToast("تمت استعادة النسخة الاحتياطية");
-          } else {
-            alert("ملف النسخة الاحتياطية غير صالح.");
+            `;
           }
-        } catch (e) {
-          alert("تعذر قراءة ملف النسخة الاحتياطية.");
-        }
-      };
-      r.readAsText(f);
-      input.value = "";
+        });
+      } else if (activeGuideTab === 'contacts') {
+        DATA.contacts.forEach(c => {
+          if (!q || (c.role + c.name + c.phone).toLowerCase().includes(q)) {
+            html += `
+              <div class="contact-card-item">
+                <div>
+                  <strong style="font-size:13.5px;">${c.name}</strong> (${c.role})
+                  <div style="font-size:12px;color:var(--primary);font-weight:800;direction:ltr;text-align:right;">${c.phone}</div>
+                </div>
+                <button class="btn-action btn-action-soft" style="flex:0 0 auto;padding:6px 12px;" onclick="copyToClipboard('${c.phone}', '${c.name}')">نسخ الرقم</button>
+              </div>
+            `;
+          }
+        });
+      } else if (activeGuideTab === 'branches') {
+        html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">`;
+        DATA.branches.forEach(b => {
+          if (!q || (b.name + b.code).toLowerCase().includes(q)) {
+            html += `
+              <div class="contact-card-item">
+                <span style="font-weight:800;">${b.name}</span>
+                <span style="background:var(--primary);color:#fff;padding:2px 8px;border-radius:6px;font-weight:900;font-size:12px;">${b.code}</span>
+              </div>
+            `;
+          }
+        });
+        html += `</div>`;
+      }
+      box.innerHTML = html || '<div style="text-align:center;padding:20px;color:var(--text-muted);">لا توجد نتائج مطابقة</div>';
     }
 
-    function exportCardAsPng(id) {
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const item = [...b.sponsors, ...b.activations].find(x => x.id === id);
-      if (!item) return;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = 760;
-      canvas.height = 980;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#d81676";
-      ctx.fillRect(0, 0, canvas.width, 92);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 26px Cairo, Tahoma, sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(`MY WAY — ${item.program}`, 725, 56);
-
-      let y = 135;
-      if (item.period) {
-        ctx.fillStyle = "#9c0a52";
-        ctx.font = "bold 22px Cairo, Tahoma, sans-serif";
-        ctx.fillText(`الفترة: ${item.period}`, 725, y);
-        y += 45;
-      }
-
-      ctx.fillStyle = "#181d29";
-      ctx.font = "bold 21px Cairo, Tahoma, sans-serif";
-      const words = String(item.desc || "").split(" ");
-      let line = "";
-      for (let w of words) {
-        const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > 680) {
-          ctx.fillText(line, 725, y);
-          line = w;
-          y += 36;
-        } else {
-          line = test;
-        }
-      }
-      if (line) {
-        ctx.fillText(line, 725, y);
-        y += 52;
-      }
-
-      ctx.fillStyle = "#fdebf3";
-      ctx.fillRect(36, y - 24, 688, 92);
-      ctx.fillStyle = "#9c0a52";
-      ctx.font = "bold 23px Cairo, Tahoma, sans-serif";
-      ctx.fillText(`الهدية: ${item.giftName}${item.code ? `  |  كود: ${item.code}` : ""}`, 700, y + 30);
-
-      ctx.fillStyle = "#6b7280";
-      ctx.font = "bold 18px Cairo, Tahoma, sans-serif";
-      ctx.fillText("تصميم واعداد مصطفى كمال مصطفي", 725, 935);
-
-      const link = document.createElement("a");
-      link.download = `myway-${id}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
-
-    function exportCardAsPdf(id) {
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const item = [...b.sponsors, ...b.activations].find(x => x.id === id);
-      if (!item) return;
-
-      const win = window.open("", "_blank");
-      if (!win) {
-        alert("اسمح بفتح النوافذ المنبثقة لحفظ ملف PDF.");
-        return;
-      }
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="ar" dir="rtl">
-        <head>
-          <meta charset="UTF-8" />
-          <title>${esc(item.giftName)}</title>
-          <style>
-            body { font-family: Tahoma, Arial, sans-serif; padding: 28px; color: #181d29; line-height: 1.9; }
-            .box { border: 2px solid #d81676; border-radius: 16px; padding: 22px; max-width: 680px; margin: 0 auto; }
-            h2 { color: #d81676; margin-top: 0; }
-            .gift { background: #fdebf3; padding: 12px 16px; border-radius: 10px; font-weight: bold; margin: 16px 0; }
-            .sig { margin-top: 20px; font-size: 13px; color: #555; }
-          </style>
-        </head>
-        <body>
-          <div class="box">
-            <h2>${esc(item.program)}</h2>
-            ${item.period ? `<div><strong>الفترة:</strong> ${esc(item.period)}</div>` : ""}
-            <p>${esc(item.desc).replace(/\n/g, "<br/>")}</p>
-            <div class="gift">الهدية: ${esc(item.giftName)} ${item.code ? `— كود: ${esc(item.code)}` : ""}</div>
-            <div class="sig">تصميم واعداد مصطفى كمال مصطفي</div>
-          </div>
-          <script>window.onload = function(){ window.print(); };<\/script>
-        </body>
-        </html>
-      `);
-      win.document.close();
-    }
-
-    document.getElementById("catalogPdfInput").addEventListener("change", async function (e) {
-      const file = e.target.files && e.target.files[0];
+    // معالج ملف الـ PDF للكتالوج الذكي
+    document.getElementById("pdfFileInput").addEventListener("change", async function(e) {
+      const file = e.target.files[0];
       if (!file) return;
-
-      storedPdfName = file.name || "myway-catalog.pdf";
-      const statusEl = document.getElementById("catalogStatus");
-      statusEl.textContent = "جاري تجهيز الكتالوج وصفحاته...";
+      document.getElementById("pdfStatus").textContent = "جاري تحميل وتجهيز الكتالوج بالدقة العالية...";
 
       const fileReader = new FileReader();
-      fileReader.onload = async function (ev) {
-        storedPdfDataUrl = ev.target.result;
-        document.getElementById("downloadCatalogPdfBtn").style.display = "inline-flex";
+      fileReader.onload = async function() {
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const bytes = new Uint8Array(this.result);
+          const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
 
-        if (window.pdfjsLib && ev.target.result) {
-          try {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-              "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-            const base64 = ev.target.result.split(",")[1];
-            const bin = atob(base64);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-
-            const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
-            const pages = [];
-            const texts = [];
-
-            for (let p = 1; p <= pdfDoc.numPages; p++) {
-              const page = await pdfDoc.getPage(p);
-              const viewport = page.getViewport({ scale: 1.25 });
-              const canvas = document.createElement("canvas");
-              canvas.width = viewport.width;
-              canvas.height = viewport.height;
-              const ctx = canvas.getContext("2d");
-              await page.render({ canvasContext: ctx, viewport }).promise;
-              pages.push(canvas.toDataURL("image/jpeg", 0.8));
-
-              try {
-                const tc = await page.getTextContent();
-                const pageStr = (tc.items || []).map(it => it.str || "").join(" ");
-                texts.push(pageStr);
-              } catch (e) {
-                texts.push("");
-              }
-            }
-
-            catalogPages = pages;
-            catalogTextPages = texts;
-            spreadStartIdx = 0;
-            catalogZoom = 1;
-
-            document.getElementById("catalogFileTitle").textContent = storedPdfName;
-            document.getElementById("catalogViewerWrap").style.display = "block";
-            statusEl.textContent = `تم تجهيز ${pages.length} صفحة؛ البحث في منتجات الكتالوج متاح الآن.`;
-            renderBookSpread();
-            renderCatalogSearch(normalizeAr(document.getElementById("quickSearchInput").value || ""));
-            return;
-          } catch (err) {
-            statusEl.textContent = "تم حفظ الكتالوج؛ يمكنك تحميله مباشرة.";
+          pdfPages = [];
+          for (let p = 1; p <= pdfDoc.numPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const viewport = page.getViewport({ scale: 1.5 }); // دقة عالية جداً
+            const canvas = document.createElement("canvas");
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext("2d");
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            pdfPages.push(canvas.toDataURL("image/jpeg", 0.85));
           }
-        } else {
-          statusEl.textContent = "تم حفظ الكتالوج؛ يمكنك تحميله مباشرة.";
+
+          catalogIndex = 0;
+          document.getElementById("catalogViewer").style.display = "block";
+          document.getElementById("pdfStatus").textContent = `تم تحميل ${pdfPages.length} صفحة بنجاح!`;
+          renderSpread();
+        } catch (err) {
+          document.getElementById("pdfStatus").textContent = "تعذر قراءة ملف PDF.";
         }
       };
-      fileReader.readAsDataURL(file);
+      fileReader.readAsArrayBuffer(file);
     });
 
-    function renderBookSpread(animClass = "") {
-      if (!catalogPages.length) return;
-      const spreadEl = document.getElementById("bookSpread");
-      const leftImg = document.getElementById("bookLeftImg");
-      const rightImg = document.getElementById("bookRightImg");
+    function renderSpread() {
+      if (!pdfPages.length) return;
+      const left = document.getElementById("pageImgLeft");
+      const right = document.getElementById("pageImgRight");
 
-      const firstPage = catalogPages[spreadStartIdx] || "";
-      const secondPage = catalogPages[spreadStartIdx + 1] || "";
+      left.src = pdfPages[catalogIndex] || "";
+      right.src = pdfPages[catalogIndex + 1] || pdfPages[catalogIndex] || "";
+      right.style.display = pdfPages[catalogIndex + 1] ? "block" : "none";
 
-      leftImg.src = firstPage;
-      rightImg.src = secondPage || firstPage;
-      rightImg.style.opacity = secondPage ? "1" : "0.35";
-
-      spreadEl.classList.remove("flip-next", "flip-prev");
-      if (animClass) {
-        void spreadEl.offsetWidth;
-        spreadEl.classList.add(animClass);
-      }
-
-      const endPage = Math.min(catalogPages.length, spreadStartIdx + 2);
-      document.getElementById("catalogPageCounter").textContent =
-        `صفحة ${spreadStartIdx + 1}-${endPage} من ${catalogPages.length}`;
-      spreadEl.style.transform = `scale(${catalogZoom})`;
-      document.getElementById("catalogZoomLabel").textContent = `${Math.round(catalogZoom * 100)}%`;
+      document.getElementById("pageIndicator").textContent = `صفحة ${catalogIndex + 1}-${Math.min(pdfPages.length, catalogIndex + 2)} من ${pdfPages.length}`;
+      document.getElementById("spreadBox").style.transform = `scale(${catalogZoomScale})`;
     }
 
-    function nextCatalogSpread() {
-      if (!catalogPages.length) return;
-      if (spreadStartIdx + 2 < catalogPages.length) {
-        spreadStartIdx += 2;
-      } else {
-        spreadStartIdx = 0;
-      }
-      renderBookSpread("flip-next");
+    function nextSpread() {
+      if (catalogIndex + 2 < pdfPages.length) { catalogIndex += 2; renderSpread(); }
     }
-
-    function prevCatalogSpread() {
-      if (!catalogPages.length) return;
-      if (spreadStartIdx - 2 >= 0) {
-        spreadStartIdx -= 2;
-      } else {
-        spreadStartIdx = Math.max(0, (catalogPages.length - 1) - ((catalogPages.length - 1) % 2));
-      }
-      renderBookSpread("flip-prev");
+    function prevSpread() {
+      if (catalogIndex - 2 >= 0) { catalogIndex -= 2; renderSpread(); }
     }
-
     function zoomCatalog(delta) {
-      catalogZoom = Math.max(0.75, Math.min(2.5, Number((catalogZoom + delta).toFixed(2))));
-      renderBookSpread();
+      catalogZoomScale = Math.max(0.8, Math.min(2.5, catalogZoomScale + delta));
+      renderSpread();
     }
 
-    function resetCatalogZoom() {
-      catalogZoom = 1;
-      renderBookSpread();
-    }
-
-    function downloadStoredCatalogPdf() {
-      if (!storedPdfDataUrl) return;
-      const a = document.createElement("a");
-      a.href = storedPdfDataUrl;
-      a.download = storedPdfName;
-      a.click();
-    }
-
-    function openImgModal(enc) {
-      document.getElementById("imgModalTarget").src = decodeURIComponent(enc);
-      document.getElementById("imgModal").classList.add("open");
-    }
-
-    function closeImgModal() {
-      document.getElementById("imgModal").classList.remove("open");
-    }
-
-    function compressImageFile(file, maxDim, quality, cb) {
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onload = function () {
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          cb(canvas.toDataURL("image/jpeg", quality));
-        };
-        img.onerror = function () { cb(ev.target.result || ""); };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    document.getElementById("eCover").addEventListener("change", function (e) {
-      const f = e.target.files && e.target.files[0];
-      if (f) compressImageFile(f, 960, 0.78, v => { draftMedia.cover = v; });
+    // سحب باللمس للتمرير (Swipe Left / Right)
+    let touchStartX = 0;
+    const viewport = document.getElementById("swiperViewport");
+    viewport.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; });
+    viewport.addEventListener("touchend", e => {
+      let touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) nextSpread();
+      if (touchEndX - touchStartX > 50) prevSpread();
     });
 
-    document.getElementById("eBottle").addEventListener("change", function (e) {
-      const f = e.target.files && e.target.files[0];
-      if (f) compressImageFile(f, 760, 0.82, v => { draftMedia.bottle = v; });
-    });
-
-    function openEditor(kind, id = "") {
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const list = kind === "sponsor" ? b.sponsors : b.activations;
-      const item = id ? list.find(x => x.id === id) : null;
-      const progs = kind === "sponsor" ? SPONSOR_PROGRAMS : ACT_PROGRAMS;
-
-      document.getElementById("eKind").value = kind;
-      document.getElementById("eId").value = item ? item.id : "";
-      document.getElementById("eProgram").innerHTML = progs.map(p => `<option value="${esc(p)}" ${item && item.program === p ? "selected" : ""}>${esc(p)}</option>`).join("");
-      document.getElementById("eTrack").value = item ? (item.track || "") : "";
-      document.getElementById("ePeriod").value = item ? (item.period || "") : "";
-      document.getElementById("eDesc").value = item ? item.desc : "";
-      document.getElementById("eGiftName").value = item ? item.giftName : "";
-      document.getElementById("eCode").value = item ? (item.code || "") : "";
-      document.getElementById("eCover").value = "";
-      document.getElementById("eBottle").value = "";
-
-      draftMedia = {
-        cover: item ? (item.cover || "") : "",
-        bottle: item ? (item.bottle || "") : ""
-      };
-
-      document.getElementById("editModalTitle").textContent = item ? "تعديل" : "إضافة";
-      document.getElementById("editModal").classList.add("open");
-    }
-
-    function closeEditor() {
-      document.getElementById("editModal").classList.remove("open");
-    }
-
-    document.getElementById("editForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const kind = document.getElementById("eKind").value;
-      const id = document.getElementById("eId").value;
-      const trackVal = document.getElementById("eTrack").value.trim();
-
-      const rec = {
-        id: id || `${kind}-${Date.now()}`,
-        program: document.getElementById("eProgram").value,
-        track: trackVal,
-        isSecondTrack: /ثان|5/.test(trackVal),
-        period: document.getElementById("ePeriod").value.trim(),
-        desc: document.getElementById("eDesc").value.trim(),
-        giftName: document.getElementById("eGiftName").value.trim(),
-        code: document.getElementById("eCode").value.trim(),
-        cover: draftMedia.cover,
-        bottle: draftMedia.bottle
-      };
-      if (!rec.desc || !rec.giftName) return;
-
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const prop = kind === "sponsor" ? "sponsors" : "activations";
-      b[prop] = id ? b[prop].map(x => x.id === id ? rec : x) : [rec, ...b[prop]];
-
-      if (!saveDB(db)) {
-        rec.cover = rec.cover ? rec.cover.slice(0, 180000) : "";
-        if (!saveDB(db)) {
-          alert("مساحة التخزين ممتلئة؛ صدّر نسخة احتياطية أو احذف بعض العناصر القديمة.");
-          return;
-        }
-      }
-      render();
-      closeEditor();
-      notifyToast("تم الحفظ");
-    });
-
-    function deleteItem(id, kind) {
-      if (!confirm("تأكيد الحذف؟")) return;
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const prop = kind === "sponsor" ? "sponsors" : "activations";
-      b[prop] = b[prop].filter(x => x.id !== id);
-      saveDB(db);
-      render();
-      notifyToast("تم الحذف");
-    }
-
-    function openGiftStage(id, kind) {
-      const db = loadDB();
-      const b = getBucket(db, curKey());
-      const list = kind === "sponsor" ? b.sponsors : b.activations;
-      const item = list.find(x => x.id === id);
-      if (!item) return;
-
-      document.getElementById("giftStageModal").classList.add("open");
-      document.getElementById("stageTitle").textContent = item.program;
-
-      const wrap = document.getElementById("stageBottleWrap");
-      const activeImg = item.bottle || item.cover || "";
-      wrap.innerHTML = activeImg
-        ? `<div class="bottle-3d-inner"><img src="${activeImg}" alt="${esc(item.giftName)}" /></div>`
-        : `<div class="bottle-3d-inner" style="font-size:66px;">🎁</div>`;
-
-      const fullMsg = `${item.desc}\n\n🎁 الهدية: ${item.giftName}${item.code ? `\n🏷️ الكود: ${item.code}` : ""}`;
-      const outEl = document.getElementById("stageTypewriter");
-      outEl.innerHTML = "";
-      if (typewriterTimer) clearInterval(typewriterTimer);
-
-      let i = 0;
-      let acc = "";
-      typewriterTimer = setInterval(() => {
-        acc += fullMsg.charAt(i);
-        outEl.innerHTML = highlightNums(acc).replace(/(الكود\s*:\s*)([A-Za-z0-9+\-\s]+)/, '$1<span class="code-badge">$2</span>');
-        i++;
-        if (i >= fullMsg.length) {
-          clearInterval(typewriterTimer);
-          typewriterTimer = null;
-        }
-      }, 28);
-
-      runDarkConfetti();
-    }
-
-    function closeGiftStage() {
-      stageStopped = true;
-      if (typewriterTimer) {
-        clearInterval(typewriterTimer);
-        typewriterTimer = null;
-      }
-      document.getElementById("giftStageModal").classList.remove("open");
-    }
-
-    function runDarkConfetti() {
-      stageStopped = false;
-      const c = document.getElementById("confettiCanvas");
-      const ctx = c.getContext("2d");
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-
-      const colors = ["#ff1f8e", "#ffd60a", "#00f5d4", "#ff5400", "#9b5de5", "#ffffff"];
-      const bits = Array.from({ length: 95 }, () => ({
-        x: Math.random() * c.width,
-        y: Math.random() * -c.height,
-        w: 6 + Math.random() * 6,
-        h: 4 + Math.random() * 5,
-        vy: 2.2 + Math.random() * 3.2,
-        vx: -1.1 + Math.random() * 2.2,
-        rot: Math.random() * 6.28,
-        vr: -0.07 + Math.random() * 0.14,
-        col: colors[Math.floor(Math.random() * colors.length)]
-      }));
-
-      function draw() {
-        if (stageStopped) {
-          ctx.clearRect(0, 0, c.width, c.height);
-          return;
-        }
-        ctx.clearRect(0, 0, c.width, c.height);
-        bits.forEach(p => {
-          p.y += p.vy;
-          p.x += p.vx;
-          p.rot += p.vr;
-          if (p.y > c.height + 20) {
-            p.y = -15;
-            p.x = Math.random() * c.width;
-          }
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.col;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-    }
-
-    initYearsRange();
-    render();
+    // تشغيل العرض عند البدء
+    updateView();
   </script>
 </body>
 </html>
