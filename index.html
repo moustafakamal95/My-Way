@@ -1166,88 +1166,71 @@
     }
 
   
-    /* قسم الكتالوج التفاعلي والنسخ الاحتياطي */
-
-    .cat-search-panel {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 12px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-soft);
-    }
-    .cat-filter-pills {
+    /* قسم الكتالوج ثلاثي الأبعاد بحجم الشاشة كاملة */
+    .cat-top-download-bar {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-bottom: 10px;
     }
-    .cat-filter-pill {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text-main);
-      border-radius: 99px;
-      padding: 4px 12px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .cat-filter-pill.active {
-      background: var(--primary);
+    .cat-download-catalog-btn {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
       color: #ffffff;
-      border-color: var(--primary);
-    }
-    .cat-quick-matches {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #e2e8f0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-    .cat-match-chip {
-      background: #fdf2f8;
-      color: var(--primary-dark);
-      border: 1px solid #f472b6;
-      border-radius: 12px;
-      padding: 6px 11px;
+      border: none;
+      border-radius: 14px;
+      padding: 9px 14px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
     }
-
-    .cat-toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .cat-search-input {
-      flex: 1 1 200px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
+    .cat-book-banner {
       background: #ffffff;
-      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
     }
     .cat-upload-label {
       background: var(--primary-gradient);
       color: #ffffff;
-      border-radius: 14px;
-      padding: 10px 16px;
+      border-radius: 15px;
+      padding: 12px 14px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       box-shadow: var(--shadow-glow);
+      text-align: center;
+    }
+    .cat-open-book-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+      text-align: center;
     }
     .cat-grid {
       display: grid;
@@ -1286,212 +1269,175 @@
       color: var(--text-main);
       word-break: break-word;
     }
-    .cat-page-note {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: pre-line;
-      max-height: 54px;
-      overflow: hidden;
-    }
 
-    /* عارض الكتالوج بالتكبير والتنقل */
-
-    .cat-codes-pill {
-      background: #fef08a;
-      color: #0f172a;
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 900;
-    }
-    .cat-page-codes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .cat-code-mini {
-      background: #0f172a;
-      color: #fde047;
-      border-radius: 7px;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 900;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .cat-viewer-modal.book-fullscreen {
-      padding: 10px;
-      background: radial-gradient(circle at center, #1e1b2e 0%, #070709 100%);
-    }
-    .book-stage-3d {
-      position: relative;
-      perspective: 2200px;
-      width: 100%;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .book-3d-leaf {
-      position: relative;
-      transform-style: preserve-3d;
-      transform-origin: center center;
-      transition: transform 0.52s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.36s ease, box-shadow 0.4s ease;
-      max-width: 94vw;
-      max-height: 76vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(255, 255, 255, 0.08);
-    }
-    .book-3d-leaf.flip-right-3d {
-      transform-origin: right center;
-      opacity: 0.15;
-      transform: rotateY(82deg) scale(0.95);
-    }
-    .book-3d-leaf.flip-left-3d {
-      transform-origin: left center;
-      opacity: 0.15;
-      transform: rotateY(-82deg) scale(0.95);
-    }
-    .book-spine-crease {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 24px;
-      transform: translateX(-50%);
-      background: linear-gradient(to right, rgba(0,0,0,0.28), rgba(255,255,255,0.16), rgba(0,0,0,0.32));
-      pointer-events: none;
-      z-index: 4;
-      border-radius: 6px;
-    }
-    .cat-viewer-modal.book-fullscreen {
-      width: 100vw;
-      height: 100dvh;
-      max-width: 100vw;
-      max-height: 100dvh;
-      padding: 10px;
-      background: radial-gradient(circle at center, #1e1b2e 0%, #070709 100%);
-    }
-    .book-full-img {
-      max-width: 96vw;
-      max-height: 78dvh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
-    @media (orientation: landscape) {
-      .book-full-img {
-        max-width: 88vw;
-        max-height: 72dvh;
-      }
-      .cat-viewer-bar {
-        padding: 6px 10px;
-        gap: 6px;
-      }
-    }
-    .book-side-nav {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 68px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(15, 23, 42, 0.68);
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      z-index: 475;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(8px);
-    }
-    .book-side-right { right: 10px; }
-    .book-side-left { left: 10px; }
-    .book-bottom-dock {
-      z-index: 475;
-      width: 100%;
-    }
-    .book-jump-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .book-jump-input {
-      width: 62px;
-      border: 1px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .book-jump-input::placeholder { color: rgba(255,255,255,0.65); }
-
+    /* عارض الكتالوج ثلاثي الأبعاد بحجم شاشة الهاتف كاملة */
     .cat-viewer-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: #070709;
-      color: #fff;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+      background: #050507;
+      color: #ffffff;
       z-index: 460;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .cat-viewer-modal.open { display: flex; }
-    .cat-viewer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 470;
+    .cat-viewer-modal.open {
+      display: block;
     }
-    .cat-viewer-stage {
-      flex: 1;
-      overflow: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 0;
-    }
-    .cat-viewer-img {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 14px;
-      transition: transform 0.2s ease;
-      transform-origin: center center;
-    }
-    .cat-viewer-bar {
+    .book-stage-3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      perspective: 2400px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 10px;
-      border-radius: 18px;
+      overflow: hidden;
+      touch-action: pan-y pinch-zoom;
+      cursor: grab;
     }
-    .cat-vbtn {
+    .book-stage-3d:active {
+      cursor: grabbing;
+    }
+    .book-3d-leaf {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 0.3s ease;
+    }
+    .book-3d-leaf.flip-left-3d {
+      transform-origin: left center;
+      opacity: 0.25;
+      transform: rotateY(-75deg) scale(0.96);
+    }
+    .book-3d-leaf.flip-right-3d {
+      transform-origin: right center;
+      opacity: 0.25;
+      transform: rotateY(75deg) scale(0.96);
+    }
+    .book-spread-row {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      justify-items: stretch;
+      gap: 0;
+      position: relative;
+      background: #050507;
+    }
+    .book-spread-slot {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070709;
+      position: relative;
+    }
+    .book-spread-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      -webkit-user-drag: none;
+    }
+    .book-spread-empty {
+      width: 100%;
+      height: 100%;
+      background: #09090c;
+    }
+    .book-center-gutter {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, rgba(0,0,0,0.55), rgba(255,255,255,0.14), rgba(0,0,0,0.55));
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* أدوات التحكم العائمة (التدوير + البحث رقم الصفحة) تختفي وتظهر بالنقر على الشاشة */
+    .cat-hud-overlay {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 480;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+    .cat-viewer-modal.hud-hidden .cat-hud-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+    .cat-hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      padding: 6px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .cat-hud-btn {
       border: none;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 11px;
       padding: 7px 12px;
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
+    }
+    .cat-hud-close {
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cat-hud-page-input {
+      width: 72px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .cat-hud-page-input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
     }
 
     /* صندوق النسخ الاحتياطي والدمج الآمن */
@@ -1629,6 +1575,7 @@
       <h1 class="brand-title">MY WAY</h1>
       <span class="period-badge" id="periodDisplay">ديسمبر 2026</span>
     </div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button type="button" class="cat-download-catalog-btn" onclick="downloadCatalogFile()">⬇️ تحميل الكتالوج</button></div>
     <div class="controls-grid">
       <select id="yearSelect" class="select-input" onchange="renderAll()"></select>
       <select id="monthSelect" class="select-input" onchange="renderAll()">
@@ -1704,6 +1651,7 @@
     </section>
 
     <!-- قسم 2: الدليل الشامل -->
+      <div class="cat-top-download-bar"><button type="button" class="cat-download-catalog-btn" onclick="downloadCatalogFile()">⬇️ تحميل الكتالوج</button></div>
     <section id="tab-guide" style="display:none;">
       <div class="guide-subtabs">
         <button type="button" class="subtab-btn active" id="subtab-routes" onclick="setGuideSubtab('routes')">📍 المناطق وخطوط السير</button>
@@ -1752,38 +1700,24 @@
       </div>
     </section>
 
-    <!-- قسم 3: الكتالوج التفاعلي المستقل وبحثه الخاص -->
+    <!-- قسم 3: الكتالوج ثلاثي الأبعاد -->
     <section id="tab-catalog" style="display:none;">
+      <div class="cat-top-download-bar">
+        <button type="button" class="cat-download-catalog-btn" onclick="downloadCatalogFile()">⬇️ تحميل الكتالوج</button>
+      </div>
       <div class="section-title">
-        <span>📖 الكتالوج الورقي التفاعلي</span>
+        <span>📖 الكتالوج</span>
         <span id="catalogCountBadge" class="period-pill" style="margin:0;">0 صفحة</span>
       </div>
 
       <div class="cat-book-banner">
-        <div style="font-size:12.5px;font-weight:800;color:#880e4f;">
-          📄 رفع ملف PDF يستخرج تلقائياً: <strong>القسم الورقي</strong> (تقليب ثلاثي الأبعاد + تكبير) و<strong>البحث الفوري</strong> (بالأكواد والحروف والأسماء)
-        </div>
-        <button type="button" class="cat-open-book-btn" onclick="openCatalogBookMode()">📖 فتح القسم الورقي</button>
+        <label class="cat-upload-label" for="catalogFileInput">
+          <span>📄 رفع الكتالوج PDF</span>
+        </label>
+        <input type="file" id="catalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogFiles(event)" />
+        <button type="button" class="cat-open-book-btn" onclick="openCatalogBookMode()">📚 عرض الكتالوج ثلاثي الابعاد</button>
       </div>
       <div id="pdfExtractProgressBox" style="display:none;background:#fff;border:1.5px solid #f472b6;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;font-weight:900;color:#880e4f;"></div>
-
-      <div class="cat-search-panel">
-        <div class="cat-toolbar" style="margin-bottom:8px;">
-          <input type="text" id="catalogSearchInput" class="cat-search-input" placeholder="🔍 بحث فوري في الكتالوج بالكود أو الحرف أو الاسم..." oninput="triggerInstantCatalogSearch()" onkeyup="triggerInstantCatalogSearch()" onsearch="triggerInstantCatalogSearch()" />
-          <button type="button" class="cat-open-book-btn" style="padding:9px 13px;font-size:12px;" onclick="focusCatalogInstantSearch(true)">⚡ بحث فوري</button>
-          <button type="button" id="catalogSearchClearBtn" class="global-search-clear" style="display:none;" onclick="clearCatalogSearch()">مسح ×</button>
-          <label class="cat-upload-label" for="catalogFileInput">
-            <span>+ رفع كتالوج PDF (أو صور)</span>
-          </label>
-          <input type="file" id="catalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogFiles(event)" />
-        </div>
-        <div class="cat-filter-pills">
-          <button type="button" class="cat-filter-pill active" id="cfilter-all" onclick="setCatalogFilterMode('all')">الكل</button>
-          <button type="button" class="cat-filter-pill" id="cfilter-code" onclick="setCatalogFilterMode('code')">🏷️ بحث بالأكواد</button>
-          <button type="button" class="cat-filter-pill" id="cfilter-name" onclick="setCatalogFilterMode('name')">🔤 بحث بالاسم والحرف</button>
-        </div>
-        <div id="catalogQuickMatches" class="cat-quick-matches" style="display:none;"></div>
-      </div>
 
       <div id="catalogGrid" class="cat-grid"></div>
     </section>
@@ -1912,41 +1846,21 @@
   </div>
 
 
-  <!-- الكتالوج الورقي الكامل ثلاثي الأبعاد (رأسي وأفقي - بدون بحث) -->
-  <div id="catalogViewerModal" class="cat-viewer-modal book-fullscreen">
-    <div class="cat-viewer-top">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span id="catViewerTitle" style="font-size:14px;font-weight:900;">صفحة الكتالوج</span>
+  <!-- الكتالوج ثلاثي الأبعاد بحجم الشاشة كاملة -->
+  <div id="catalogViewerModal" class="cat-viewer-modal">
+    <div id="catHudOverlay" class="cat-hud-overlay" onclick="event.stopPropagation()">
+      <div class="cat-hud-group">
+        <button type="button" class="cat-hud-btn" onclick="rotateCatalogPage()">التدوير</button>
+        <input type="number" id="catJumpInput" class="cat-hud-page-input" min="1" placeholder="رقم الصفحة" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpToCatalogPageInput();}" onclick="event.stopPropagation()" />
+        <button type="button" class="cat-hud-btn" onclick="jumpToCatalogPageInput()">بحث رقم الصفحة</button>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button type="button" class="cat-vbtn" onclick="toggleBookFullscreen()">⛶ ملء الشاشة</button>
-        <button type="button" class="cat-vbtn" style="background:#dc2626;" onclick="closeCatalogViewer()">إغلاق ×</button>
-      </div>
+      <button type="button" class="cat-hud-close" onclick="closeCatalogViewer()">×</button>
     </div>
 
-    <div class="cat-viewer-stage book-stage-3d" id="catViewerStage">
-      <button type="button" class="book-side-nav book-side-right" onclick="stepCatalogPage(-1)" title="تقليب لليمين (السابقة)">❯</button>
-      <div id="catBookSheet" class="cat-book-sheet book-3d-leaf">
-        <div class="book-spine-crease"></div>
-        <img id="catViewerImg" class="cat-viewer-img book-full-img" src="" alt="" />
-      </div>
-      <button type="button" class="book-side-nav book-side-left" onclick="stepCatalogPage(1)" title="تقليب لليسار (التالية)">❮</button>
-    </div>
-
-    <div class="book-bottom-dock">
-      <div id="catViewerCaption" class="cat-viewer-caption">اسحب يمين أو شمال أو اضغط الأسهم لتقليب الكتالوج ككتاب ثلاثي الأبعاد</div>
-      <div id="catPageDots" class="cat-page-dots"></div>
-      <div class="cat-viewer-bar">
-        <button type="button" class="cat-vbtn" onclick="stepCatalogPage(-1)">↪ تقليب يمين</button>
-        <button type="button" class="cat-vbtn" onclick="stepCatalogPage(1)">تقليب يسار ↩</button>
-        <button type="button" class="cat-vbtn" onclick="zoomCatalog(0.25)">🔍 تكبير +</button>
-        <button type="button" class="cat-vbtn" onclick="zoomCatalog(-0.25)">🔎 تصغير -</button>
-        <button type="button" class="cat-vbtn" onclick="rotateCatalogPage()">🔄 تدوير</button>
-        <button type="button" class="cat-vbtn" onclick="resetCatalogZoom()">إعادة الضبط</button>
-        <div class="book-jump-box">
-          <input type="number" id="catJumpInput" class="book-jump-input" min="1" placeholder="رقم صـ" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpToCatalogPageInput();}" />
-          <button type="button" class="cat-vbtn" style="background:var(--primary);" onclick="jumpToCatalogPageInput()">اذهب</button>
-        </div>
+    <div class="book-stage-3d" id="catViewerStage" onclick="handleBookStageTap(event)">
+      <div id="catBookSheet" class="book-3d-leaf">
+        <div id="bookSpreadContainer" class="book-spread-row"></div>
+        <div class="book-center-gutter"></div>
       </div>
     </div>
   </div>
@@ -2720,7 +2634,7 @@
       document.getElementById(`tab-${tabKey}`).style.display = "block";
       document.getElementById(`btn-${tabKey}`).classList.add("active");
       if (tabKey === "catalog") {
-        activateCatalogSearchOnLoad();
+        
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3440,221 +3354,67 @@
     }
 
 
-    /* ================= الكتالوج الورقي التفاعلي ثلاثي الأبعاد وبحثه المستقل ================= */
+    /* ================= الكتالوج ثلاثي الأبعاد بشكل كتاب صفحتين أمام بعض ================= */
     let catalogViewerList = [];
-    let catalogViewerIndex = 0;
-    let catalogZoomScale = 1;
+    let catalogSpreadIndex = 0;
     let catalogRotateDeg = 0;
     let catTouchStartX = 0;
     let catTouchStartY = 0;
-    let catalogFilterMode = "all";
+    let catSwipedRecently = false;
 
-    function normalizeSearchText(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[أإآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/ؤ/g, "و")
-        .replace(/ئ/g, "ي")
-        .replace(/[ًٌٍَُِّْـ]/g, "")
-        .trim();
-    }
-
-    function extractPageCodes(page) {
-      const raw = `${page.codes || ""} ${page.title || ""} ${page.note || ""}`;
-      const matches = raw.match(/ [a-zA-Z0-9]{2,10} /g) || [];
-      const codesOnly = matches.filter(tok => /\d/.test(tok));
-      return Array.from(new Set(codesOnly));
-    }
-
-    function matchesCatalogQuery(page, query, mode) {
-      const q = normalizeSearchText(query);
-      if (!q) return true;
-      const titleN = normalizeSearchText(page.title || "");
-      const codesN = normalizeSearchText(page.codes || "");
-      const noteN = normalizeSearchText(page.note || "");
-      const combinedAll = `${titleN} ${codesN} ${noteN}`.trim();
-      const codePool = `${codesN} ${titleN} ${noteN}`.trim();
-      const namePool = `${titleN} ${noteN}`.trim();
-      const tokens = q.split(/\s+/).filter(Boolean);
-
-      if (mode === "code") {
-        return tokens.every(tok => codePool.includes(tok));
-      }
-      if (mode === "name") {
-        return tokens.every(tok => namePool.includes(tok));
-      }
-      return tokens.every(tok => combinedAll.includes(tok));
-    }
-
-    function setCatalogFilterMode(mode) {
-      catalogFilterMode = mode;
-      ["all", "code", "name"].forEach(m => {
-        const btn = document.getElementById(`cfilter-${m}`);
-        if (btn) btn.classList.toggle("active", m === mode);
-      });
-      renderCatalog();
-    }
-
-
-    function triggerInstantCatalogSearch() {
-      renderCatalog();
-    }
-
-    function focusCatalogInstantSearch() {
-      const inp = document.getElementById("catalogSearchInput");
-      if (inp) {
-        inp.disabled = false;
-        inp.readOnly = false;
-        inp.focus({ preventScroll: false });
-      }
-      renderCatalog();
-    }
-
-    function activateCatalogSearchOnLoad() {
-      const inp = document.getElementById("catalogSearchInput");
-      if (inp) {
-        inp.disabled = false;
-        inp.readOnly = false;
-      }
-      renderCatalog();
-    }
-
-    function clearCatalogSearch() {
-      const inp = document.getElementById("catalogSearchInput");
-      if (inp) inp.value = "";
-      renderCatalog();
-    }
-
-    function getFilteredCatalogPages() {
+    function downloadCatalogFile() {
       const db = loadStore();
-      const searchEl = document.getElementById("catalogSearchInput");
-      const q = (searchEl ? searchEl.value : "").trim();
-      const allPages = db.catalog || [];
-      if (!q) return allPages;
-      return allPages.filter(p => matchesCatalogQuery(p, q, catalogFilterMode));
+      const pages = db.catalog || [];
+      if (!pages.length) {
+        showToast("لا يوجد كتالوج مرفوع لتحميله حالياً.");
+        return;
+      }
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        catalogPagesCount: pages.length,
+        catalog: pages
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `myway-catalog-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل ملف الكتالوج!");
     }
 
     function renderCatalog(itemsOverride) {
       const db = loadStore();
       const allPages = Array.isArray(itemsOverride) ? itemsOverride : (db.catalog || []);
-      const searchEl = document.getElementById("catalogSearchInput");
-      const rawQ = (searchEl ? searchEl.value : "").trim();
-      const clearBtn = document.getElementById("catalogSearchClearBtn");
-      if (clearBtn) clearBtn.style.display = rawQ ? "inline-flex" : "none";
-
-      const filtered = rawQ
-        ? allPages.filter(p => matchesCatalogQuery(p, rawQ, catalogFilterMode))
-        : allPages;
 
       const badge = document.getElementById("catalogCountBadge");
       if (badge) {
-        badge.textContent = rawQ
-          ? `${filtered.length} من ${allPages.length} صفحة`
-          : `${allPages.length} صفحة`;
-      }
-
-      const quickBox = document.getElementById("catalogQuickMatches");
-      if (quickBox) {
-        if (rawQ) {
-          const qNorm = normalizeSearchText(rawQ);
-          const matchedItems = [];
-          const seenItemKeys = new Set();
-
-          allPages.forEach(p => {
-            const pProducts = Array.isArray(p.products) && p.products.length
-              ? p.products
-              : parseProductsFromPdfLines(p.note || "", p.image, p.title || "صفحة كتالوج", p.id);
-
-            pProducts.forEach(prod => {
-              const cNorm = normalizeSearchText(prod.code || "");
-              const nNorm = normalizeSearchText(prod.name || "");
-              const rNorm = normalizeSearchText(prod.rawLine || "");
-              const match = catalogFilterMode === "code"
-                ? cNorm.includes(qNorm)
-                : catalogFilterMode === "name"
-                  ? (nNorm.includes(qNorm) || rNorm.includes(qNorm))
-                  : (cNorm.includes(qNorm) || nNorm.includes(qNorm) || rNorm.includes(qNorm));
-              if (match) {
-                const k = `${prod.code}|${nNorm}`;
-                if (!seenItemKeys.has(k)) {
-                  seenItemKeys.add(k);
-                  matchedItems.push({
-                    code: prod.code,
-                    name: prod.name || extractProductSnippetForQuery(p, rawQ),
-                    icon: prod.icon || p.image
-                  });
-                }
-              }
-            });
-
-            if (matchesCatalogQuery(p, rawQ, catalogFilterMode)) {
-              const codesList = extractPageCodes(p);
-              const primaryCode = codesList.find(c => normalizeSearchText(c).includes(qNorm)) || codesList[0] || rawQ;
-              const cleanName = extractProductSnippetForQuery(p, rawQ) || p.title || "منتج الكتالوج";
-              const k = `${primaryCode}|${normalizeSearchText(cleanName)}`;
-              if (!seenItemKeys.has(k)) {
-                seenItemKeys.add(k);
-                matchedItems.push({
-                  code: primaryCode,
-                  name: cleanName,
-                  icon: p.image
-                });
-              }
-            }
-          });
-
-          if (matchedItems.length) {
-            quickBox.style.display = "grid";
-            quickBox.style.gridTemplateColumns = "1fr";
-            quickBox.innerHTML = `<div style="font-size:12px;font-weight:900;color:#880e4f;width:100%;">النتائج المستخرجة (${matchedItems.length}):</div>` +
-              matchedItems.slice(0, 15).map(m => `
-                <div class="gsearch-item" style="margin:0;background:#fff1f7;border-color:#f9a8d4;align-items:center;">
-                  <img src="${m.icon}" alt="${esc(m.name)}" class="gsearch-thumb" style="width:58px;height:58px;border-radius:14px;cursor:default;" />
-                  <div class="gsearch-body">
-                    <span class="gsearch-badge">🏷️ كود: ${esc(m.code)}</span>
-                    <div class="gsearch-title" style="font-size:15px;">${esc(m.name)}</div>
-                  </div>
-                </div>
-              `).join("");
-          } else {
-            quickBox.style.display = "block";
-            quickBox.innerHTML = `<div style="font-size:12px;font-weight:800;color:#64748b;">لا توجد نتائج مطابقة لـ "${esc(rawQ)}" في بيانات الـ PDF المستخرجة.</div>`;
-          }
-        } else {
-          quickBox.style.display = "none";
-          quickBox.innerHTML = "";
-        }
+        badge.textContent = `${allPages.length} صفحة`;
       }
 
       const grid = document.getElementById("catalogGrid");
       if (!grid) return;
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="info-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-weight:800;">
-          ${allPages.length ? `لا توجد صفحات مطابقة لـ "${esc(rawQ)}" في الكتالوج.` : "لا توجد صفحات كتالوج محفوظة بعد. اضغط (+ إضافة صور / صفحات كتالوج) لحفظها بشكل دائم."}
-        </div>`;
+      if (!allPages.length) {
+        grid.innerHTML = `<div class="info-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-weight:800;">لا توجد صفحات كتالوج محفوظة بعد. اضغط (رفع الكتالوج PDF) لإضافة الصفحات.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(page => {
-        const pageCodes = extractPageCodes(page);
-        return `
-          <div class="cat-page-card">
-            <div class="cat-thumb-wrap" onclick="openCatalogViewer('${page.id}')">
-              <img src="${page.image}" alt="${esc(page.title)}" />
-            </div>
-            <div class="cat-page-title">${esc(page.title || "صفحة كتالوج")}</div>
-            ${pageCodes.length ? `<div class="cat-page-codes">${pageCodes.slice(0, 5).map(c => `<span class="cat-code-mini">#${esc(c)}</span>`).join("")}</div>` : ""}
-            ${page.note ? `<div class="cat-page-note">${esc(page.note)}</div>` : ""}
-            <div class="card-actions-clean" style="margin-top:auto;">
-              <button type="button" class="btn-action btn-edit" onclick="openCatalogEditModal('${page.id}')">تعديل</button>
-              <button type="button" class="btn-action btn-del" onclick="deleteCatalogPage('${page.id}')">حذف</button>
-            </div>
+      grid.innerHTML = allPages.map((page, idx) => `
+        <div class="cat-page-card">
+          <div class="cat-thumb-wrap" onclick="openCatalogViewer('${page.id}')">
+            <img src="${page.image}" alt="${esc(page.title || `صفحة ${idx + 1}`)}" />
           </div>
-        `;
-      }).join("");
+          <div class="cat-page-title">${esc(page.title || `صفحة ${idx + 1}`)}</div>
+          <div class="card-actions-clean" style="margin-top:auto;">
+            <button type="button" class="btn-action btn-edit" onclick="openCatalogEditModal('${page.id}')">تعديل</button>
+            <button type="button" class="btn-action btn-del" onclick="deleteCatalogPage('${page.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function setPdfProgress(msg, show = true) {
@@ -3662,109 +3422,6 @@
       if (!box) return;
       box.style.display = show ? "block" : "none";
       box.textContent = msg || "";
-    }
-
-    function extractCodesFromText(text) {
-      if (!text) return "";
-      const matches = String(text).match(/(?:code\s*[:#\-]?\s*|كود\s*[:#\-]?\s*)?\b[a-zA-Z0-9]{3,10}\b/gi) || [];
-      const filtered = matches
-        .map(m => m.replace(/^(?:code|كود)\s*[:#\-]?\s*/i, "").trim())
-        .filter(tok => /\d/.test(tok) && tok.length >= 3);
-      return Array.from(new Set(filtered)).slice(0, 40).join(" ، ");
-    }
-
-    function buildStructuredLinesFromPdfItems(items) {
-      if (!Array.isArray(items) || !items.length) return "";
-      const rows = [];
-      items.forEach(it => {
-        if (!it || typeof it.str !== "string") return;
-        const txt = it.str.trim();
-        if (!txt) return;
-        const y = (it.transform && typeof it.transform[5] === "number") ? Math.round(it.transform[5] / 6) * 6 : 0;
-        const x = (it.transform && typeof it.transform[4] === "number") ? it.transform[4] : 0;
-        let row = rows.find(r => Math.abs(r.y - y) <= 6);
-        if (!row) {
-          row = { y, parts: [] };
-          rows.push(row);
-        }
-        row.parts.push({ x, txt });
-      });
-      rows.sort((a, b) => b.y - a.y);
-      const lines = rows.map(r => {
-        r.parts.sort((a, b) => b.x - a.x);
-        return r.parts.map(p => p.txt).join(" ").replace(/\s+/g, " ").trim();
-      }).filter(Boolean);
-      return lines.join("\n");
-    }
-
-    function parseProductsFromPdfLines(linesText, pageImage, pageTitle, pageId) {
-      const lines = String(linesText || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
-      const products = [];
-      const seenKeys = new Set();
-
-      lines.forEach((line, idx) => {
-        const codeMatches = line.match(/\b\d{3,6}\b/g) || [];
-        if (!codeMatches.length) return;
-
-        // Clean product name by removing standalone numbers/prices/code words
-        const neighborBefore = idx > 0 ? lines[idx - 1] : "";
-        const neighborAfter = idx < lines.length - 1 ? lines[idx + 1] : "";
-        let nameCandidate = line
-          .replace(/(?:code|كود)\s*[:#\-]?\s*/gi, "")
-          .replace(/\b\d+(?:\.\d+)?\b/g, "")
-          .replace(/[|•،,]+/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-
-        if (!nameCandidate || nameCandidate.length < 2) {
-          const fallbackNeighbor = (neighborBefore + " " + neighborAfter)
-            .replace(/(?:code|كود)\s*[:#\-]?\s*/gi, "")
-            .replace(/\b\d+(?:\.\d+)?\b/g, "")
-            .replace(/\s+/g, " ")
-            .trim();
-          nameCandidate = fallbackNeighbor || line;
-        }
-
-        codeMatches.forEach(code => {
-          // Skip common years/volumes if not a product code, unless no other code exists
-          const key = `${code}|${normalizeSearchText(nameCandidate)}`;
-          if (seenKeys.has(key)) return;
-          seenKeys.add(key);
-          products.push({
-            code,
-            name: nameCandidate,
-            rawLine: line,
-            icon: pageImage,
-            pageTitle,
-            pageId
-          });
-        });
-      });
-
-      return products;
-    }
-
-    function extractProductSnippetForQuery(page, query) {
-      const q = normalizeSearchText(query);
-      const rawLines = String(page.note || "")
-        .split(/\n+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-      if (!rawLines.length) return page.title || "";
-      if (!q) return rawLines.slice(0, 2).join(" • ");
-
-      const tokens = q.split(/\s+/).filter(Boolean);
-      const hitLines = rawLines.filter(line => {
-        const nLine = normalizeSearchText(line);
-        return tokens.some(t => nLine.includes(t));
-      });
-
-      if (hitLines.length) {
-        return hitLines.slice(0, 3).map(l =>
-          l.replace(/(?:code|كود)\s*[:#\-]?\s*/gi, "").replace(/\s+/g, " ").trim()
-        ).join(" • ");
-      }
-      return rawLines.slice(0, 2).join(" • ");
     }
 
     async function extractPdfToCatalogPages(file, baseCount) {
@@ -3779,7 +3436,7 @@
       const extractedPages = [];
 
       for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-        setPdfProgress(`⏳ جاري استخراج القسم الورقي والبحث من PDF (${docBaseName}): صفحة ${pageNum} من ${totalPages}...`, true);
+        setPdfProgress(`⏳ جاري تحويل الكتالوج PDF إلى صفحات ثلاثية الأبعاد (${docBaseName}): صفحة ${pageNum} من ${totalPages}...`, true);
         const page = await pdfDoc.getPage(pageNum);
         const viewport = page.getViewport({ scale: 1.75 });
         const canvas = document.createElement("canvas");
@@ -3790,28 +3447,15 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         await page.render({ canvasContext: ctx, viewport }).promise;
 
-        let textContentStr = "";
-        try {
-          const textObj = await page.getTextContent();
-          if (textObj && Array.isArray(textObj.items)) {
-            textContentStr = buildStructuredLinesFromPdfItems(textObj.items);
-          }
-        } catch (textErr) {
-          textContentStr = "";
-        }
-
-        const extractedCodes = extractCodesFromText(textContentStr);
         const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
         const pageId = `cat-pdf-${Date.now()}-${pageNum}-${Math.random().toString(36).slice(2, 6)}`;
         const pageTitle = `${docBaseName} — صفحة ${pageNum}`;
-        const parsedProducts = parseProductsFromPdfLines(textContentStr, dataUrl, pageTitle, pageId);
 
         extractedPages.push({
           id: pageId,
           title: pageTitle,
-          codes: extractedCodes,
-          note: textContentStr.slice(0, 2400),
-          products: parsedProducts.slice(0, 50),
+          codes: "",
+          note: "",
           image: dataUrl,
           sourcePdf: docBaseName,
           pageNumber: pageNum,
@@ -3841,9 +3485,8 @@
             latestDb.catalog = [...(latestDb.catalog || []), ...pages];
             saveStore(latestDb);
             totalAdded += pages.length;
-            activateCatalogSearchOnLoad();
           } catch (err) {
-            showToast(`تعذر قراءة ملف PDF (${file.name}): تأكد من الاتصال بالإنترنت أو ارفع صفحات صور.`);
+            showToast(`تعذر قراءة ملف PDF (${file.name}).`);
           }
         } else {
           await new Promise(resolve => {
@@ -3869,11 +3512,10 @@
 
       setPdfProgress("", false);
       ev.target.value = "";
+      renderCatalog();
 
       if (totalAdded > 0) {
-        activateCatalogSearchOnLoad();
-        focusCatalogInstantSearch(false);
-        showToast(`تم استخراج ${totalAdded} صفحة: القسم الورقي جاهز والبحث الفوري مفعّل!`);
+        showToast(`تم تحويل وإضافة ${totalAdded} صفحة إلى الكتالوج ثلاثي الأبعاد!`);
       }
     }
 
@@ -3898,14 +3540,12 @@
       const db = loadStore();
       db.catalog = (db.catalog || []).map(p => p.id === id ? {
         ...p,
-        title: document.getElementById("catEditTitle").value.trim() || p.title,
-        codes: document.getElementById("catEditCodes").value.trim(),
-        note: document.getElementById("catEditNote").value.trim()
+        title: document.getElementById("catEditTitle").value.trim() || p.title
       } : p);
       saveStore(db);
       renderCatalog();
       closeCatalogEditModal();
-      showToast("تم حفظ بيانات الصفحة والبحث!");
+      showToast("تم حفظ التعديل!");
     });
 
     function deleteCatalogPage(id) {
@@ -3914,129 +3554,113 @@
       db.catalog = (db.catalog || []).filter(p => p.id !== id);
       saveStore(db);
       renderCatalog();
-      showToast("تم حذف الصفحة من الكتالوج.");
+      showToast("تم حذف الصفحة.");
+    }
+
+    function normalizeSpreadStartIndex(idx, total) {
+      if (total <= 0) return 0;
+      const clamped = Math.max(0, Math.min(idx, total - 1));
+      return clamped % 2 === 0 ? clamped : clamped - 1;
     }
 
     function openCatalogBookMode() {
-      const list = getFilteredCatalogPages();
+      const db = loadStore();
+      const list = db.catalog || [];
       if (!list.length) {
-        showToast("أضف صفحة كتالوج أولاً لفتح العرض الورقي.");
+        showToast("ارفع الكتالوج PDF أولاً لفتح العرض ثلاثي الأبعاد.");
         return;
       }
       catalogViewerList = list;
-      catalogViewerIndex = 0;
-      catalogZoomScale = 1;
+      catalogSpreadIndex = 0;
       catalogRotateDeg = 0;
-      updateCatalogViewerSlide();
+      document.getElementById("catalogViewerModal").classList.remove("hud-hidden");
+      renderTwoPageSpread();
       document.getElementById("catalogViewerModal").classList.add("open");
     }
 
     function openCatalogViewer(id) {
-      const list = getFilteredCatalogPages();
+      const db = loadStore();
+      const list = db.catalog || [];
       if (!list.length) return;
       catalogViewerList = list;
-      catalogViewerIndex = Math.max(0, catalogViewerList.findIndex(p => p.id === id));
-      catalogZoomScale = 1;
+      const foundIdx = Math.max(0, catalogViewerList.findIndex(p => p.id === id));
+      catalogSpreadIndex = normalizeSpreadStartIndex(foundIdx, catalogViewerList.length);
       catalogRotateDeg = 0;
-      updateCatalogViewerSlide();
+      document.getElementById("catalogViewerModal").classList.remove("hud-hidden");
+      renderTwoPageSpread();
       document.getElementById("catalogViewerModal").classList.add("open");
     }
 
-    function applyCatalogTransform() {
-      const img = document.getElementById("catViewerImg");
-      if (!img) return;
-      img.style.transform = `scale(${catalogZoomScale}) rotate(${catalogRotateDeg}deg)`;
+    function renderTwoPageSpread() {
+      const container = document.getElementById("bookSpreadContainer");
+      if (!container || !catalogViewerList.length) return;
+
+      const rightPage = catalogViewerList[catalogSpreadIndex] || null;
+      const leftPage = catalogViewerList[catalogSpreadIndex + 1] || null;
+
+      const rightSlotHtml = rightPage
+        ? `<div class="book-spread-slot"><img src="${rightPage.image}" alt="" /></div>`
+        : `<div class="book-spread-slot"><div class="book-spread-empty"></div></div>`;
+
+      const leftSlotHtml = leftPage
+        ? `<div class="book-spread-slot"><img src="${leftPage.image}" alt="" /></div>`
+        : `<div class="book-spread-slot"><div class="book-spread-empty"></div></div>`;
+
+      container.innerHTML = rightSlotHtml + leftSlotHtml;
+      container.style.transform = `rotate(${catalogRotateDeg}deg)`;
     }
 
-    function updateCatalogViewerSlide() {
-      const page = catalogViewerList[catalogViewerIndex];
-      if (!page) return;
-      document.getElementById("catViewerTitle").textContent = `${page.title || "صفحة"} (${catalogViewerIndex + 1} / ${catalogViewerList.length})`;
-
-      const capEl = document.getElementById("catViewerCaption");
-      if (capEl) capEl.textContent = "اسحب يمين أو شمال أو اضغط الأسهم لتقليب الكتالوج ككتاب ثلاثي الأبعاد";
-
-      const dotsEl = document.getElementById("catPageDots");
-      if (dotsEl) {
-        dotsEl.innerHTML = catalogViewerList.slice(0, 35).map((p, idx) => `
-          <button type="button" class="cat-page-pill-btn ${idx === catalogViewerIndex ? "active" : ""}" onclick="jumpToCatalogIndex(${idx})">${idx + 1}</button>
-        `).join("");
-      }
-
-      const jumpInp = document.getElementById("catJumpInput");
-      if (jumpInp) jumpInp.value = String(catalogViewerIndex + 1);
-
-      const img = document.getElementById("catViewerImg");
-      img.src = page.image;
-      applyCatalogTransform();
-    }
-
-    function jumpToCatalogIndex(idx) {
-      if (!catalogViewerList.length || idx < 0 || idx >= catalogViewerList.length) return;
-      catalogViewerIndex = idx;
-      catalogZoomScale = 1;
-      catalogRotateDeg = 0;
-      updateCatalogViewerSlide();
-    }
-
-    function jumpToCatalogPageInput() {
-      const inp = document.getElementById("catJumpInput");
-      if (!inp) return;
-      const num = parseInt(inp.value, 10);
-      if (isNaN(num) || num < 1 || num > catalogViewerList.length) {
-        showToast(`أدخل رقم صفحة من 1 إلى ${catalogViewerList.length}`);
+    function stepCatalogSpread(dir) {
+      if (!catalogViewerList.length) return;
+      const step = dir * 2;
+      const nextIdx = catalogSpreadIndex + step;
+      if (nextIdx < 0 || nextIdx >= catalogViewerList.length) {
         return;
       }
-      jumpToCatalogIndex(num - 1);
-    }
-
-    function stepCatalogPage(delta) {
-      if (!catalogViewerList.length) return;
       const sheet = document.getElementById("catBookSheet");
-      const flipClass = delta > 0 ? "flip-left-3d" : "flip-right-3d";
+      const flipClass = dir > 0 ? "flip-left-3d" : "flip-right-3d";
       if (sheet) sheet.classList.add(flipClass);
       setTimeout(() => {
-        catalogViewerIndex = (catalogViewerIndex + delta + catalogViewerList.length) % catalogViewerList.length;
-        catalogZoomScale = 1;
-        catalogRotateDeg = 0;
-        updateCatalogViewerSlide();
+        catalogSpreadIndex = normalizeSpreadStartIndex(nextIdx, catalogViewerList.length);
+        renderTwoPageSpread();
         if (sheet) {
           sheet.classList.remove("flip-left-3d", "flip-right-3d");
         }
-      }, 240);
-    }
-
-    function toggleBookFullscreen() {
-      const modal = document.getElementById("catalogViewerModal");
-      if (!modal) return;
-      if (!document.fullscreenElement && modal.requestFullscreen) {
-        modal.requestFullscreen().catch(() => {});
-      } else if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-
-    function zoomCatalog(delta) {
-      catalogZoomScale = Math.min(3.5, Math.max(0.75, +(catalogZoomScale + delta).toFixed(2)));
-      applyCatalogTransform();
+      }, 220);
     }
 
     function rotateCatalogPage() {
       catalogRotateDeg = (catalogRotateDeg + 90) % 360;
-      applyCatalogTransform();
+      renderTwoPageSpread();
     }
 
-    function resetCatalogZoom() {
-      catalogZoomScale = 1;
-      catalogRotateDeg = 0;
-      applyCatalogTransform();
+    function jumpToCatalogPageInput() {
+      const inp = document.getElementById("catJumpInput");
+      if (!inp || !catalogViewerList.length) return;
+      const pageNum = parseInt(inp.value, 10);
+      if (isNaN(pageNum) || pageNum < 1 || pageNum > catalogViewerList.length) {
+        showToast(`رقم الصفحة من 1 إلى ${catalogViewerList.length}`);
+        return;
+      }
+      catalogSpreadIndex = normalizeSpreadStartIndex(pageNum - 1, catalogViewerList.length);
+      renderTwoPageSpread();
+      document.getElementById("catalogViewerModal").classList.add("hud-hidden");
+    }
+
+    function handleBookStageTap(ev) {
+      if (catSwipedRecently) {
+        catSwipedRecently = false;
+        return;
+      }
+      const modal = document.getElementById("catalogViewerModal");
+      if (modal) {
+        modal.classList.toggle("hud-hidden");
+      }
     }
 
     function closeCatalogViewer() {
-      if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
       document.getElementById("catalogViewerModal").classList.remove("open");
+      document.getElementById("catalogViewerModal").classList.remove("hud-hidden");
     }
 
     (function initCatalogSwipeGestures() {
@@ -4046,25 +3670,28 @@
         if (!e.touches || !e.touches.length) return;
         catTouchStartX = e.touches[0].clientX;
         catTouchStartY = e.touches[0].clientY;
+        catSwipedRecently = false;
       }, { passive: true });
       stage.addEventListener("touchend", function(e) {
-        if (!e.changedTouches || !e.changedTouches.length || catalogZoomScale > 1.05) return;
+        if (!e.changedTouches || !e.changedTouches.length) return;
         const dx = e.changedTouches[0].clientX - catTouchStartX;
         const dy = e.changedTouches[0].clientY - catTouchStartY;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-          stepCatalogPage(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          catSwipedRecently = true;
+          stepCatalogSpread(dx < 0 ? 1 : -1);
+          setTimeout(() => { catSwipedRecently = false; }, 320);
         }
       }, { passive: true });
     })();
 
     setProgramSubtab("sales");
     renderAll();
-    activateCatalogSearchOnLoad();
+    
     hydrateFromPersistentStorage().then(() => {
       setProgramSubtab("sales");
-      activateCatalogSearchOnLoad();
+      
     });
-    window.addEventListener("DOMContentLoaded", activateCatalogSearchOnLoad);
+    
   </script>
 </body>
 </html>
