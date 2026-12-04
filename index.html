@@ -1344,6 +1344,115 @@
       gap: 6px;
       align-items: center;
     }
+  
+    .cat-view-btn {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+    .cat-view-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .cat-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #070709;
+      color: #ffffff;
+      z-index: 600;
+      flex-direction: column;
+      padding: 14px 14px 22px;
+      overflow-y: auto;
+    }
+    .cat-modal-overlay.open {
+      display: flex;
+    }
+    .cat-modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .cat-modal-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ff75b5;
+      margin: 0;
+    }
+    .cat-modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cat-modal-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 58vh;
+      touch-action: pan-y pinch-zoom;
+    }
+    .cat-modal-img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+    .cat-modal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .cat-nav-btn {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cat-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .cat-page-indicator {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
@@ -1504,6 +1613,7 @@
             <label class="cat-upload-label" for="officialCatalogFileInput">
               <span>📄 رفع الكتالوج pdf</span>
             </label>
+            <button type="button" id="viewOfficialCatalogBtn" class="cat-view-btn" onclick="openCatalogViewer('official')">👁️ عرض الكتالوج</button>
             <input type="file" id="officialCatalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogCategoryUpload(event, 'official')" />
           </div>
           <div id="officialCatalogCount" class="cat-slot-meta">0 صفحة</div>
@@ -1515,6 +1625,7 @@
             <label class="cat-upload-label" for="invoiceCatalogFileInput">
               <span>📄 رفع الكتالوج</span>
             </label>
+            <button type="button" id="viewInvoiceCatalogBtn" class="cat-view-btn" onclick="openCatalogViewer('invoice')">👁️ عرض الكتالوج</button>
             <input type="file" id="invoiceCatalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogCategoryUpload(event, 'invoice')" />
           </div>
           <div id="invoiceCatalogCount" class="cat-slot-meta">0 صفحة</div>
@@ -1674,6 +1785,25 @@
           <button type="submit" class="btn-action btn-add" style="border-radius:12px;flex:0 0 auto;padding:10px 20px;">حفظ التعديل</button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- عارض صفحات الكتالوج -->
+  <div id="catalogViewerModal" class="cat-modal-overlay" onclick="if(event.target.id==='catalogViewerModal')closeCatalogViewer()">
+    <div class="cat-modal-topbar">
+      <h3 id="catViewerHeading" class="cat-modal-title">عرض الكتالوج</h3>
+      <button type="button" class="cat-modal-close" onclick="closeCatalogViewer()">إغلاق ✕</button>
+    </div>
+    <div id="catViewerStage" class="cat-modal-stage">
+      <img id="catViewerImg" class="cat-modal-img" src="" alt="صفحة الكتالوج" />
+      <div id="catViewerPageTitle" style="margin-top:8px;font-size:12.5px;font-weight:800;color:#e2e8f0;text-align:center;"></div>
+    </div>
+    <div class="cat-modal-controls">
+      <button type="button" id="catPrevBtn" class="cat-nav-btn" onclick="stepCatalogPage(-1)">الصفحة السابقة</button>
+      <span id="catPageIndicator" class="cat-page-indicator">1 / 1</span>
+      <button type="button" id="catNextBtn" class="cat-nav-btn" onclick="stepCatalogPage(1)">الصفحة التالية</button>
+      <button type="button" class="cat-nav-btn" style="background:#334155;" onclick="toggleCatalogZoom()">🔍 تكبير / تصغير</button>
     </div>
   </div>
 
@@ -3183,13 +3313,93 @@
       showToast("تم تحميل ملف الكتالوج!");
     }
 
+    let viewerCategory = "official";
+    let viewerPageIndex = 0;
+    let viewerZoomLevel = 1;
+    let touchStartX = 0;
+
     function renderCatalog() {
       const db = ensureCatalogBuckets(loadStore());
+      const offLen = (db.officialCatalog || []).length;
+      const invLen = (db.invoiceCatalog || []).length;
       const offEl = document.getElementById("officialCatalogCount");
       const invEl = document.getElementById("invoiceCatalogCount");
-      if (offEl) offEl.textContent = `${(db.officialCatalog || []).length} صفحة`;
-      if (invEl) invEl.textContent = `${(db.invoiceCatalog || []).length} صفحة`;
+      const offBtn = document.getElementById("viewOfficialCatalogBtn");
+      const invBtn = document.getElementById("viewInvoiceCatalogBtn");
+      if (offEl) offEl.textContent = `${offLen} صفحة`;
+      if (invEl) invEl.textContent = `${invLen} صفحة`;
+      if (offBtn) offBtn.disabled = offLen === 0;
+      if (invBtn) invBtn.disabled = invLen === 0;
     }
+
+    function openCatalogViewer(category) {
+      const db = ensureCatalogBuckets(loadStore());
+      const list = getCatalogListByCategory(db, category);
+      if (!list || !list.length) {
+        showToast("لا توجد صفحات مرفوعة في هذا الكتالوج بعد.");
+        return;
+      }
+      viewerCategory = category;
+      viewerPageIndex = 0;
+      viewerZoomLevel = 1;
+      document.getElementById("catViewerHeading").textContent =
+        category === "invoice" ? "📖 الكتالوج بسعر الفاتوره" : "📖 الكتالوج الرسمي";
+      updateCatalogViewerSlide();
+      document.getElementById("catalogViewerModal").classList.add("open");
+    }
+
+    function closeCatalogViewer() {
+      viewerZoomLevel = 1;
+      document.getElementById("catalogViewerModal").classList.remove("open");
+    }
+
+    function updateCatalogViewerSlide() {
+      const db = ensureCatalogBuckets(loadStore());
+      const list = getCatalogListByCategory(db, viewerCategory) || [];
+      if (!list.length) return;
+      if (viewerPageIndex < 0) viewerPageIndex = 0;
+      if (viewerPageIndex >= list.length) viewerPageIndex = list.length - 1;
+      const pageObj = list[viewerPageIndex];
+      const imgEl = document.getElementById("catViewerImg");
+      imgEl.src = pageObj.image || "";
+      imgEl.style.transform = `scale(${viewerZoomLevel})`;
+      document.getElementById("catViewerPageTitle").textContent = pageObj.title || `صفحة ${viewerPageIndex + 1}`;
+      document.getElementById("catPageIndicator").textContent = `${viewerPageIndex + 1} / ${list.length}`;
+      document.getElementById("catPrevBtn").disabled = viewerPageIndex <= 0;
+      document.getElementById("catNextBtn").disabled = viewerPageIndex >= list.length - 1;
+    }
+
+    function stepCatalogPage(delta) {
+      viewerZoomLevel = 1;
+      viewerPageIndex += delta;
+      updateCatalogViewerSlide();
+    }
+
+    function toggleCatalogZoom() {
+      viewerZoomLevel = viewerZoomLevel === 1 ? 1.65 : 1;
+      const imgEl = document.getElementById("catViewerImg");
+      if (imgEl) imgEl.style.transform = `scale(${viewerZoomLevel})`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const stage = document.getElementById("catViewerStage");
+      if (stage) {
+        stage.addEventListener("touchstart", e => {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+          }
+        }, { passive: true });
+        stage.addEventListener("touchend", e => {
+          if (!touchStartX || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = 0;
+          if (Math.abs(dx) > 55 && viewerZoomLevel === 1) {
+            if (dx < 0) stepCatalogPage(1);
+            else stepCatalogPage(-1);
+          }
+        }, { passive: true });
+      }
+    });
 
     function setPdfProgress(msg, show = true) {
       const box = document.getElementById("pdfExtractProgressBox");
