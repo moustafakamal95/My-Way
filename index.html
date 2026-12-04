@@ -45,7 +45,7 @@
     #introSplash {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #1b0510 0%, #09090b 65%, #260718 100%);
+      background: #09090b;
       color: #fff;
       z-index: 999;
       display: flex;
@@ -60,44 +60,33 @@
       pointer-events: none;
     }
     .splash-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
-      border-radius: 26px;
-      padding: 30px 22px;
-      max-width: 370px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 360px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    .splash-badge {
-      display: inline-block;
-      background: rgba(255, 42, 141, 0.22);
-      color: #ffb3d9;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-bottom: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
     .splash-title {
       font-size: 32px;
       font-weight: 900;
       color: #ff75b5;
-      margin: 0 0 6px;
+      margin: 0 0 8px;
     }
     .splash-subtitle {
       font-size: 14px;
-      color: #e2e8f0;
+      color: #f1f5f9;
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .splash-bar-wrap {
       height: 6px;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .splash-bar-fill {
       height: 100%;
@@ -110,7 +99,7 @@
       background: var(--primary-gradient);
       border: none;
       color: #fff;
-      padding: 9px 22px;
+      padding: 8px 22px;
       border-radius: 99px;
       font-family: inherit;
       font-size: 13px;
@@ -165,7 +154,7 @@
 
     /* المحتوى العام */
     .container {
-      max-width: 820px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -216,9 +205,9 @@
     /* كروت العروض والدليل */
     .offer-card, .info-card {
       background: var(--surface);
-      border-radius: 24px;
-      padding: 18px;
-      margin-bottom: 18px;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-soft);
       border: 1px solid var(--border-color);
     }
@@ -281,8 +270,9 @@
       color: var(--primary-dark);
       font-size: 12px;
       font-weight: 800;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 99px;
+      margin-bottom: 10px;
     }
     .watch-btn {
       width: 100%;
@@ -302,198 +292,234 @@
       gap: 6px;
     }
     .offer-desc {
-      font-size: 14px;
-      color: #1e293b;
-      line-height: 1.85;
-      font-weight: 800;
-      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.8;
+      font-weight: 700;
+      margin: 0 0 12px;
       white-space: pre-line;
     }
     .gift-box-mini {
-      background: #fff9fb;
-      border: 1.5px dashed #f472b6;
-      border-radius: 18px;
-      padding: 14px 16px;
+      background: #faf5f8;
+      border: 1px dashed #f472b6;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .gift-name {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 900;
-      color: #9d174d;
+      color: var(--primary-dark);
     }
     .code-tag {
-      background: #b45309;
+      background: #0f172a;
       color: #fff;
-      padding: 4px 12px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 900;
       direction: ltr;
       unicode-bidi: isolate;
     }
+    .code-tag.second {
+      background: #b45309;
+    }
 
-    /* تنسيق المناطق والقرى فقط بدون جدول خروج المناديب */
-    .route-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .route-title-badge {
-      background: var(--primary-gradient);
-      color: #fff;
-      padding: 6px 16px;
-      border-radius: 14px;
-      font-size: 14.5px;
-      font-weight: 900;
-    }
-    .areas-grid-cards {
+    /* ترتيب المناطق والقرى جنب بعض تحت كل منطقة زي الإكسيل */
+    .excel-routes-board {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .area-tile {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-right: 3.5px solid var(--primary);
-      color: #0f172a;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.45;
-    }
-
-    /* تصميم كشف المستويات مطابق للصورة */
-    .level-top-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .level-yellow-badge {
-      background: #fde047;
-      color: #1e293b;
-      padding: 5px 14px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 900;
-      display: inline-block;
-    }
-    .level-pink-badge {
-      background: #fdf2f8;
-      color: #831843;
-      padding: 5px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 900;
-      display: inline-block;
-    }
-    .level-box-list {
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
+      align-items: start;
       margin-bottom: 16px;
     }
-    .level-box-row {
+    .excel-route-col {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 14px;
-      text-align: right;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
     }
-    .level-box-label {
-      font-size: 12.5px;
+    .excel-route-head {
+      background: #facc15;
+      color: #0f172a;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      border-bottom: 2px solid #eab308;
+    }
+    .excel-route-count {
+      display: block;
+      font-size: 10.5px;
       font-weight: 800;
-      color: #475569;
-      margin-bottom: 4px;
+      color: #334155;
+      margin-top: 2px;
     }
-    .level-box-val {
-      font-size: 14.5px;
+    .excel-villages-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .excel-village-cell {
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+      line-height: 1.4;
+    }
+    .excel-village-cell:nth-child(even) {
+      background: #ffffff;
+    }
+    .excel-route-actions {
+      padding: 8px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .excel-btn-add-village {
+      width: 100%;
+      border: none;
+      background: #ecfdf5;
+      color: #047857;
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .excel-row-2btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* تقسيمة كشف المستويات زي صورة الإكسيل */
+    .excel-levels-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+    .excel-levels-banner {
+      background: #facc15;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .level-item-sheet {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+    .level-item-sheet:last-child { margin-bottom: 0; }
+    .level-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .level-cell-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .level-cell-head {
+      background: #fef08a;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 6px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .level-cell-value {
+      font-size: 13.5px;
       font-weight: 900;
       color: #0f172a;
+      line-height: 1.45;
     }
 
     /* كروت الأرقام والأكواد */
     .contact-row-card {
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-soft);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .contact-role-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       color: var(--text-main);
-      margin-bottom: 10px;
     }
-    .contact-actions-line {
+    .contact-phones-wrap {
       display: flex;
       flex-wrap: wrap;
+      gap: 6px;
       align-items: center;
-      gap: 8px;
     }
     .phone-chip {
       background: #0f172a;
       color: #fff;
-      padding: 6px 12px;
-      border-radius: 11px;
-      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
       font-weight: 900;
       direction: ltr;
       unicode-bidi: isolate;
     }
     .branch-codes-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .branch-code-card {
-      background: #ffffff;
+    .branch-code-item {
+      background: #f8fafc;
       border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: var(--shadow-soft);
+      border-radius: 12px;
+      padding: 10px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .branch-mini-btns {
-      display: flex;
-      flex-direction: column;
       gap: 6px;
-    }
-    .branch-info-col {
-      text-align: right;
-    }
-    .branch-name-txt {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--text-main);
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
     }
     .branch-code-num {
       background: var(--primary);
       color: #fff;
-      padding: 3px 10px;
-      border-radius: 9px;
-      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 900;
-      display: inline-block;
       direction: ltr;
       unicode-bidi: isolate;
     }
@@ -502,28 +528,28 @@
     .card-actions-clean {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-top: 8px;
     }
     .btn-action {
       border: none;
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
     }
     .btn-add {
       background: var(--primary);
       color: #fff;
       border-radius: 99px;
-      padding: 8px 18px;
-      font-size: 12.5px;
+      padding: 7px 15px;
+      font-size: 12px;
     }
     .btn-edit { background: #eff6ff; color: var(--edit); }
     .btn-del { background: #fef2f2; color: var(--danger); }
@@ -701,7 +727,7 @@
       right: 12px;
       max-width: 500px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 24px;
@@ -734,38 +760,6 @@
     }
     .nav-icon { font-size: 18px; }
 
-    /* الفوتر كما في الصورة */
-    .app-footer {
-      text-align: center;
-      margin-top: 26px;
-      padding: 12px 16px 24px;
-    }
-    .footer-credit {
-      font-size: 16px;
-      font-weight: 900;
-      color: #880e4f;
-      line-height: 1.5;
-      margin: 0 0 14px;
-    }
-    .footer-socials {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-    .social-pill {
-      padding: 9px 20px;
-      border-radius: 99px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 800;
-      font-size: 12.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .social-wa { background: #16a34a; }
-    .social-fb { background: #2563eb; }
-
     .toast {
       position: fixed;
       top: 20px;
@@ -787,10 +781,9 @@
 </head>
 <body>
 
-  <!-- المقدمة الافتتاحية للبرنامج -->
+  <!-- شاشة المقدمة الافتتاحية -->
   <div id="introSplash">
     <div class="splash-card">
-      <div class="splash-badge">المرجع الذكي للموظفين</div>
       <h1 class="splash-title">MY WAY</h1>
       <div class="splash-subtitle">تصميم واعداد مصطفى كمال مصطفي</div>
       <div class="splash-bar-wrap">
@@ -849,15 +842,15 @@
       <div class="guide-subtabs">
         <button type="button" class="subtab-btn active" id="subtab-routes" onclick="setGuideSubtab('routes')">📍 المناطق وخطوط السير</button>
         <button type="button" class="subtab-btn" id="subtab-levels" onclick="setGuideSubtab('levels')">📊 كشف المستويات</button>
-        <button type="button" class="subtab-btn" id="subtab-contacts" onclick="setGuideSubtab('contacts')">📞 أرقام الفروع والمناديب</button>
+        <button type="button" class="subtab-btn" id="subtab-contacts" onclick="setGuideSubtab('contacts')">📞 أرقام الفرع والمناديب</button>
         <button type="button" class="subtab-btn" id="subtab-opening" onclick="setGuideSubtab('opening')">🔢 الأرقام الافتتاحية للفواتير بالفروع</button>
       </div>
 
-      <!-- فرع 1: المناطق وخطوط السير (المناطق فقط) -->
+      <!-- فرع 1: المناطق وخطوط السير -->
       <div id="guide-panel-routes">
         <div class="section-title">
           <span>كشف خطوط السير لمناطق شحن الفيوم</span>
-          <button type="button" class="btn-action btn-add" onclick="openGuideModal('route')">+ إضافة خط سير</button>
+          <button type="button" class="btn-action btn-add" onclick="openGuideModal('route')">+ إضافة منطقة</button>
         </div>
         <div id="routesContainer"></div>
       </div>
@@ -871,10 +864,10 @@
         <div id="levelsContainer"></div>
       </div>
 
-      <!-- فرع 3: أرقام الفروع والمناديب -->
+      <!-- فرع 3: أرقام الفرع والمناديب -->
       <div id="guide-panel-contacts" style="display:none;">
         <div class="section-title">
-          <span>أرقام الفروع وخدمة العملاء والشحن والمناديب</span>
+          <span>أرقام الفرع والمناديب</span>
           <button type="button" class="btn-action btn-add" onclick="openGuideModal('contact')">+ إضافة رقم</button>
         </div>
         <div id="contactsContainer"></div>
@@ -897,12 +890,12 @@
       </div>
     </section>
 
-    <!-- الفوتر النظيف -->
-    <footer class="app-footer">
-      <p class="footer-credit">تصميم واعداد مصطفى كمال<br />مصطفي</p>
-      <div class="footer-socials">
-        <a href="https://wa.me/" target="_blank" class="social-pill social-wa">💬 واتساب</a>
-        <a href="https://facebook.com" target="_blank" class="social-pill social-fb">f فيسبوك</a>
+    <!-- الفوتر -->
+    <footer style="text-align:center;margin-top:26px;padding:18px;color:var(--text-muted);">
+      <p style="font-weight:900;color:var(--primary-dark);margin:0 0 10px;">تصميم واعداد مصطفى كمال مصطفي</p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <a href="https://wa.me/" target="_blank" style="background:#22c55e;color:#fff;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:12px;">💬 واتساب</a>
+        <a href="https://facebook.com" target="_blank" style="background:#2563eb;color:#fff;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:12px;">f فيسبوك</a>
       </div>
     </footer>
   </main>
@@ -1024,7 +1017,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "myway_master_storage_v2";
+    const STORAGE_KEY = "myway_master_storage_v3";
     const MONTHS = {
       "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
       "05": "مايو", "06": "يونيو", "07": "يوليو", "08": "أغسطس",
@@ -1359,12 +1352,12 @@
             <div class="cover-caption">اضغط لعرض الصورة الكاملة</div>
           </div>
           <h3 class="offer-title">${esc(item.program)}</h3>
-          ${item.period ? `<div class="period-pill" style="margin-bottom:10px;">📅 ${esc(item.period)}</div>` : ""}
+          ${item.period ? `<div class="period-pill">📅 ${esc(item.period)}</div>` : ""}
           <button type="button" class="watch-btn" onclick="openGiftShowcase('${item.id}', '${kind}')">▶ مشاهدة الهدية</button>
           <p class="offer-desc">${esc(item.desc)}</p>
           <div class="gift-box-mini">
             <span class="gift-name">🎁 الهدية: ${esc(item.gift)}</span>
-            ${item.code ? `<span class="code-tag">كود: ${esc(item.code)}</span>` : ""}
+            ${item.code ? `<span class="code-tag ${item.second ? "second" : ""}">كود: ${esc(item.code)}</span>` : ""}
           </div>
           <div class="card-actions-clean">
             <button type="button" class="btn-action btn-edit" onclick="openOfferEditor('${kind}', '${item.id}')">تعديل</button>
@@ -1399,67 +1392,85 @@
 
     /* ================= الدليل ================= */
     function renderGuide(guide) {
-      // 1. المناطق وخطوط السير (المناطق فقط)
+      // 1. المناطق وخطوط السير (جنب بعض زي الإكسيل وتحت كل منطقة قراها)
       const routesBox = document.getElementById("routesContainer");
       if (!guide.routes.length) {
-        routesBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد خطوط سير مسجلة.</div>`;
+        routesBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد مناطق مسجلة.</div>`;
       } else {
-        routesBox.innerHTML = guide.routes.map(rt => {
-          const tiles = (rt.areas || []).map(a => `<div class="area-tile">${esc(a)}</div>`).join("");
-          return `
-            <article class="info-card">
-              <div class="route-header-bar">
-                <span class="route-title-badge">${esc(rt.name)}</span>
-                <span class="period-pill">${(rt.areas || []).length} منطقة / قرية</span>
-              </div>
-              <div class="areas-grid-cards">${tiles}</div>
-              <div class="card-actions-clean">
-                <button type="button" class="btn-action btn-edit" onclick="openGuideModal('route', '${rt.id}')">تعديل</button>
-                <button type="button" class="btn-action btn-del" onclick="deleteGuideItem('route', '${rt.id}')">حذف</button>
-              </div>
-            </article>
-          `;
-        }).join("");
+        routesBox.innerHTML = `
+          <div class="excel-routes-board">
+            ${guide.routes.map(rt => {
+              const areas = rt.areas || [];
+              return `
+                <div class="excel-route-col">
+                  <div class="excel-route-head">
+                    <span>${esc(rt.name)}</span>
+                    <span class="excel-route-count">(${areas.length} قرية / منطقة)</span>
+                  </div>
+                  <div class="excel-villages-col">
+                    ${areas.map(a => `<div class="excel-village-cell">${esc(a)}</div>`).join("")}
+                  </div>
+                  <div class="excel-route-actions">
+                    <button type="button" class="excel-btn-add-village" onclick="openAddVillageModal('${rt.id}')">+ إضافة قرية</button>
+                    <div class="excel-row-2btns">
+                      <button type="button" class="btn-action btn-edit" onclick="openGuideModal('route', '${rt.id}')">تعديل</button>
+                      <button type="button" class="btn-action btn-del" onclick="deleteGuideItem('route', '${rt.id}')">حذف</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
       }
 
-      // 2. كشف المستويات
+      // 2. كشف المستويات بتقسيمة شيت الإكسيل
       const levelsBox = document.getElementById("levelsContainer");
       if (!guide.levels.length) {
         levelsBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد مستويات مسجلة.</div>`;
       } else {
-        levelsBox.innerHTML = guide.levels.map(lv => `
-          <article class="info-card">
-            <div class="level-top-stack">
-              <span class="level-yellow-badge">مستوى ${esc(lv.level)}</span>
-              <span class="level-pink-badge">نقاط المستوى: ${esc(lv.points)}</span>
-            </div>
-            <div class="level-box-list">
-              <div class="level-box-row">
-                <div class="level-box-label">النقاط المطلوبة لصرف المكافأة</div>
-                <div class="level-box-val">${esc(lv.reqPoints)}</div>
+        levelsBox.innerHTML = `
+          <div class="excel-levels-card">
+            <div class="excel-levels-banner">مكافآت المستويات الجديدة</div>
+            ${guide.levels.map(lv => `
+              <div class="level-item-sheet">
+                <div class="level-sheet-grid">
+                  <div class="level-cell-box">
+                    <div class="level-cell-head">إسم المستوى</div>
+                    <div class="level-cell-value">${esc(lv.level)}</div>
+                  </div>
+                  <div class="level-cell-box">
+                    <div class="level-cell-head">نقاط المستوى</div>
+                    <div class="level-cell-value">${esc(lv.points)}</div>
+                  </div>
+                  <div class="level-cell-box">
+                    <div class="level-cell-head">النقاط المطلوبة لصرف المكافأة</div>
+                    <div class="level-cell-value">${esc(lv.reqPoints)}</div>
+                  </div>
+                  <div class="level-cell-box">
+                    <div class="level-cell-head">نقاط شخصية أو أعضاء جدد</div>
+                    <div class="level-cell-value">${esc(lv.reqMembers)}</div>
+                  </div>
+                  <div class="level-cell-box">
+                    <div class="level-cell-head">مكافأة الأعضاء (من)</div>
+                    <div class="level-cell-value">${esc(lv.bonusFrom)}</div>
+                  </div>
+                  <div class="level-cell-box">
+                    <div class="level-cell-head">مكافأة الأعضاء (إلى)</div>
+                    <div class="level-cell-value">${esc(lv.bonusTo || "-")}</div>
+                  </div>
+                </div>
+                <div class="card-actions-clean">
+                  <button type="button" class="btn-action btn-edit" onclick="openGuideModal('level', '${lv.id}')">تعديل</button>
+                  <button type="button" class="btn-action btn-del" onclick="deleteGuideItem('level', '${lv.id}')">حذف</button>
+                </div>
               </div>
-              <div class="level-box-row">
-                <div class="level-box-label">نقاط شخصية أو أعضاء جدد</div>
-                <div class="level-box-val">${esc(lv.reqMembers)}</div>
-              </div>
-              <div class="level-box-row">
-                <div class="level-box-label">مكافأة الأعضاء (من)</div>
-                <div class="level-box-val">${esc(lv.bonusFrom)}</div>
-              </div>
-              <div class="level-box-row">
-                <div class="level-box-label">مكافأة الأعضاء (إلى)</div>
-                <div class="level-box-val">${esc(lv.bonusTo || "-")}</div>
-              </div>
-            </div>
-            <div class="card-actions-clean">
-              <button type="button" class="btn-action btn-edit" onclick="openGuideModal('level', '${lv.id}')">تعديل</button>
-              <button type="button" class="btn-action btn-del" onclick="deleteGuideItem('level', '${lv.id}')">حذف</button>
-            </div>
-          </article>
-        `).join("");
+            `).join("")}
+          </div>
+        `;
       }
 
-      // 3. أرقام الفروع والمناديب
+      // 3. أرقام الفرع والمناديب
       const contactsBox = document.getElementById("contactsContainer");
       const contactGroups = ["ارقام الفرع وخدمة العملاء", "ارقام الشحن وخدمة العملاء", "ارقام المناديب"];
       let cHtml = "";
@@ -1471,10 +1482,10 @@
             cHtml += `
               <div class="contact-row-card">
                 <div class="contact-role-name">${esc(item.label)}</div>
-                <div class="contact-actions-line">
+                <div class="contact-phones-wrap">
                   <span class="phone-chip">${esc(item.phones)}</span>
-                  <button type="button" class="btn-action btn-edit" style="padding:6px 14px;" onclick="openGuideModal('contact', '${item.id}')">تعديل</button>
-                  <button type="button" class="btn-action btn-del" style="padding:6px 14px;" onclick="deleteGuideItem('contact', '${item.id}')">حذف</button>
+                  <button type="button" class="btn-action btn-edit" style="padding:5px 10px;" onclick="openGuideModal('contact', '${item.id}')">تعديل</button>
+                  <button type="button" class="btn-action btn-del" style="padding:5px 10px;" onclick="deleteGuideItem('contact', '${item.id}')">حذف</button>
                 </div>
               </div>
             `;
@@ -1491,14 +1502,14 @@
         bcBox.innerHTML = `
           <div class="branch-codes-grid">
             ${guide.branchCodes.map(bc => `
-              <div class="branch-code-card">
-                <div class="branch-info-col">
-                  <div class="branch-name-txt">${esc(bc.branch)}</div>
-                  <span class="branch-code-num">${esc(bc.code)}</span>
+              <div class="branch-code-item">
+                <div>
+                  <div>${esc(bc.branch)}</div>
+                  <div style="margin-top:4px;"><span class="branch-code-num">${esc(bc.code)}</span></div>
                 </div>
-                <div class="branch-mini-btns">
-                  <button type="button" class="btn-action btn-edit" style="padding:4px 10px;font-size:11.5px;" onclick="openGuideModal('branchCode', '${bc.id}')">تعديل</button>
-                  <button type="button" class="btn-action btn-del" style="padding:4px 10px;font-size:11.5px;" onclick="deleteGuideItem('branchCode', '${bc.id}')">حذف</button>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <button type="button" class="btn-action btn-edit" style="padding:3px 7px;font-size:11px;" onclick="openGuideModal('branchCode', '${bc.id}')">تعديل</button>
+                  <button type="button" class="btn-action btn-del" style="padding:3px 7px;font-size:11px;" onclick="deleteGuideItem('branchCode', '${bc.id}')">حذف</button>
                 </div>
               </div>
             `).join("")}
@@ -1518,6 +1529,25 @@
       renderGuide(bucket.guide);
     }
 
+    /* ================= إضافة قرية لخط سير محدد ================= */
+    function openAddVillageModal(routeId) {
+      const db = loadStore();
+      const bucket = getPeriodBucket(db, currentPeriodKey());
+      const rt = bucket.guide.routes.find(x => x.id === routeId);
+      if (!rt) return;
+
+      document.getElementById("gType").value = "addVillage";
+      document.getElementById("gId").value = routeId;
+      document.getElementById("guideModalTitle").textContent = `إضافة قرية إلى (${rt.name})`;
+      document.getElementById("guideFieldsBox").innerHTML = `
+        <div class="field">
+          <label>اسم القرية أو المنطقة الجديدة (يمكن كتابة أكثر من اسم بفاصلة أو سطر)</label>
+          <input type="text" id="gfNewVillage" placeholder="مثال: قرية جديدة" required />
+        </div>
+      `;
+      document.getElementById("guideModal").classList.add("open");
+    }
+
     /* ================= إضافة / تعديل الدليل ================= */
     function openGuideModal(type, id = "") {
       const db = loadStore();
@@ -1531,16 +1561,16 @@
 
       if (type === "route") {
         item = id ? g.routes.find(x => x.id === id) : null;
-        document.getElementById("guideModalTitle").textContent = item ? "تعديل خط سير" : "إضافة خط سير";
+        document.getElementById("guideModalTitle").textContent = item ? "تعديل خط سير" : "إضافة منطقة / خط سير";
         fieldsHtml = `
-          <div class="field"><label>اسم خط السير</label><input type="text" id="gfName" value="${esc(item ? item.name : "")}" required /></div>
-          <div class="field"><label>المناطق والقرى (افصل بينهم بفاصلة أو سطر جديد)</label><textarea id="gfAreas" required>${esc(item ? (item.areas || []).join("، ") : "")}</textarea></div>
+          <div class="field"><label>اسم المنطقة / خط السير</label><input type="text" id="gfName" value="${esc(item ? item.name : "")}" required /></div>
+          <div class="field"><label>القرى والمناطق التابعة لها (افصل بينهم بفاصلة أو سطر جديد)</label><textarea id="gfAreas" required>${esc(item ? (item.areas || []).join("، ") : "")}</textarea></div>
         `;
       } else if (type === "level") {
         item = id ? g.levels.find(x => x.id === id) : null;
         document.getElementById("guideModalTitle").textContent = item ? "تعديل مستوى" : "إضافة مستوى";
         fieldsHtml = `
-          <div class="field"><label>اسم / نسبة المستوى</label><input type="text" id="gfLevel" value="${esc(item ? item.level : "")}" required /></div>
+          <div class="field"><label>إسم المستوى</label><input type="text" id="gfLevel" value="${esc(item ? item.level : "")}" required /></div>
           <div class="field"><label>نقاط المستوى</label><input type="text" id="gfPoints" value="${esc(item ? item.points : "")}" required /></div>
           <div class="field"><label>النقاط المطلوبة لصرف المكافأة</label><input type="text" id="gfReqPoints" value="${esc(item ? item.reqPoints : "")}" /></div>
           <div class="field"><label>نقاط شخصية أو أعضاء جدد</label><input type="text" id="gfReqMembers" value="${esc(item ? item.reqMembers : "")}" /></div>
@@ -1587,7 +1617,14 @@
       const bucket = getPeriodBucket(db, currentPeriodKey());
       const g = bucket.guide;
 
-      if (type === "route") {
+      if (type === "addVillage") {
+        const addedList = document.getElementById("gfNewVillage").value
+          .split(/[،,\n]+/).map(s => s.trim()).filter(Boolean);
+        g.routes = g.routes.map(rt => {
+          if (rt.id !== id) return rt;
+          return { ...rt, areas: [...(rt.areas || []), ...addedList] };
+        });
+      } else if (type === "route") {
         const rawAreas = document.getElementById("gfAreas").value;
         const areas = rawAreas.split(/[،,\n]+/).map(s => s.trim()).filter(Boolean);
         const rec = {
