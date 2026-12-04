@@ -154,7 +154,7 @@
 
     /* المحتوى العام */
     .container {
-      max-width: 1120px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -177,6 +177,14 @@
       border-right: 4px solid var(--primary);
     }
 
+    /* تبويبات البرامج والعروض الـ 4 */
+    .programs-4tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     /* تبويبات الدليل الداخلية */
     .guide-subtabs {
       display: grid;
@@ -194,6 +202,7 @@
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
+      line-height: 1.4;
     }
     .subtab-btn.active {
       background: var(--primary);
@@ -330,15 +339,19 @@
       background: #b45309;
     }
 
-    /* ترتيب المناطق والقرى جنب بعض تحت كل منطقة زي الإكسيل */
-    .excel-routes-board {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      align-items: start;
-      margin-bottom: 16px;
+    /* صف أفقي قابل للسحب يمين وشمال للمناطق والقرى تحت كل منطقة */
+    .horizontal-routes-scroll {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
     }
     .excel-route-col {
+      flex: 0 0 175px;
+      scroll-snap-align: start;
       background: #ffffff;
       border: 1px solid var(--border-color);
       border-radius: 18px;
@@ -352,13 +365,13 @@
       color: #0f172a;
       padding: 10px 8px;
       text-align: center;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
       border-bottom: 2px solid #eab308;
     }
     .excel-route-count {
       display: block;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       color: #334155;
       margin-top: 2px;
@@ -368,8 +381,8 @@
       flex-direction: column;
     }
     .excel-village-cell {
-      padding: 7px 8px;
-      font-size: 12px;
+      padding: 8px 8px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #0f172a;
       text-align: center;
@@ -386,6 +399,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      margin-top: auto;
     }
     .excel-btn-add-village {
       width: 100%;
@@ -405,7 +419,7 @@
       gap: 6px;
     }
 
-    /* تقسيمة كشف المستويات زي صورة الإكسيل */
+    /* تقسيمة كشف المستويات واسم المستوى فوق الجدول بلون مختلف وجذاب */
     .excel-levels-card {
       background: #ffffff;
       border: 1px solid var(--border-color);
@@ -422,16 +436,42 @@
       text-align: center;
       font-size: 15px;
       font-weight: 900;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .level-item-sheet {
       border: 1.5px solid #e2e8f0;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       background: #f8fafc;
     }
     .level-item-sheet:last-child { margin-bottom: 0; }
+    .level-above-table-header {
+      background: linear-gradient(135deg, #7c2d12 0%, #9d174d 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(157, 23, 77, 0.22);
+    }
+    .level-hero-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+    .level-hero-sub {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fef08a;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 900;
+    }
     .level-sheet-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -733,7 +773,7 @@
       border-radius: 24px;
       padding: 6px 8px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
       z-index: 100;
@@ -819,25 +859,49 @@
   </header>
 
   <main class="container">
-    <!-- قسم 1: العضو الراعي -->
-    <section id="tab-sponsors">
-      <div class="section-title">
-        <span>🎁 برامج العضو الراعي</span>
-        <button type="button" class="btn-action btn-add" onclick="openOfferEditor('sponsor')">+ إضافة برنامج</button>
+    <!-- قسم 1: البرامج والعروض (يضم 4 أقسام) -->
+    <section id="tab-programs">
+      <div class="programs-4tabs">
+        <button type="button" class="subtab-btn active" id="ptab-sales" onclick="setProgramSubtab('sales')">🛍️ البرنامج البيعي</button>
+        <button type="button" class="subtab-btn" id="ptab-welcome" onclick="setProgramSubtab('welcome')">🌟 البرنامح الترحيبي بالأعضاء الجدد</button>
+        <button type="button" class="subtab-btn" id="ptab-sponsor" onclick="setProgramSubtab('sponsor')">🎁 برامج العضو الراعي</button>
+        <button type="button" class="subtab-btn" id="ptab-activation" onclick="setProgramSubtab('activation')">🎯 التنشيطات</button>
       </div>
-      <div id="sponsorsList"></div>
+
+      <div id="program-panel-sales" style="display:none;">
+        <div class="section-title">
+          <span>🛍️ البرنامج البيعي</span>
+          <button type="button" class="btn-action btn-add" onclick="openOfferEditor('sales')">+ إضافة عرض</button>
+        </div>
+        <div id="salesList"></div>
+      </div>
+
+      <div id="program-panel-welcome" style="display:none;">
+        <div class="section-title">
+          <span>🌟 البرنامح الترحيبي بالأعضاء الجدد</span>
+          <button type="button" class="btn-action btn-add" onclick="openOfferEditor('welcome')">+ إضافة برنامج</button>
+        </div>
+        <div id="welcomeList"></div>
+      </div>
+
+      <div id="program-panel-sponsor">
+        <div class="section-title">
+          <span>🎁 برامج العضو الراعي</span>
+          <button type="button" class="btn-action btn-add" onclick="openOfferEditor('sponsor')">+ إضافة برنامج</button>
+        </div>
+        <div id="sponsorsList"></div>
+      </div>
+
+      <div id="program-panel-activation" style="display:none;">
+        <div class="section-title">
+          <span>🎯 التنشيطات</span>
+          <button type="button" class="btn-action btn-add" onclick="openOfferEditor('activation')">+ إضافة تنشيط</button>
+        </div>
+        <div id="activationsList"></div>
+      </div>
     </section>
 
-    <!-- قسم 2: التنشيطات -->
-    <section id="tab-activations" style="display:none;">
-      <div class="section-title">
-        <span>🎯 التنشيطات</span>
-        <button type="button" class="btn-action btn-add" onclick="openOfferEditor('activation')">+ إضافة تنشيط</button>
-      </div>
-      <div id="activationsList"></div>
-    </section>
-
-    <!-- قسم 3: الدليل الشامل -->
+    <!-- قسم 2: الدليل الشامل -->
     <section id="tab-guide" style="display:none;">
       <div class="guide-subtabs">
         <button type="button" class="subtab-btn active" id="subtab-routes" onclick="setGuideSubtab('routes')">📍 المناطق وخطوط السير</button>
@@ -849,7 +913,7 @@
       <!-- فرع 1: المناطق وخطوط السير -->
       <div id="guide-panel-routes">
         <div class="section-title">
-          <span>كشف خطوط السير لمناطق شحن الفيوم</span>
+          <span>كشف خطوط السير لمناطق شحن الفيوم (اسحب يمين/شمال)</span>
           <button type="button" class="btn-action btn-add" onclick="openGuideModal('route')">+ إضافة منطقة</button>
         </div>
         <div id="routesContainer"></div>
@@ -883,7 +947,7 @@
       </div>
     </section>
 
-    <!-- قسم 4: الكتالوج التفاعلي -->
+    <!-- قسم 3: الكتالوج التفاعلي -->
     <section id="tab-catalog" style="display:none;">
       <div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:800;">
         قسم الكتالوج التفاعلي جاهز للترتيب في الخطوة التالية.
@@ -919,7 +983,7 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة / تعديل العروض -->
+  <!-- نافذة إضافة / تعديل البرامج والعروض -->
   <div id="editorModal" class="editor-modal" onclick="if(event.target.id==='editorModal')closeOfferEditor()">
     <div class="editor-card" onclick="event.stopPropagation()">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -930,8 +994,8 @@
         <input type="hidden" id="fId" />
         <input type="hidden" id="fKind" />
         <div class="field">
-          <label for="fProgram">البرنامج / القسم</label>
-          <select id="fProgram"></select>
+          <label for="fProgram">العنوان / القسم</label>
+          <input type="text" id="fProgram" required />
         </div>
         <div class="field">
           <label for="fTrack">الشارة / المسار / الفترة</label>
@@ -998,13 +1062,9 @@
 
   <!-- الشريط السفلي العائم -->
   <nav class="floating-nav">
-    <button type="button" class="nav-btn active" id="btn-sponsors" onclick="setActiveTab('sponsors')">
+    <button type="button" class="nav-btn active" id="btn-programs" onclick="setActiveTab('programs')">
       <span class="nav-icon">🎁</span>
-      <span>الراعي</span>
-    </button>
-    <button type="button" class="nav-btn" id="btn-activations" onclick="setActiveTab('activations')">
-      <span class="nav-icon">🎯</span>
-      <span>التنشيطات</span>
+      <span>البرامج والعروض</span>
     </button>
     <button type="button" class="nav-btn" id="btn-guide" onclick="setActiveTab('guide')">
       <span class="nav-icon">📋</span>
@@ -1017,17 +1077,19 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "myway_master_storage_v3";
+    const STORAGE_KEY = "myway_master_storage_v4";
     const MONTHS = {
       "01": "يناير", "02": "فبراير", "03": "مارس", "04": "أبريل",
       "05": "مايو", "06": "يونيو", "07": "يوليو", "08": "أغسطس",
       "09": "سبتمبر", "10": "أكتوبر", "11": "نوفمبر", "12": "ديسمبر"
     };
-    const SPONSOR_GROUPS = [
-      "1. برنامج العضو الراعي للأعضاء الجدد",
-      "2. برنامج العضو الراعي (مسار 2 أعضاء / مسار 5 أعضاء)"
-    ];
-    const ACT_GROUPS = ["تنشيطات شهر ديسمبر"];
+
+    const PROGRAM_META = {
+      sales: { title: "البرنامج البيعي", prop: "sales" },
+      welcome: { title: "البرنامح الترحيبي بالأعضاء الجدد", prop: "welcome" },
+      sponsor: { title: "برامج العضو الراعي", prop: "sponsors" },
+      activation: { title: "التنشيطات", prop: "activations" }
+    };
 
     let draftImgs = { cover: "", giftImg: "" };
     let currentFullGiftText = "";
@@ -1219,6 +1281,8 @@
 
     function defaultDec() {
       return {
+        sales: [],
+        welcome: [],
         sponsors: [
           {
             id: "sp-1",
@@ -1307,10 +1371,11 @@
 
     function getPeriodBucket(db, key) {
       if (!db[key]) {
-        db[key] = key === "2026-12" ? defaultDec() : { sponsors: [], activations: [], guide: defaultGuideData() };
+        db[key] = key === "2026-12" ? defaultDec() : { sales: [], welcome: [], sponsors: [], activations: [], guide: defaultGuideData() };
       }
-      if (!Array.isArray(db[key].sponsors)) db[key].sponsors = [];
-      if (!Array.isArray(db[key].activations)) db[key].activations = [];
+      ["sales", "welcome", "sponsors", "activations"].forEach(k => {
+        if (!Array.isArray(db[key][k])) db[key][k] = [];
+      });
       if (!db[key].guide) db[key].guide = defaultGuideData();
       if (!Array.isArray(db[key].guide.routes)) db[key].guide.routes = [];
       if (!Array.isArray(db[key].guide.levels)) db[key].guide.levels = [];
@@ -1331,6 +1396,13 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function setProgramSubtab(subKey) {
+      ["sales", "welcome", "sponsor", "activation"].forEach(k => {
+        document.getElementById(`ptab-${k}`).classList.toggle("active", k === subKey);
+        document.getElementById(`program-panel-${k}`).style.display = k === subKey ? "block" : "none";
+      });
+    }
+
     function setGuideSubtab(subKey) {
       ["routes", "levels", "contacts", "opening"].forEach(k => {
         document.getElementById(`subtab-${k}`).classList.toggle("active", k === subKey);
@@ -1338,7 +1410,7 @@
       });
     }
 
-    /* ================= العروض ================= */
+    /* ================= البرامج والعروض ================= */
     function renderOfferCard(item, kind) {
       const preview = item.cover || item.giftImg || "";
       return `
@@ -1367,38 +1439,24 @@
       `;
     }
 
-    function renderGroupSection(containerId, items, kind, groups) {
+    function renderProgramList(containerId, items, kind) {
       const box = document.getElementById(containerId);
       if (!items.length) {
-        box.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد عناصر مسجلة في هذه الفترة.</div>`;
+        box.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد عناصر مسجلة في هذا القسم حالياً. اضغط (+ إضافة) لإضافة عنصر جديد.</div>`;
         return;
       }
-      let html = "";
-      const used = new Set();
-      groups.forEach(grp => {
-        const list = items.filter(x => x.program === grp);
-        if (list.length) {
-          html += `<h4 class="group-heading">${esc(grp)}</h4>`;
-          list.forEach(it => { used.add(it.id); html += renderOfferCard(it, kind); });
-        }
-      });
-      const extra = items.filter(x => !used.has(x.id));
-      if (extra.length) {
-        html += `<h4 class="group-heading">عروض إضافية</h4>`;
-        extra.forEach(it => { html += renderOfferCard(it, kind); });
-      }
-      box.innerHTML = html;
+      box.innerHTML = items.map(it => renderOfferCard(it, kind)).join("");
     }
 
     /* ================= الدليل ================= */
     function renderGuide(guide) {
-      // 1. المناطق وخطوط السير (جنب بعض زي الإكسيل وتحت كل منطقة قراها)
+      // 1. المناطق وخطوط السير في صف أفقي قابل للسحب يمين وشمال
       const routesBox = document.getElementById("routesContainer");
       if (!guide.routes.length) {
         routesBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد مناطق مسجلة.</div>`;
       } else {
         routesBox.innerHTML = `
-          <div class="excel-routes-board">
+          <div class="horizontal-routes-scroll">
             ${guide.routes.map(rt => {
               const areas = rt.areas || [];
               return `
@@ -1424,7 +1482,7 @@
         `;
       }
 
-      // 2. كشف المستويات بتقسيمة شيت الإكسيل
+      // 2. كشف المستويات واسم المستوى فوق كل جدول بلون مختلف وصيغة جذابة
       const levelsBox = document.getElementById("levelsContainer");
       if (!guide.levels.length) {
         levelsBox.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد مستويات مسجلة.</div>`;
@@ -1434,6 +1492,10 @@
             <div class="excel-levels-banner">مكافآت المستويات الجديدة</div>
             ${guide.levels.map(lv => `
               <div class="level-item-sheet">
+                <div class="level-above-table-header">
+                  <span class="level-hero-title">✨ مستوى ${esc(lv.level)}</span>
+                  <span class="level-hero-sub">نطاق النقاط: ${esc(lv.points)}</span>
+                </div>
                 <div class="level-sheet-grid">
                   <div class="level-cell-box">
                     <div class="level-cell-head">إسم المستوى</div>
@@ -1524,8 +1586,10 @@
       document.getElementById("periodDisplay").textContent = `${MONTHS[m] || m} ${y}`;
       const db = loadStore();
       const bucket = getPeriodBucket(db, `${y}-${m}`);
-      renderGroupSection("sponsorsList", bucket.sponsors, "sponsor", SPONSOR_GROUPS);
-      renderGroupSection("activationsList", bucket.activations, "activation", ACT_GROUPS);
+      renderProgramList("salesList", bucket.sales, "sales");
+      renderProgramList("welcomeList", bucket.welcome, "welcome");
+      renderProgramList("sponsorsList", bucket.sponsors, "sponsor");
+      renderProgramList("activationsList", bucket.activations, "activation");
       renderGuide(bucket.guide);
     }
 
@@ -1748,15 +1812,15 @@
     });
 
     function openOfferEditor(kind, id = "") {
+      const meta = PROGRAM_META[kind] || PROGRAM_META.sponsor;
       const db = loadStore();
       const bucket = getPeriodBucket(db, currentPeriodKey());
-      const list = kind === "sponsor" ? bucket.sponsors : bucket.activations;
+      const list = bucket[meta.prop] || [];
       const item = id ? list.find(x => x.id === id) : null;
-      const groups = kind === "sponsor" ? SPONSOR_GROUPS : ACT_GROUPS;
 
       document.getElementById("fKind").value = kind;
       document.getElementById("fId").value = item ? item.id : "";
-      document.getElementById("fProgram").innerHTML = groups.map(g => `<option value="${esc(g)}" ${item && item.program === g ? "selected" : ""}>${esc(g)}</option>`).join("");
+      document.getElementById("fProgram").value = item ? item.program : meta.title;
       document.getElementById("fTrack").value = item ? (item.track || "") : "";
       document.getElementById("fPeriod").value = item ? (item.period || "") : "";
       document.getElementById("fDesc").value = item ? item.desc : "";
@@ -1771,7 +1835,7 @@
       };
       updatePreviewDisplays();
 
-      document.getElementById("editorTitle").textContent = item ? "تعديل" : "إضافة";
+      document.getElementById("editorTitle").textContent = item ? `تعديل (${meta.title})` : `إضافة إلى (${meta.title})`;
       document.getElementById("editorModal").classList.add("open");
     }
 
@@ -1782,12 +1846,13 @@
     document.getElementById("editorForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const kind = document.getElementById("fKind").value;
+      const meta = PROGRAM_META[kind] || PROGRAM_META.sponsor;
       const id = document.getElementById("fId").value;
       const trackVal = document.getElementById("fTrack").value.trim();
 
       const rec = {
         id: id || `${kind}-${Date.now()}`,
-        program: document.getElementById("fProgram").value,
+        program: document.getElementById("fProgram").value.trim(),
         track: trackVal,
         second: /ثان|5/.test(trackVal),
         period: document.getElementById("fPeriod").value.trim(),
@@ -1801,8 +1866,7 @@
 
       const db = loadStore();
       const bucket = getPeriodBucket(db, currentPeriodKey());
-      const prop = kind === "sponsor" ? "sponsors" : "activations";
-      bucket[prop] = id ? bucket[prop].map(x => x.id === id ? rec : x) : [rec, ...bucket[prop]];
+      bucket[meta.prop] = id ? bucket[meta.prop].map(x => x.id === id ? rec : x) : [rec, ...bucket[meta.prop]];
       saveStore(db);
       renderAll();
       closeOfferEditor();
@@ -1810,11 +1874,11 @@
     });
 
     function removeOffer(id, kind) {
-      if (!confirm("تأكيد حذف هذا العرض؟")) return;
+      if (!confirm("تأكيد حذف هذا العنصر؟")) return;
+      const meta = PROGRAM_META[kind] || PROGRAM_META.sponsor;
       const db = loadStore();
       const bucket = getPeriodBucket(db, currentPeriodKey());
-      const prop = kind === "sponsor" ? "sponsors" : "activations";
-      bucket[prop] = bucket[prop].filter(x => x.id !== id);
+      bucket[meta.prop] = bucket[meta.prop].filter(x => x.id !== id);
       saveStore(db);
       renderAll();
       showToast("تم الحذف.");
@@ -1830,9 +1894,10 @@
     }
 
     function openGiftShowcase(id, kind) {
+      const meta = PROGRAM_META[kind] || PROGRAM_META.sponsor;
       const db = loadStore();
       const bucket = getPeriodBucket(db, currentPeriodKey());
-      const list = kind === "sponsor" ? bucket.sponsors : bucket.activations;
+      const list = bucket[meta.prop] || [];
       const item = list.find(x => x.id === id);
       if (!item) return;
 
