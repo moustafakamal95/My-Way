@@ -1166,7 +1166,7 @@
     }
 
   
-    /* قسم الكتالوج ثلاثي الأبعاد بحجم الشاشة كاملة */
+    /* قسم الكتالوج: قسمان فقط (الكتالوج الرسمي + الكتالوج بسعر الفاتوره) */
     .cat-top-download-bar {
       display: flex;
       justify-content: flex-end;
@@ -1187,15 +1187,31 @@
       gap: 6px;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
     }
-    .cat-book-banner {
+    .cat-dual-boxes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .cat-slot-card {
       background: #ffffff;
       border: 1.5px solid var(--border-color);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 22px;
+      padding: 16px;
       box-shadow: var(--shadow-soft);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cat-slot-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+    .cat-slot-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       align-items: center;
     }
@@ -1203,7 +1219,7 @@
       background: var(--primary-gradient);
       color: #ffffff;
       border-radius: 15px;
-      padding: 12px 14px;
+      padding: 12px 16px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 900;
@@ -1211,233 +1227,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       box-shadow: var(--shadow-glow);
       text-align: center;
     }
-    .cat-open-book-btn {
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      border-radius: 15px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
-      text-align: center;
-    }
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .cat-page-card {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 10px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .cat-thumb-wrap {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f1f5f9;
-      cursor: pointer;
-      border: 1px solid var(--border-color);
-    }
-    .cat-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .cat-page-title {
-      font-size: 12.5px;
-      font-weight: 900;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    /* عارض الكتالوج ثلاثي الأبعاد بحجم شاشة الهاتف كاملة */
-    .cat-viewer-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      max-width: 100vw;
-      max-height: 100dvh;
-      background: #050507;
-      color: #ffffff;
-      z-index: 460;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .cat-viewer-modal.open {
-      display: block;
-    }
-    .book-stage-3d {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      perspective: 2400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      touch-action: pan-y pinch-zoom;
-      cursor: grab;
-    }
-    .book-stage-3d:active {
-      cursor: grabbing;
-    }
-    .book-3d-leaf {
-      position: relative;
-      width: 100vw;
-      height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 0.3s ease;
-    }
-    .book-3d-leaf.flip-left-3d {
-      transform-origin: left center;
-      opacity: 0.25;
-      transform: rotateY(-75deg) scale(0.96);
-    }
-    .book-3d-leaf.flip-right-3d {
-      transform-origin: right center;
-      opacity: 0.25;
-      transform: rotateY(75deg) scale(0.96);
-    }
-    .book-spread-row {
-      width: 100vw;
-      height: 100dvh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: stretch;
-      justify-items: stretch;
-      gap: 0;
-      position: relative;
-      background: #050507;
-    }
-    .book-spread-slot {
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #070709;
-      position: relative;
-    }
-    .book-spread-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-      -webkit-user-drag: none;
-    }
-    .book-spread-empty {
-      width: 100%;
-      height: 100%;
-      background: #09090c;
-    }
-    .book-center-gutter {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 18px;
-      transform: translateX(-50%);
-      background: linear-gradient(to right, rgba(0,0,0,0.55), rgba(255,255,255,0.14), rgba(0,0,0,0.55));
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* أدوات التحكم العائمة (التدوير + البحث رقم الصفحة) تختفي وتظهر بالنقر على الشاشة */
-    .cat-hud-overlay {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 480;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
-    }
-    .cat-viewer-modal.hud-hidden .cat-hud-overlay {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-10px);
-    }
-    .cat-hud-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(10px);
-      padding: 6px 10px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .cat-hud-btn {
-      border: none;
-      background: var(--primary);
-      color: #ffffff;
-      border-radius: 11px;
-      padding: 7px 12px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .cat-hud-close {
-      border: none;
-      background: #dc2626;
-      color: #ffffff;
-      border-radius: 11px;
-      padding: 7px 11px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .cat-hud-page-input {
-      width: 72px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-family: inherit;
+    .cat-slot-meta {
       font-size: 12.5px;
       font-weight: 800;
-      text-align: center;
-    }
-    .cat-hud-page-input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
+      color: var(--text-muted);
     }
 
     /* صندوق النسخ الاحتياطي والدمج الآمن */
@@ -1575,7 +1372,6 @@
       <h1 class="brand-title">MY WAY</h1>
       <span class="period-badge" id="periodDisplay">ديسمبر 2026</span>
     </div>
-    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button type="button" class="cat-download-catalog-btn" onclick="downloadCatalogFile()">⬇️ تحميل الكتالوج</button></div>
     <div class="controls-grid">
       <select id="yearSelect" class="select-input" onchange="renderAll()"></select>
       <select id="monthSelect" class="select-input" onchange="renderAll()">
@@ -1651,8 +1447,7 @@
     </section>
 
     <!-- قسم 2: الدليل الشامل -->
-      <div class="cat-top-download-bar"><button type="button" class="cat-download-catalog-btn" onclick="downloadCatalogFile()">⬇️ تحميل الكتالوج</button></div>
-    <section id="tab-guide" style="display:none;">
+      <section id="tab-guide" style="display:none;">
       <div class="guide-subtabs">
         <button type="button" class="subtab-btn active" id="subtab-routes" onclick="setGuideSubtab('routes')">📍 المناطق وخطوط السير</button>
         <button type="button" class="subtab-btn" id="subtab-levels" onclick="setGuideSubtab('levels')">📊 كشف المستويات</button>
@@ -1700,26 +1495,33 @@
       </div>
     </section>
 
-    <!-- قسم 3: الكتالوج ثلاثي الأبعاد -->
+    <!-- قسم 3: الكتالوج -->
     <section id="tab-catalog" style="display:none;">
-      <div class="cat-top-download-bar">
-        <button type="button" class="cat-download-catalog-btn" onclick="downloadCatalogFile()">⬇️ تحميل الكتالوج</button>
-      </div>
-      <div class="section-title">
-        <span>📖 الكتالوج</span>
-        <span id="catalogCountBadge" class="period-pill" style="margin:0;">0 صفحة</span>
+      <div class="cat-dual-boxes">
+        <div class="cat-slot-card">
+          <h3 class="cat-slot-title">الكتالوج الرسمي</h3>
+          <div class="cat-slot-actions">
+            <label class="cat-upload-label" for="officialCatalogFileInput">
+              <span>📄 رفع الكتالوج pdf</span>
+            </label>
+            <input type="file" id="officialCatalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogCategoryUpload(event, 'official')" />
+          </div>
+          <div id="officialCatalogCount" class="cat-slot-meta">0 صفحة</div>
+        </div>
+
+        <div class="cat-slot-card">
+          <h3 class="cat-slot-title">الكتالوج بسعر الفاتوره</h3>
+          <div class="cat-slot-actions">
+            <label class="cat-upload-label" for="invoiceCatalogFileInput">
+              <span>📄 رفع الكتالوج</span>
+            </label>
+            <input type="file" id="invoiceCatalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogCategoryUpload(event, 'invoice')" />
+          </div>
+          <div id="invoiceCatalogCount" class="cat-slot-meta">0 صفحة</div>
+        </div>
       </div>
 
-      <div class="cat-book-banner">
-        <label class="cat-upload-label" for="catalogFileInput">
-          <span>📄 رفع الكتالوج PDF</span>
-        </label>
-        <input type="file" id="catalogFileInput" accept="application/pdf,.pdf,image/*" multiple style="display:none;" onchange="handleCatalogFiles(event)" />
-        <button type="button" class="cat-open-book-btn" onclick="openCatalogBookMode()">📚 عرض الكتالوج ثلاثي الابعاد</button>
-      </div>
       <div id="pdfExtractProgressBox" style="display:none;background:#fff;border:1.5px solid #f472b6;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;font-weight:900;color:#880e4f;"></div>
-
-      <div id="catalogGrid" class="cat-grid"></div>
     </section>
 
     <!-- صندوق النسخ الاحتياطي والدمج التراكمي بدون مسح -->
@@ -1845,25 +1647,6 @@
     </div>
   </div>
 
-
-  <!-- الكتالوج ثلاثي الأبعاد بحجم الشاشة كاملة -->
-  <div id="catalogViewerModal" class="cat-viewer-modal">
-    <div id="catHudOverlay" class="cat-hud-overlay" onclick="event.stopPropagation()">
-      <div class="cat-hud-group">
-        <button type="button" class="cat-hud-btn" onclick="rotateCatalogPage()">التدوير</button>
-        <input type="number" id="catJumpInput" class="cat-hud-page-input" min="1" placeholder="رقم الصفحة" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpToCatalogPageInput();}" onclick="event.stopPropagation()" />
-        <button type="button" class="cat-hud-btn" onclick="jumpToCatalogPageInput()">بحث رقم الصفحة</button>
-      </div>
-      <button type="button" class="cat-hud-close" onclick="closeCatalogViewer()">×</button>
-    </div>
-
-    <div class="book-stage-3d" id="catViewerStage" onclick="handleBookStageTap(event)">
-      <div id="catBookSheet" class="book-3d-leaf">
-        <div id="bookSpreadContainer" class="book-spread-row"></div>
-        <div class="book-center-gutter"></div>
-      </div>
-    </div>
-  </div>
 
   <!-- نافذة تعديل بيانات صفحة الكتالوج -->
   <div id="catalogEditModal" class="editor-modal" onclick="if(event.target.id==='catalogEditModal')closeCatalogEditModal()">
@@ -3354,25 +3137,39 @@
     }
 
 
-    /* ================= الكتالوج ثلاثي الأبعاد بشكل كتاب صفحتين أمام بعض ================= */
-    let catalogViewerList = [];
-    let catalogSpreadIndex = 0;
-    let catalogRotateDeg = 0;
-    let catTouchStartX = 0;
-    let catTouchStartY = 0;
-    let catSwipedRecently = false;
+    /* ================= الكتالوج (الكتالوج الرسمي + الكتالوج بسعر الفاتوره) ================= */
+    let activeCatalogCategory = "official";
+
+    function ensureCatalogBuckets(db) {
+      if (!Array.isArray(db.catalog)) db.catalog = [];
+      if (!Array.isArray(db.officialCatalog)) {
+        db.officialCatalog = db.catalog.filter(p => (p && p.category) !== "invoice");
+      }
+      if (!Array.isArray(db.invoiceCatalog)) {
+        db.invoiceCatalog = db.catalog.filter(p => (p && p.category) === "invoice");
+      }
+      return db;
+    }
+
+    function getCatalogListByCategory(db, cat) {
+      ensureCatalogBuckets(db);
+      return cat === "invoice" ? db.invoiceCatalog : db.officialCatalog;
+    }
 
     function downloadCatalogFile() {
-      const db = loadStore();
-      const pages = db.catalog || [];
-      if (!pages.length) {
+      const db = ensureCatalogBuckets(loadStore());
+      const official = db.officialCatalog || [];
+      const invoice = db.invoiceCatalog || [];
+      if (!official.length && !invoice.length) {
         showToast("لا يوجد كتالوج مرفوع لتحميله حالياً.");
         return;
       }
       const payload = {
         exportedAt: new Date().toISOString(),
-        catalogPagesCount: pages.length,
-        catalog: pages
+        officialPagesCount: official.length,
+        invoicePagesCount: invoice.length,
+        officialCatalog: official,
+        invoiceCatalog: invoice
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -3386,35 +3183,12 @@
       showToast("تم تحميل ملف الكتالوج!");
     }
 
-    function renderCatalog(itemsOverride) {
-      const db = loadStore();
-      const allPages = Array.isArray(itemsOverride) ? itemsOverride : (db.catalog || []);
-
-      const badge = document.getElementById("catalogCountBadge");
-      if (badge) {
-        badge.textContent = `${allPages.length} صفحة`;
-      }
-
-      const grid = document.getElementById("catalogGrid");
-      if (!grid) return;
-
-      if (!allPages.length) {
-        grid.innerHTML = `<div class="info-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-weight:800;">لا توجد صفحات كتالوج محفوظة بعد. اضغط (رفع الكتالوج PDF) لإضافة الصفحات.</div>`;
-        return;
-      }
-
-      grid.innerHTML = allPages.map((page, idx) => `
-        <div class="cat-page-card">
-          <div class="cat-thumb-wrap" onclick="openCatalogViewer('${page.id}')">
-            <img src="${page.image}" alt="${esc(page.title || `صفحة ${idx + 1}`)}" />
-          </div>
-          <div class="cat-page-title">${esc(page.title || `صفحة ${idx + 1}`)}</div>
-          <div class="card-actions-clean" style="margin-top:auto;">
-            <button type="button" class="btn-action btn-edit" onclick="openCatalogEditModal('${page.id}')">تعديل</button>
-            <button type="button" class="btn-action btn-del" onclick="deleteCatalogPage('${page.id}')">حذف</button>
-          </div>
-        </div>
-      `).join("");
+    function renderCatalog() {
+      const db = ensureCatalogBuckets(loadStore());
+      const offEl = document.getElementById("officialCatalogCount");
+      const invEl = document.getElementById("invoiceCatalogCount");
+      if (offEl) offEl.textContent = `${(db.officialCatalog || []).length} صفحة`;
+      if (invEl) invEl.textContent = `${(db.invoiceCatalog || []).length} صفحة`;
     }
 
     function setPdfProgress(msg, show = true) {
@@ -3424,7 +3198,7 @@
       box.textContent = msg || "";
     }
 
-    async function extractPdfToCatalogPages(file, baseCount) {
+    async function extractPdfToCatalogPages(file, category) {
       if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== "function") {
         throw new Error("مكتبة قراءة PDF غير متاحة حالياً");
       }
@@ -3436,7 +3210,7 @@
       const extractedPages = [];
 
       for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-        setPdfProgress(`⏳ جاري تحويل الكتالوج PDF إلى صفحات ثلاثية الأبعاد (${docBaseName}): صفحة ${pageNum} من ${totalPages}...`, true);
+        setPdfProgress(`⏳ جاري معالجة الكتالوج (${docBaseName}): صفحة ${pageNum} من ${totalPages}...`, true);
         const page = await pdfDoc.getPage(pageNum);
         const viewport = page.getViewport({ scale: 1.75 });
         const canvas = document.createElement("canvas");
@@ -3448,16 +3222,11 @@
         await page.render({ canvasContext: ctx, viewport }).promise;
 
         const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-        const pageId = `cat-pdf-${Date.now()}-${pageNum}-${Math.random().toString(36).slice(2, 6)}`;
-        const pageTitle = `${docBaseName} — صفحة ${pageNum}`;
-
         extractedPages.push({
-          id: pageId,
-          title: pageTitle,
-          codes: "",
-          note: "",
+          id: `cat-${category}-${Date.now()}-${pageNum}-${Math.random().toString(36).slice(2, 6)}`,
+          category,
+          title: `${docBaseName} — صفحة ${pageNum}`,
           image: dataUrl,
-          sourcePdf: docBaseName,
           pageNumber: pageNum,
           addedAt: new Date().toISOString()
         });
@@ -3466,12 +3235,13 @@
       return extractedPages;
     }
 
-    async function handleCatalogFiles(ev) {
+    async function handleCatalogCategoryUpload(ev, category) {
+      activeCatalogCategory = category;
       const files = Array.from((ev.target && ev.target.files) || []);
       if (!files.length) return;
 
-      const db = loadStore();
-      const existingCount = (db.catalog || []).length;
+      const db = ensureCatalogBuckets(loadStore());
+      const existingCount = getCatalogListByCategory(db, category).length;
       let totalAdded = 0;
 
       for (let idx = 0; idx < files.length; idx++) {
@@ -3480,28 +3250,37 @@
 
         if (isPdf) {
           try {
-            const pages = await extractPdfToCatalogPages(file, existingCount + totalAdded);
-            const latestDb = loadStore();
-            latestDb.catalog = [...(latestDb.catalog || []), ...pages];
+            const pages = await extractPdfToCatalogPages(file, category);
+            const latestDb = ensureCatalogBuckets(loadStore());
+            if (category === "invoice") {
+              latestDb.invoiceCatalog = [...latestDb.invoiceCatalog, ...pages];
+            } else {
+              latestDb.officialCatalog = [...latestDb.officialCatalog, ...pages];
+            }
+            latestDb.catalog = [...latestDb.officialCatalog, ...latestDb.invoiceCatalog];
             saveStore(latestDb);
             totalAdded += pages.length;
           } catch (err) {
-            showToast(`تعذر قراءة ملف PDF (${file.name}).`);
+            showToast(`تعذر قراءة الملف (${file.name}).`);
           }
         } else {
           await new Promise(resolve => {
             readHighQualityImage(file, 1600, 0.92, dataUrl => {
               const cleanName = (file.name || `صفحة ${existingCount + totalAdded + 1}`).replace(/\.[^/.]+$/, "");
               const rec = {
-                id: `cat-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                id: `cat-${category}-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                category,
                 title: cleanName,
-                codes: "",
-                note: "",
                 image: dataUrl,
                 addedAt: new Date().toISOString()
               };
-              const latestDb = loadStore();
-              latestDb.catalog = [...(latestDb.catalog || []), rec];
+              const latestDb = ensureCatalogBuckets(loadStore());
+              if (category === "invoice") {
+                latestDb.invoiceCatalog = [...latestDb.invoiceCatalog, rec];
+              } else {
+                latestDb.officialCatalog = [...latestDb.officialCatalog, rec];
+              }
+              latestDb.catalog = [...latestDb.officialCatalog, ...latestDb.invoiceCatalog];
               saveStore(latestDb);
               totalAdded++;
               resolve();
@@ -3515,174 +3294,10 @@
       renderCatalog();
 
       if (totalAdded > 0) {
-        showToast(`تم تحويل وإضافة ${totalAdded} صفحة إلى الكتالوج ثلاثي الأبعاد!`);
+        const label = category === "invoice" ? "الكتالوج بسعر الفاتوره" : "الكتالوج الرسمي";
+        showToast(`تم رفع وإضافة ${totalAdded} صفحة إلى (${label})!`);
       }
     }
-
-    function openCatalogEditModal(id) {
-      const db = loadStore();
-      const page = (db.catalog || []).find(p => p.id === id);
-      if (!page) return;
-      document.getElementById("catEditId").value = page.id;
-      document.getElementById("catEditTitle").value = page.title || "";
-      document.getElementById("catEditCodes").value = page.codes || "";
-      document.getElementById("catEditNote").value = page.note || "";
-      document.getElementById("catalogEditModal").classList.add("open");
-    }
-
-    function closeCatalogEditModal() {
-      document.getElementById("catalogEditModal").classList.remove("open");
-    }
-
-    document.getElementById("catalogEditForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const id = document.getElementById("catEditId").value;
-      const db = loadStore();
-      db.catalog = (db.catalog || []).map(p => p.id === id ? {
-        ...p,
-        title: document.getElementById("catEditTitle").value.trim() || p.title
-      } : p);
-      saveStore(db);
-      renderCatalog();
-      closeCatalogEditModal();
-      showToast("تم حفظ التعديل!");
-    });
-
-    function deleteCatalogPage(id) {
-      if (!confirm("تأكيد حذف هذه الصفحة من الكتالوج؟")) return;
-      const db = loadStore();
-      db.catalog = (db.catalog || []).filter(p => p.id !== id);
-      saveStore(db);
-      renderCatalog();
-      showToast("تم حذف الصفحة.");
-    }
-
-    function normalizeSpreadStartIndex(idx, total) {
-      if (total <= 0) return 0;
-      const clamped = Math.max(0, Math.min(idx, total - 1));
-      return clamped % 2 === 0 ? clamped : clamped - 1;
-    }
-
-    function openCatalogBookMode() {
-      const db = loadStore();
-      const list = db.catalog || [];
-      if (!list.length) {
-        showToast("ارفع الكتالوج PDF أولاً لفتح العرض ثلاثي الأبعاد.");
-        return;
-      }
-      catalogViewerList = list;
-      catalogSpreadIndex = 0;
-      catalogRotateDeg = 0;
-      document.getElementById("catalogViewerModal").classList.remove("hud-hidden");
-      renderTwoPageSpread();
-      document.getElementById("catalogViewerModal").classList.add("open");
-    }
-
-    function openCatalogViewer(id) {
-      const db = loadStore();
-      const list = db.catalog || [];
-      if (!list.length) return;
-      catalogViewerList = list;
-      const foundIdx = Math.max(0, catalogViewerList.findIndex(p => p.id === id));
-      catalogSpreadIndex = normalizeSpreadStartIndex(foundIdx, catalogViewerList.length);
-      catalogRotateDeg = 0;
-      document.getElementById("catalogViewerModal").classList.remove("hud-hidden");
-      renderTwoPageSpread();
-      document.getElementById("catalogViewerModal").classList.add("open");
-    }
-
-    function renderTwoPageSpread() {
-      const container = document.getElementById("bookSpreadContainer");
-      if (!container || !catalogViewerList.length) return;
-
-      const rightPage = catalogViewerList[catalogSpreadIndex] || null;
-      const leftPage = catalogViewerList[catalogSpreadIndex + 1] || null;
-
-      const rightSlotHtml = rightPage
-        ? `<div class="book-spread-slot"><img src="${rightPage.image}" alt="" /></div>`
-        : `<div class="book-spread-slot"><div class="book-spread-empty"></div></div>`;
-
-      const leftSlotHtml = leftPage
-        ? `<div class="book-spread-slot"><img src="${leftPage.image}" alt="" /></div>`
-        : `<div class="book-spread-slot"><div class="book-spread-empty"></div></div>`;
-
-      container.innerHTML = rightSlotHtml + leftSlotHtml;
-      container.style.transform = `rotate(${catalogRotateDeg}deg)`;
-    }
-
-    function stepCatalogSpread(dir) {
-      if (!catalogViewerList.length) return;
-      const step = dir * 2;
-      const nextIdx = catalogSpreadIndex + step;
-      if (nextIdx < 0 || nextIdx >= catalogViewerList.length) {
-        return;
-      }
-      const sheet = document.getElementById("catBookSheet");
-      const flipClass = dir > 0 ? "flip-left-3d" : "flip-right-3d";
-      if (sheet) sheet.classList.add(flipClass);
-      setTimeout(() => {
-        catalogSpreadIndex = normalizeSpreadStartIndex(nextIdx, catalogViewerList.length);
-        renderTwoPageSpread();
-        if (sheet) {
-          sheet.classList.remove("flip-left-3d", "flip-right-3d");
-        }
-      }, 220);
-    }
-
-    function rotateCatalogPage() {
-      catalogRotateDeg = (catalogRotateDeg + 90) % 360;
-      renderTwoPageSpread();
-    }
-
-    function jumpToCatalogPageInput() {
-      const inp = document.getElementById("catJumpInput");
-      if (!inp || !catalogViewerList.length) return;
-      const pageNum = parseInt(inp.value, 10);
-      if (isNaN(pageNum) || pageNum < 1 || pageNum > catalogViewerList.length) {
-        showToast(`رقم الصفحة من 1 إلى ${catalogViewerList.length}`);
-        return;
-      }
-      catalogSpreadIndex = normalizeSpreadStartIndex(pageNum - 1, catalogViewerList.length);
-      renderTwoPageSpread();
-      document.getElementById("catalogViewerModal").classList.add("hud-hidden");
-    }
-
-    function handleBookStageTap(ev) {
-      if (catSwipedRecently) {
-        catSwipedRecently = false;
-        return;
-      }
-      const modal = document.getElementById("catalogViewerModal");
-      if (modal) {
-        modal.classList.toggle("hud-hidden");
-      }
-    }
-
-    function closeCatalogViewer() {
-      document.getElementById("catalogViewerModal").classList.remove("open");
-      document.getElementById("catalogViewerModal").classList.remove("hud-hidden");
-    }
-
-    (function initCatalogSwipeGestures() {
-      const stage = document.getElementById("catViewerStage");
-      if (!stage) return;
-      stage.addEventListener("touchstart", function(e) {
-        if (!e.touches || !e.touches.length) return;
-        catTouchStartX = e.touches[0].clientX;
-        catTouchStartY = e.touches[0].clientY;
-        catSwipedRecently = false;
-      }, { passive: true });
-      stage.addEventListener("touchend", function(e) {
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - catTouchStartX;
-        const dy = e.changedTouches[0].clientY - catTouchStartY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          catSwipedRecently = true;
-          stepCatalogSpread(dx < 0 ? 1 : -1);
-          setTimeout(() => { catSwipedRecently = false; }, 320);
-        }
-      }, { passive: true });
-    })();
 
     setProgramSubtab("sales");
     renderAll();
