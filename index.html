@@ -41,18 +41,18 @@
     overflow-x: hidden;
   }
 
-  /* Splash / Intro Screen */
+  /* Splash / Intro Screen (8s) */
   #splashScreen {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: linear-gradient(160deg, #090d16 0%, #171026 55%, #2b0d24 100%);
+    background: radial-gradient(circle at top, #2d0c28 0%, #120c1d 55%, #070a12 100%);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition: opacity 0.45s ease, transform 0.45s ease;
   }
 
   #splashScreen.hidden {
@@ -63,32 +63,34 @@
 
   .splash-box {
     width: 100%;
-    max-width: 420px;
-    background: rgba(24, 24, 36, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 26px;
+    max-width: 430px;
+    background: rgba(20, 22, 36, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 28px;
     padding: 26px 22px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
   }
 
   .splash-brand {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 900;
     letter-spacing: 1px;
-    color: #ff2a85;
+    background: linear-gradient(90deg, #ff2a85, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     margin-bottom: 6px;
   }
 
   .splash-ref-title {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 19px;
+    font-weight: 900;
     color: #ffffff;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .splash-credit {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #f9a8d4;
     margin-bottom: 14px;
@@ -96,14 +98,23 @@
 
   .splash-brief {
     font-size: 13px;
-    line-height: 1.75;
-    color: #d1d5db;
+    line-height: 1.8;
+    color: #e5e7eb;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 16px;
     text-align: right;
+  }
+
+  .splash-timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
   }
 
   .progress-track {
@@ -120,7 +131,7 @@
     height: 100%;
     background: linear-gradient(90deg, #ff2a85, #f59e0b);
     border-radius: 999px;
-    transition: width 0.2s linear;
+    transition: width 0.1s linear;
   }
 
   .splash-enter-btn {
@@ -133,7 +144,7 @@
     color: #fff;
     background: linear-gradient(135deg, #e11d74, #be185d);
     cursor: pointer;
-    box-shadow: 0 10px 24px rgba(225, 29, 116, 0.4);
+    box-shadow: 0 12px 26px rgba(225, 29, 116, 0.45);
   }
 
   /* Top Header */
@@ -163,7 +174,7 @@
   .app-title-group p {
     margin: 3px 0 0;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
   }
 
   .period-badge {
@@ -194,51 +205,10 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   }
 
-  /* Intro Banner inside App */
   .container {
     max-width: 780px;
-    margin: 14px auto 0;
+    margin: 16px auto 0;
     padding: 0 14px;
-  }
-
-  .ref-intro-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-right: 5px solid var(--primary);
-    border-radius: var(--radius-md);
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-  }
-
-  .ref-intro-card .ref-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-
-  .ref-intro-card strong {
-    font-size: 14px;
-    color: var(--primary-dark);
-  }
-
-  .ref-intro-card span.author-tag {
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-
-  .ref-intro-card p {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.65;
-    color: var(--text-muted);
   }
 
   /* Sub-tabs Grid */
@@ -377,6 +347,52 @@
     border-radius: 999px;
   }
 
+  .media-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .media-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .media-box-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+
+  .media-preview {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #111827;
+    display: block;
+  }
+
+  .media-placeholder {
+    width: 100%;
+    height: 125px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
   .gift-box {
     background: #fdf2f8;
     border: 1.5px dashed #f472b6;
@@ -422,7 +438,7 @@
   .choice-option p, .choice-option ul {
     margin: 0;
     font-size: 12.5px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: #374151;
   }
 
@@ -581,21 +597,6 @@
     gap: 8px;
   }
 
-  /* Footer Credit */
-  .app-footer-credit {
-    text-align: center;
-    padding: 18px 14px 8px;
-    color: var(--text-muted);
-    font-size: 12.5px;
-  }
-
-  .app-footer-credit strong {
-    display: block;
-    color: var(--primary-dark);
-    font-size: 13.5px;
-    margin-bottom: 4px;
-  }
-
   /* Bottom Navigation */
   .bottom-nav {
     position: fixed;
@@ -653,7 +654,7 @@
   .modal-card {
     background: #fff;
     width: 100%;
-    max-width: 460px;
+    max-width: 470px;
     border-radius: 20px;
     padding: 18px;
     max-height: 88vh;
@@ -708,19 +709,23 @@
 </head>
 <body>
 
-<!-- Splash Screen -->
+<!-- المقدمة الافتتاحية (8 ثواني) -->
 <div id="splashScreen">
   <div class="splash-box">
     <div class="splash-brand">MY WAY</div>
     <div class="splash-ref-title">مرجع لموظفين ماي واي الفيوم</div>
     <div class="splash-credit">تصميم واعداد مصطفى كمال مصطفي</div>
     <div class="splash-brief">
-      مرجع عملي متكامل لموظفي وفريق ماي واي في الفيوم لمتابعة البرامج البيعية والترحيبية وبرامج العضو الراعي والتنشيطات وهدايا النقاط والعروض الأسبوعية، إلى جانب خطوط السير والمناطق وأرقام الفروع والمناديب وأكواد الفواتير والكتالوج.
+      مرجع عملي متكامل يجمع لموظفي وأعضاء ماي واي في الفيوم البرامج البيعية والترحيبية وبرامج العضو الراعي والتنشيطات وهدايا النقاط والعروض الأسبوعية مع الصور والفيديوهات، بالإضافة إلى خطوط السير وأرقام الفرع والمناديب وأكواد الفواتير الافتتاحية والكتالوج التفاعلي لتسهيل المتابعة اليومية بدقة وسرعة.
+    </div>
+    <div class="splash-timer-row">
+      <span>جاري تجهيز المرجع...</span>
+      <span id="splashSecondsText">8 ث</span>
     </div>
     <div class="progress-track">
       <div class="progress-fill" id="splashProgress"></div>
     </div>
-    <button class="splash-enter-btn" id="enterAppBtn">دخول المرجع</button>
+    <button class="splash-enter-btn" id="enterAppBtn">دخول الآن</button>
   </div>
 </div>
 
@@ -729,7 +734,7 @@
   <div class="header-top-row">
     <div class="app-title-group">
       <h1>MY WAY</h1>
-      <p>مرجع لموظفين ماي واي الفيوم • تصميم واعداد مصطفى كمال مصطفي</p>
+      <p>ماي واي الفيوم • الشهر والفترة</p>
     </div>
     <div class="period-badge" id="currentPeriodBadge">ديسمبر 2026</div>
   </div>
@@ -740,17 +745,6 @@
 </header>
 
 <main class="container">
-  <!-- Reference Intro Card -->
-  <section class="ref-intro-card">
-    <div class="ref-head">
-      <strong>مرجع لموظفين ماي واي الفيوم</strong>
-      <span class="author-tag">تصميم واعداد مصطفى كمال مصطفي</span>
-    </div>
-    <p>
-      تطبيق مرجعي سريع يجمع البرامج والهدايا والعروض الترويجية والتنشيطات الشهرية مع خطوط سير مناطق الفيوم، وأرقام الفروع والمناديب، وأرقام الفواتير الافتتاحية، والكتالوج التفاعلي لتسهيل العمل اليومي للفريق.
-    </p>
-  </section>
-
   <!-- TAB 1: البرامج والعروض -->
   <section id="tab-programs" class="main-tab">
     <div class="subtabs-grid-5" id="programSubtabs">
@@ -806,11 +800,6 @@
       <div class="catalog-book-view" id="catalogSpreadContainer"></div>
     </div>
   </section>
-
-  <footer class="app-footer-credit">
-    <strong>مرجع لموظفين ماي واي الفيوم</strong>
-    <div>تصميم واعداد مصطفى كمال مصطفي</div>
-  </footer>
 </main>
 
 <!-- Bottom Navigation -->
@@ -836,7 +825,7 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = "MYWAY_FAYOUM_REF_V2026";
+  const STORAGE_KEY = "MYWAY_FAYOUM_REF_V2026_2";
 
   const MONTHS = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
@@ -844,6 +833,34 @@
   ];
 
   const YEARS = Array.from({ length: 2060 - 2026 + 1 }, (_, i) => 2026 + i);
+
+  function renderMediaBlock(imageUrl, videoUrl) {
+    const imgHtml = imageUrl
+      ? `<img src="${imageUrl}" alt="صورة الهدية" class="media-preview">`
+      : `<div class="media-placeholder"><span>🖼️</span><span>لا توجد صورة مضافة</span></div>`;
+
+    let vidHtml = `<div class="media-placeholder"><span>🎬</span><span>لا يوجد فيديو مضاف</span></div>`;
+    if (videoUrl) {
+      if (/\.(mp4|webm|ogg)(\?|$)/i.test(videoUrl) || videoUrl.startsWith("data:video")) {
+        vidHtml = `<video src="${videoUrl}" class="media-preview" autoplay loop muted playsinline controls></video>`;
+      } else {
+        vidHtml = `<div class="media-placeholder"><span>▶️</span><a href="${videoUrl}" target="_blank" rel="noopener" style="color:#e11d74; font-weight:800; text-decoration:none;">مشاهدة الفيديو المتحرك</a></div>`;
+      }
+    }
+
+    return `
+      <div class="media-showcase-grid">
+        <div class="media-box">
+          <div class="media-box-label">خانة الصورة</div>
+          ${imgHtml}
+        </div>
+        <div class="media-box">
+          <div class="media-box-label">خانة الفيديو المتحرك</div>
+          ${vidHtml}
+        </div>
+      </div>
+    `;
+  }
 
   function getDefaultState() {
     return {
@@ -864,7 +881,9 @@
           condition: "اعمل فاتورة بـ 700 نقطة أو تراكمي طوال الشهر لتصلي على:",
           gift: "أودورفان كاندي روز 55 مل",
           code: "5962",
-          priceNote: "مناسب لجميع الأوقات"
+          description: "عطر نسائي مميز بنفحات حلوة ومنعشة مناسب لجميع الأوقات، يتم تحقيقه بفاتورة 700 نقطة أو تجميعها خلال شهر أكتوبر.",
+          imageUrl: "",
+          videoUrl: ""
         },
         {
           id: "step-nov",
@@ -874,7 +893,9 @@
           condition: "اعمل فاتورة بـ 950 نقطة أو تراكمي طوال الشهر لتصلي على:",
           gift: "أودورفان كول إكستريم 55 مل",
           code: "5960",
-          priceNote: "مناسب لجميع الأوقات"
+          description: "عطر بلمسة منعشة وقوية يدوم طويلاً، يتم تحقيقه بفاتورة 950 نقطة أو تراكمي خلال شهر نوفمبر استكمالاً للمسار.",
+          imageUrl: "",
+          videoUrl: ""
         },
         {
           id: "step-dec",
@@ -884,7 +905,9 @@
           condition: "اعمل 1650 نقطة (فاتورة واحدة أو تراكمي خلال الشهر) لتحصلي على اختيار واحد من:",
           gift: "كبة لحمة TOUCH (ضمان عامين) أو كوبون مشتريات 900 جنيه",
           code: "اختياري",
-          priceNote: "الكوبون: يُحسب على سعر العضو، يُستخدم في فاتورة واحدة فقط بعد تفعيل البرنامج، صلاحيته 3 أشهر، والاستفادة 50% نقاط",
+          description: "في الخطوة الثالثة خلال ديسمبر يمكن للعضو اختيار كبة لحمة TOUCH بضمان عامين أو كوبون مشتريات بقيمة 900 جنيه وفق الشروط المحددة.",
+          imageUrl: "",
+          videoUrl: "",
           hasChoice: true,
           choiceA: {
             title: "كبة لحمة TOUCH",
@@ -908,26 +931,38 @@
           id: "wel-dec",
           monthName: "ديسمبر",
           points: "350 نقطة",
+          condition: "للعضو الجديد عند عمل طلبية بـ 350 نقطة خلال شهر ديسمبر يحصل على:",
           gift: "اللهلوبة",
-          code: "3338"
+          code: "3338",
+          description: "هدية ترحيبية مميزة للعضو الجديد في شهر ديسمبر عند تحقيق 350 نقطة، تساعد في تعريف العضو بمنتجات التنظيف الفعالة من ماي واي.",
+          imageUrl: "",
+          videoUrl: ""
         },
         {
           id: "wel-jan",
           monthName: "يناير",
           points: "450 نقطة",
+          condition: "للعضو الجديد عند عمل طلبية بـ 450 نقطة خلال شهر يناير يحصل على:",
           gift: "معطر جو بريز",
-          code: "3376"
+          code: "3376",
+          description: "هدية ترحيبية للعضو الجديد في شهر يناير عند تحقيق 450 نقطة، تمنح المنزل رائحة منعشة ومميزة وتدعم انطلاقة العضو.",
+          imageUrl: "",
+          videoUrl: ""
         }
       ],
 
-      sponsorExtraPrograms: [
+      sponsorPrograms: [
         {
-          id: "sp-extra-1",
+          id: "sp-1",
           title: "برنامج العضو الراعي للأعضاء الجدد (نوفمبر وديسمبر)",
-          points: "150 نقطة شخصية + عضو جديد بطلبية 150 نقطة",
           period: "من 2 حتى 15 ديسمبر",
+          points: "150 نقطة شخصية + عضو جديد بطلبية 150 نقطة",
+          condition: "حقق 150 نقطة شخصية مع إدخال عضو جديد بطلبية 150 نقطة خلال الفترة المحددة للحصول على الهدية:",
           gift: "برفان سبورتي نايت 30 مل",
-          code: "5825"
+          code: "5825",
+          description: "برنامج مخصص لتشجيع الرعاة على بناء فريق نشط ومتابعة الأعضاء الجدد منذ طلباتهم الأولى مع هدية برفان سبورتي نايت 30 مل.",
+          imageUrl: "",
+          videoUrl: ""
         }
       ],
 
@@ -937,32 +972,48 @@
           orderLabel: "التنشيط الأول",
           period: "من 1 إلى 6 ديسمبر",
           points: "500 نقطة",
+          condition: "حقق 500 نقطة خلال فترة التنشيط الأول للحصول على:",
           gift: "هدية التنشيط الأول",
-          code: "1001"
+          code: "1001",
+          description: "تنشيط بداية الشهر لتشجيع النشاط المبكر وتحقيق نقاط المجموعة في المواعيد المحددة.",
+          imageUrl: "",
+          videoUrl: ""
         },
         {
           id: "act-2",
           orderLabel: "التنشيط الثاني",
           period: "من 7 إلى 13 ديسمبر",
           points: "550 نقطة",
+          condition: "حقق 550 نقطة خلال فترة التنشيط الثاني للحصول على:",
           gift: "شاور تندر 2 لتر",
-          code: "1312"
+          code: "1312",
+          description: "شاور تندر بحجم اقتصادي 2 لتر برائحة ناعمة ومناسبة للعناية اليومية عند تحقيق نقاط التنشيط الثاني.",
+          imageUrl: "",
+          videoUrl: ""
         },
         {
           id: "act-3",
           orderLabel: "التنشيط الثالث",
           period: "من 14 إلى 21 ديسمبر",
           points: "600 نقطة",
+          condition: "حقق 600 نقطة خلال فترة التنشيط الثالث للحصول على:",
           gift: "هدية التنشيط الثالث",
-          code: "1003"
+          code: "1003",
+          description: "تنشيط منتصف الشهر لدعم استمرارية الطلبيات وزيادة نقاط الفروع والمجموعات.",
+          imageUrl: "",
+          videoUrl: ""
         },
         {
           id: "act-4",
           orderLabel: "التنشيط الرابع",
           period: "من 22 إلى 31 ديسمبر",
           points: "650 نقطة",
+          condition: "حقق 650 نقطة خلال فترة التنشيط الرابع للحصول على:",
           gift: "هدية التنشيط الرابع",
-          code: "1004"
+          code: "1004",
+          description: "تنشيط نهاية الشهر لتقفيل النقاط والمستويات بأفضل شكل قبل نهاية الفترة الشهرية.",
+          imageUrl: "",
+          videoUrl: ""
         }
       ],
 
@@ -973,14 +1024,20 @@
             points: "350 نقطة",
             condition: "إشترى طلبية بـ 350 نقطة على فاتورة واحدة واحصل على:",
             gift: "منظف الأثاث والزيوت برائحة البنفسج 500 مل",
-            code: "3319"
+            code: "3319",
+            description: "هدية نقاط على فاتورة واحدة بـ 350 نقطة لتنظيف وتلميع الأثاث والأسطح برائحة البنفسج.",
+            imageUrl: "",
+            videoUrl: ""
           },
           {
             id: "pt-450",
             points: "450 نقطة",
             condition: "إشترى طلبية بـ 450 نقطة على فاتورة واحدة واحصل على:",
             gift: "شاور جل برائحة تندر 700 مل",
-            code: "1612"
+            code: "1612",
+            description: "هدية نقاط على فاتورة واحدة بـ 450 نقطة تمنحك شاور جل تندر 700 مل.",
+            imageUrl: "",
+            videoUrl: ""
           }
         ],
         weeklyOffers: [
@@ -990,7 +1047,10 @@
             period: "من 2 إلى 11 ديسمبر",
             minPoints: "100 نقطة على فاتورة واحدة",
             gift: "شامبو تندر باللبن والعسل 1500 مل",
-            code: "1997"
+            code: "1997",
+            description: "عرض الأسبوع الأول عند عمل طلبية 100 نقطة على فاتورة واحدة للحصول على شامبو تندر باللبن والعسل 1500 مل.",
+            imageUrl: "",
+            videoUrl: ""
           },
           {
             id: "wk-2",
@@ -998,7 +1058,10 @@
             period: "من 12 إلى 21 ديسمبر",
             minPoints: "100 نقطة على فاتورة واحدة",
             gift: "أودورفان سيلينا إيريس 50 مل",
-            code: "5901"
+            code: "5901",
+            description: "عرض الأسبوع الثاني عند عمل طلبية 100 نقطة على فاتورة واحدة للحصول على أودورفان سيلينا إيريس 50 مل.",
+            imageUrl: "",
+            videoUrl: ""
           },
           {
             id: "wk-3",
@@ -1006,7 +1069,10 @@
             period: "من 22 إلى 31 ديسمبر",
             minPoints: "100 نقطة على فاتورة واحدة",
             gift: "أودورفان ميجكن 55 مل",
-            code: "5787"
+            code: "5787",
+            description: "عرض الأسبوع الثالث عند عمل طلبية 100 نقطة على فاتورة واحدة للحصول على أودورفان ميجكن 55 مل.",
+            imageUrl: "",
+            videoUrl: ""
           }
         ]
       },
@@ -1094,7 +1160,15 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return getDefaultState();
-      return { ...getDefaultState(), ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      return {
+        ...getDefaultState(),
+        ...parsed,
+        weeklyAndPointOffers: {
+          ...getDefaultState().weeklyAndPointOffers,
+          ...(parsed.weeklyAndPointOffers || {})
+        }
+      };
     } catch (e) {
       return getDefaultState();
     }
@@ -1110,28 +1184,36 @@
     }
   }
 
-  // Splash logic
+  // Splash Screen Logic (8 seconds total)
   const splashEl = document.getElementById("splashScreen");
   const splashBar = document.getElementById("splashProgress");
+  const splashSecondsText = document.getElementById("splashSecondsText");
   const enterAppBtn = document.getElementById("enterAppBtn");
 
-  let progress = 0;
-  const splashTimer = setInterval(() => {
-    progress += 25;
-    if (splashBar) splashBar.style.width = Math.min(progress, 100) + "%";
-    if (progress >= 100) {
-      clearInterval(splashTimer);
+  const SPLASH_DURATION_MS = 8000;
+  const splashStart = Date.now();
+
+  const splashInterval = setInterval(() => {
+    const elapsed = Date.now() - splashStart;
+    const pct = Math.min(100, (elapsed / SPLASH_DURATION_MS) * 100);
+    const remainingSec = Math.max(0, Math.ceil((SPLASH_DURATION_MS - elapsed) / 1000));
+
+    if (splashBar) splashBar.style.width = pct + "%";
+    if (splashSecondsText) splashSecondsText.textContent = `${remainingSec} ث`;
+
+    if (elapsed >= SPLASH_DURATION_MS) {
+      closeSplash();
     }
-  }, 350);
+  }, 100);
 
   function closeSplash() {
-    clearInterval(splashTimer);
+    clearInterval(splashInterval);
     if (splashBar) splashBar.style.width = "100%";
+    if (splashSecondsText) splashSecondsText.textContent = "0 ث";
     splashEl.classList.add("hidden");
   }
 
   enterAppBtn.addEventListener("click", closeSplash);
-  setTimeout(closeSplash, 1600);
 
   // Month & Year Controls
   const monthSelect = document.getElementById("monthSelect");
@@ -1218,17 +1300,11 @@
     programSectionTitle.textContent = PROGRAM_TITLES[sub] || "البرامج والعروض";
     programSubtabs.forEach(b => b.classList.toggle("active", b.dataset.sub === sub));
 
-    if (sub === "sales") {
-      renderSalesSteps();
-    } else if (sub === "welcome") {
-      renderWelcomeOffers();
-    } else if (sub === "sponsor") {
-      renderSponsorPrograms();
-    } else if (sub === "activations") {
-      renderActivations();
-    } else if (sub === "weekly") {
-      renderWeeklyAndPoints();
-    }
+    if (sub === "sales") renderSalesSteps();
+    else if (sub === "welcome") renderWelcomeOffers();
+    else if (sub === "sponsor") renderSponsorPrograms();
+    else if (sub === "activations") renderActivations();
+    else if (sub === "weekly") renderWeeklyAndPoints();
   }
 
   function renderSalesSteps() {
@@ -1264,10 +1340,11 @@
             <span class="pill-gold">🎯 ${st.points}</span>
           </div>
           <p style="margin:0 0 8px; font-size:13.5px; font-weight:700;">${st.condition}</p>
+          ${renderMediaBlock(st.imageUrl, st.videoUrl)}
           <div class="gift-box">
             <div>
               <strong>🎁 الهدية: ${st.gift}</strong>
-              <div style="font-size:12px; color:#4b5563; margin-top:3px;">${st.priceNote || ""}</div>
+              ${st.description ? `<div style="font-size:12.5px; color:#374151; margin-top:5px; line-height:1.65;">${st.description}</div>` : ""}
             </div>
             <span class="code-chip">كود: ${st.code || "-"}</span>
           </div>
@@ -1293,8 +1370,13 @@
           <span class="pill-badge">شهر ${item.monthName}</span>
           <span class="pill-gold">⭐ ${item.points}</span>
         </div>
+        ${item.condition ? `<p style="margin:0 0 8px; font-size:13.5px; font-weight:700;">${item.condition}</p>` : ""}
+        ${renderMediaBlock(item.imageUrl, item.videoUrl)}
         <div class="gift-box">
-          <strong>🎁 الهدية: ${item.gift}</strong>
+          <div>
+            <strong>🎁 الهدية: ${item.gift}</strong>
+            ${item.description ? `<div style="font-size:12.5px; color:#374151; margin-top:5px; line-height:1.65;">${item.description}</div>` : ""}
+          </div>
           <span class="code-chip">كود: ${item.code}</span>
         </div>
         <div class="card-actions">
@@ -1306,26 +1388,25 @@
   }
 
   function renderSponsorPrograms() {
-    const mirroredSalesHtml = state.salesSteps.map(st => `
-      <div class="gift-box" style="background:#fffbeb; border-color:#f59e0b;">
-        <div>
-          <span class="pill-gold" style="margin-bottom:4px;">مسار البرنامج البيعي (${st.stepLabel} - ${st.monthName})</span>
-          <div style="font-size:13.5px; font-weight:800; margin-top:4px;">${st.points} — ${st.gift}</div>
-          <div style="font-size:12px; color:#4b5563;">${st.condition}</div>
-        </div>
-        <span class="code-chip">كود: ${st.code || "-"}</span>
-      </div>
-    `).join("");
+    if (!state.sponsorPrograms.length) {
+      programContent.innerHTML = `<div class="empty-state">لا توجد برامج للعضو الراعي مسجلة حالياً.</div>`;
+      return;
+    }
 
-    const extraHtml = state.sponsorExtraPrograms.map((sp, idx) => `
+    programContent.innerHTML = state.sponsorPrograms.map((sp, idx) => `
       <article class="card">
         <div class="card-title-row">
           <span class="pill-badge">${sp.title}</span>
           <span class="pill-gold">${sp.period || ""}</span>
         </div>
-        <p style="margin:0 0 8px; font-size:13px; font-weight:700;">الشروط / النقاط: ${sp.points}</p>
+        <p style="margin:0 0 6px; font-size:13px; font-weight:800; color:#1f2937;">النقاط / الشروط: ${sp.points}</p>
+        ${sp.condition ? `<p style="margin:0 0 8px; font-size:13px; color:#374151;">${sp.condition}</p>` : ""}
+        ${renderMediaBlock(sp.imageUrl, sp.videoUrl)}
         <div class="gift-box">
-          <strong>🎁 الهدية: ${sp.gift}</strong>
+          <div>
+            <strong>🎁 الهدية: ${sp.gift}</strong>
+            ${sp.description ? `<div style="font-size:12.5px; color:#374151; margin-top:5px; line-height:1.65;">${sp.description}</div>` : ""}
+          </div>
           <span class="code-chip">كود: ${sp.code}</span>
         </div>
         <div class="card-actions">
@@ -1334,20 +1415,6 @@
         </div>
       </article>
     `).join("");
-
-    programContent.innerHTML = `
-      <article class="card">
-        <div class="card-title-row">
-          <span class="pill-badge">متابعة البرنامج البيعي داخل العضو الراعي</span>
-          <span class="pill-gold">3 خطوات تراكمية (أكتوبر - ديسمبر)</span>
-        </div>
-        <p style="margin:0 0 10px; font-size:12.5px; color:#4b5563;">
-          يسمّع هنا مسار البرنامج البيعي (أكتوبر، نوفمبر، ديسمبر مع اختيار كبة TOUCH أو كوبون 900 جنيه) لمتابعة الراعي والمجموعة.
-        </p>
-        ${mirroredSalesHtml}
-      </article>
-      ${extraHtml}
-    `;
   }
 
   function renderActivations() {
@@ -1365,8 +1432,13 @@
           </div>
           <span class="pill-gold">🎯 ${act.points}</span>
         </div>
+        ${act.condition ? `<p style="margin:0 0 8px; font-size:13px; font-weight:700;">${act.condition}</p>` : ""}
+        ${renderMediaBlock(act.imageUrl, act.videoUrl)}
         <div class="gift-box">
-          <strong>🎁 الهدية: ${act.gift}</strong>
+          <div>
+            <strong>🎁 الهدية: ${act.gift}</strong>
+            ${act.description ? `<div style="font-size:12.5px; color:#374151; margin-top:5px; line-height:1.65;">${act.description}</div>` : ""}
+          </div>
           <span class="code-chip">كود: ${act.code}</span>
         </div>
         <div class="card-actions">
@@ -1379,36 +1451,46 @@
 
   function renderWeeklyAndPoints() {
     const pointHtml = state.weeklyAndPointOffers.pointGifts.map((pt, idx) => `
-      <div class="gift-box">
-        <div>
+      <div class="card" style="margin-bottom:12px; border-color:#f9a8d4;">
+        <div class="card-title-row">
           <span class="pill-gold">⭐ ${pt.points}</span>
-          <div style="font-size:12.5px; color:#374151; margin-top:4px;">${pt.condition}</div>
-          <div style="font-size:14px; font-weight:800; margin-top:3px;">🎁 ${pt.gift}</div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
           <span class="code-chip">كود: ${pt.code}</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-secondary" onclick="window.editPointOffer(${idx})">تعديل</button>
-            <button class="btn-danger" onclick="window.deletePointOffer(${idx})">حذف</button>
+        </div>
+        <div style="font-size:13px; color:#374151; font-weight:700; margin-bottom:6px;">${pt.condition}</div>
+        ${renderMediaBlock(pt.imageUrl, pt.videoUrl)}
+        <div class="gift-box" style="margin-bottom:6px;">
+          <div>
+            <strong>🎁 الهدية: ${pt.gift}</strong>
+            ${pt.description ? `<div style="font-size:12.5px; color:#374151; margin-top:5px; line-height:1.65;">${pt.description}</div>` : ""}
           </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="window.editPointOffer(${idx})">تعديل</button>
+          <button class="btn-danger" onclick="window.deletePointOffer(${idx})">حذف</button>
         </div>
       </div>
     `).join("");
 
     const weeklyHtml = state.weeklyAndPointOffers.weeklyOffers.map((wk, idx) => `
-      <div class="gift-box" style="background:#f8fafc; border-color:#cbd5e1;">
-        <div>
-          <span class="pill-badge">${wk.weekLabel}</span>
-          <strong style="font-size:13.5px; margin-right:6px;">(${wk.period})</strong>
-          <div style="font-size:12px; color:#4b5563; margin-top:3px;">الشرط: ${wk.minPoints}</div>
-          <div style="font-size:14px; font-weight:800; margin-top:3px;">🎁 ${wk.gift}</div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-          <span class="code-chip">كود: ${wk.code}</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-secondary" onclick="window.editWeeklyOffer(${idx})">تعديل</button>
-            <button class="btn-danger" onclick="window.deleteWeeklyOffer(${idx})">حذف</button>
+      <div class="card" style="margin-bottom:12px; border-color:#cbd5e1;">
+        <div class="card-title-row">
+          <div>
+            <span class="pill-badge">${wk.weekLabel}</span>
+            <strong style="font-size:13.5px; margin-right:6px;">(${wk.period})</strong>
           </div>
+          <span class="code-chip">كود: ${wk.code}</span>
+        </div>
+        <div style="font-size:12.5px; color:#4b5563; font-weight:700; margin-bottom:6px;">الشرط: ${wk.minPoints}</div>
+        ${renderMediaBlock(wk.imageUrl, wk.videoUrl)}
+        <div class="gift-box" style="background:#f8fafc; border-color:#94a3b8; margin-bottom:6px;">
+          <div>
+            <strong>🎁 الهدية: ${wk.gift}</strong>
+            ${wk.description ? `<div style="font-size:12.5px; color:#374151; margin-top:5px; line-height:1.65;">${wk.description}</div>` : ""}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-secondary" onclick="window.editWeeklyOffer(${idx})">تعديل</button>
+          <button class="btn-danger" onclick="window.deleteWeeklyOffer(${idx})">حذف</button>
         </div>
       </div>
     `).join("");
@@ -1443,6 +1525,9 @@
         <div class="form-group"><label>الشروط</label><input id="fCondition" class="form-control" placeholder="تفاصيل الفاتورة أو التراكمي"></div>
         <div class="form-group"><label>الهدية</label><input id="fGift" class="form-control" placeholder="اسم الهدية"></div>
         <div class="form-group"><label>الكود</label><input id="fCode" class="form-control" placeholder="مثال: 5962"></div>
+        <div class="form-group"><label>الشرح التفصيلي</label><textarea id="fDesc" class="form-control" rows="2" placeholder="شرح تفاصيل الهدية وطريقة الحصول عليها"></textarea></div>
+        <div class="form-group"><label>رابط الصورة (اختياري)</label><input id="fImg" class="form-control" placeholder="https://..."></div>
+        <div class="form-group"><label>رابط الفيديو المتحرك (اختياري)</label><input id="fVid" class="form-control" placeholder="https://...mp4"></div>
         <div class="modal-actions">
           <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
           <button class="btn-primary" id="saveNewSalesBtn">حفظ</button>
@@ -1457,7 +1542,9 @@
           condition: document.getElementById("fCondition").value.trim() || "",
           gift: document.getElementById("fGift").value.trim() || "",
           code: document.getElementById("fCode").value.trim() || "-",
-          priceNote: ""
+          description: document.getElementById("fDesc").value.trim() || "",
+          imageUrl: document.getElementById("fImg").value.trim() || "",
+          videoUrl: document.getElementById("fVid").value.trim() || ""
         });
         saveState();
         closeModal();
@@ -1468,8 +1555,12 @@
         <h3>إضافة هدية ترحيبية للأعضاء الجدد</h3>
         <div class="form-group"><label>الشهر</label><input id="fWelMonth" class="form-control" placeholder="ديسمبر أو يناير"></div>
         <div class="form-group"><label>النقاط المطلوبة</label><input id="fWelPoints" class="form-control" placeholder="مثال: 350 نقطة"></div>
+        <div class="form-group"><label>الشرط</label><input id="fWelCond" class="form-control" placeholder="شرط الحصول على الهدية الترحيبية"></div>
         <div class="form-group"><label>الهدية</label><input id="fWelGift" class="form-control" placeholder="اسم الهدية"></div>
         <div class="form-group"><label>الكود</label><input id="fWelCode" class="form-control" placeholder="رقم الكود"></div>
+        <div class="form-group"><label>الشرح التفصيلي</label><textarea id="fWelDesc" class="form-control" rows="2" placeholder="شرح الهدية وتفاصيلها"></textarea></div>
+        <div class="form-group"><label>رابط الصورة (اختياري)</label><input id="fWelImg" class="form-control" placeholder="https://..."></div>
+        <div class="form-group"><label>رابط الفيديو المتحرك (اختياري)</label><input id="fWelVid" class="form-control" placeholder="https://...mp4"></div>
         <div class="modal-actions">
           <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
           <button class="btn-primary" id="saveWelBtn">حفظ</button>
@@ -1480,8 +1571,12 @@
           id: "wel-" + Date.now(),
           monthName: document.getElementById("fWelMonth").value.trim() || state.month,
           points: document.getElementById("fWelPoints").value.trim() || "350 نقطة",
+          condition: document.getElementById("fWelCond").value.trim() || "",
           gift: document.getElementById("fWelGift").value.trim() || "",
-          code: document.getElementById("fWelCode").value.trim() || "-"
+          code: document.getElementById("fWelCode").value.trim() || "-",
+          description: document.getElementById("fWelDesc").value.trim() || "",
+          imageUrl: document.getElementById("fWelImg").value.trim() || "",
+          videoUrl: document.getElementById("fWelVid").value.trim() || ""
         });
         saveState();
         closeModal();
@@ -1495,19 +1590,26 @@
         <div class="form-group"><label>النقاط / الشروط</label><input id="fSpPoints" class="form-control" placeholder="تفاصيل النقاط والشروط"></div>
         <div class="form-group"><label>الهدية</label><input id="fSpGift" class="form-control" placeholder="اسم الهدية"></div>
         <div class="form-group"><label>الكود</label><input id="fSpCode" class="form-control" placeholder="رقم الكود"></div>
+        <div class="form-group"><label>الشرح التفصيلي</label><textarea id="fSpDesc" class="form-control" rows="2" placeholder="شرح البرنامج وتفاصيله"></textarea></div>
+        <div class="form-group"><label>رابط الصورة (اختياري)</label><input id="fSpImg" class="form-control" placeholder="https://..."></div>
+        <div class="form-group"><label>رابط الفيديو المتحرك (اختياري)</label><input id="fSpVid" class="form-control" placeholder="https://...mp4"></div>
         <div class="modal-actions">
           <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
           <button class="btn-primary" id="saveSpBtn">حفظ</button>
         </div>
       `);
       document.getElementById("saveSpBtn").onclick = () => {
-        state.sponsorExtraPrograms.push({
+        state.sponsorPrograms.push({
           id: "sp-" + Date.now(),
           title: document.getElementById("fSpTitle").value.trim() || "برنامج عضو راعي",
           period: document.getElementById("fSpPeriod").value.trim() || "",
           points: document.getElementById("fSpPoints").value.trim() || "",
+          condition: "",
           gift: document.getElementById("fSpGift").value.trim() || "",
-          code: document.getElementById("fSpCode").value.trim() || "-"
+          code: document.getElementById("fSpCode").value.trim() || "-",
+          description: document.getElementById("fSpDesc").value.trim() || "",
+          imageUrl: document.getElementById("fSpImg").value.trim() || "",
+          videoUrl: document.getElementById("fSpVid").value.trim() || ""
         });
         saveState();
         closeModal();
@@ -1525,6 +1627,9 @@
         <div class="form-group"><label>النقاط المطلوبة</label><input id="fActPoints" class="form-control" placeholder="مثال: 500 نقطة"></div>
         <div class="form-group"><label>الهدية</label><input id="fActGift" class="form-control" placeholder="اسم الهدية"></div>
         <div class="form-group"><label>الكود</label><input id="fActCode" class="form-control" placeholder="رقم الكود"></div>
+        <div class="form-group"><label>الشرح التفصيلي</label><textarea id="fActDesc" class="form-control" rows="2" placeholder="شرح التنشيط"></textarea></div>
+        <div class="form-group"><label>رابط الصورة (اختياري)</label><input id="fActImg" class="form-control" placeholder="https://..."></div>
+        <div class="form-group"><label>رابط الفيديو المتحرك (اختياري)</label><input id="fActVid" class="form-control" placeholder="https://...mp4"></div>
         <div class="modal-actions">
           <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
           <button class="btn-primary" id="saveActBtn">حفظ في الأسفل</button>
@@ -1536,8 +1641,12 @@
           orderLabel: document.getElementById("fActOrder").value.trim() || autoLabel,
           period: document.getElementById("fActPeriod").value.trim() || "",
           points: document.getElementById("fActPoints").value.trim() || "",
+          condition: "",
           gift: document.getElementById("fActGift").value.trim() || "",
-          code: document.getElementById("fActCode").value.trim() || "-"
+          code: document.getElementById("fActCode").value.trim() || "-",
+          description: document.getElementById("fActDesc").value.trim() || "",
+          imageUrl: document.getElementById("fActImg").value.trim() || "",
+          videoUrl: document.getElementById("fActVid").value.trim() || ""
         });
         saveState();
         closeModal();
@@ -1558,6 +1667,9 @@
       <div class="form-group"><label>الشروط</label><input id="eCondition" class="form-control" value="${st.condition || ""}"></div>
       <div class="form-group"><label>الهدية</label><input id="eGift" class="form-control" value="${st.gift || ""}"></div>
       <div class="form-group"><label>الكود</label><input id="eCode" class="form-control" value="${st.code || ""}"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="eDesc" class="form-control" rows="2">${st.description || ""}</textarea></div>
+      <div class="form-group"><label>رابط الصورة</label><input id="eImg" class="form-control" value="${st.imageUrl || ""}"></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك</label><input id="eVid" class="form-control" value="${st.videoUrl || ""}"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveEditSalesBtn">حفظ التعديل</button>
@@ -1571,7 +1683,10 @@
         points: document.getElementById("ePoints").value.trim(),
         condition: document.getElementById("eCondition").value.trim(),
         gift: document.getElementById("eGift").value.trim(),
-        code: document.getElementById("eCode").value.trim()
+        code: document.getElementById("eCode").value.trim(),
+        description: document.getElementById("eDesc").value.trim(),
+        imageUrl: document.getElementById("eImg").value.trim(),
+        videoUrl: document.getElementById("eVid").value.trim()
       };
       saveState();
       closeModal();
@@ -1591,8 +1706,12 @@
       <h3>تعديل هدية شهر ${item.monthName}</h3>
       <div class="form-group"><label>الشهر</label><input id="ewMonth" class="form-control" value="${item.monthName}"></div>
       <div class="form-group"><label>النقاط</label><input id="ewPoints" class="form-control" value="${item.points}"></div>
+      <div class="form-group"><label>الشرط</label><input id="ewCond" class="form-control" value="${item.condition || ""}"></div>
       <div class="form-group"><label>الهدية</label><input id="ewGift" class="form-control" value="${item.gift}"></div>
       <div class="form-group"><label>الكود</label><input id="ewCode" class="form-control" value="${item.code}"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="ewDesc" class="form-control" rows="2">${item.description || ""}</textarea></div>
+      <div class="form-group"><label>رابط الصورة</label><input id="ewImg" class="form-control" value="${item.imageUrl || ""}"></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك</label><input id="ewVid" class="form-control" value="${item.videoUrl || ""}"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveEwBtn">حفظ</button>
@@ -1603,8 +1722,12 @@
         ...item,
         monthName: document.getElementById("ewMonth").value.trim(),
         points: document.getElementById("ewPoints").value.trim(),
+        condition: document.getElementById("ewCond").value.trim(),
         gift: document.getElementById("ewGift").value.trim(),
-        code: document.getElementById("ewCode").value.trim()
+        code: document.getElementById("ewCode").value.trim(),
+        description: document.getElementById("ewDesc").value.trim(),
+        imageUrl: document.getElementById("ewImg").value.trim(),
+        videoUrl: document.getElementById("ewVid").value.trim()
       };
       saveState();
       closeModal();
@@ -1619,7 +1742,7 @@
   };
 
   window.editSponsor = function(idx) {
-    const sp = state.sponsorExtraPrograms[idx];
+    const sp = state.sponsorPrograms[idx];
     openModal(`
       <h3>تعديل برنامج العضو الراعي</h3>
       <div class="form-group"><label>العنوان</label><input id="esTitle" class="form-control" value="${sp.title}"></div>
@@ -1627,19 +1750,25 @@
       <div class="form-group"><label>النقاط / الشروط</label><input id="esPoints" class="form-control" value="${sp.points}"></div>
       <div class="form-group"><label>الهدية</label><input id="esGift" class="form-control" value="${sp.gift}"></div>
       <div class="form-group"><label>الكود</label><input id="esCode" class="form-control" value="${sp.code}"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="esDesc" class="form-control" rows="2">${sp.description || ""}</textarea></div>
+      <div class="form-group"><label>رابط الصورة</label><input id="esImg" class="form-control" value="${sp.imageUrl || ""}"></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك</label><input id="esVid" class="form-control" value="${sp.videoUrl || ""}"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveEsBtn">حفظ</button>
       </div>
     `);
     document.getElementById("saveEsBtn").onclick = () => {
-      state.sponsorExtraPrograms[idx] = {
+      state.sponsorPrograms[idx] = {
         ...sp,
         title: document.getElementById("esTitle").value.trim(),
         period: document.getElementById("esPeriod").value.trim(),
         points: document.getElementById("esPoints").value.trim(),
         gift: document.getElementById("esGift").value.trim(),
-        code: document.getElementById("esCode").value.trim()
+        code: document.getElementById("esCode").value.trim(),
+        description: document.getElementById("esDesc").value.trim(),
+        imageUrl: document.getElementById("esImg").value.trim(),
+        videoUrl: document.getElementById("esVid").value.trim()
       };
       saveState();
       closeModal();
@@ -1648,7 +1777,7 @@
   };
 
   window.deleteSponsor = function(idx) {
-    state.sponsorExtraPrograms.splice(idx, 1);
+    state.sponsorPrograms.splice(idx, 1);
     saveState();
     renderPrograms();
   };
@@ -1662,6 +1791,9 @@
       <div class="form-group"><label>النقاط</label><input id="eaPoints" class="form-control" value="${act.points}"></div>
       <div class="form-group"><label>الهدية</label><input id="eaGift" class="form-control" value="${act.gift}"></div>
       <div class="form-group"><label>الكود</label><input id="eaCode" class="form-control" value="${act.code}"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="eaDesc" class="form-control" rows="2">${act.description || ""}</textarea></div>
+      <div class="form-group"><label>رابط الصورة</label><input id="eaImg" class="form-control" value="${act.imageUrl || ""}"></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك</label><input id="eaVid" class="form-control" value="${act.videoUrl || ""}"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveEaBtn">حفظ</button>
@@ -1674,7 +1806,10 @@
         period: document.getElementById("eaPeriod").value.trim(),
         points: document.getElementById("eaPoints").value.trim(),
         gift: document.getElementById("eaGift").value.trim(),
-        code: document.getElementById("eaCode").value.trim()
+        code: document.getElementById("eaCode").value.trim(),
+        description: document.getElementById("eaDesc").value.trim(),
+        imageUrl: document.getElementById("eaImg").value.trim(),
+        videoUrl: document.getElementById("eaVid").value.trim()
       };
       saveState();
       closeModal();
@@ -1695,6 +1830,9 @@
       <div class="form-group"><label>الشرط</label><input id="fpCond" class="form-control" placeholder="إشترى طلبية بـ ... على فاتورة واحدة واحصل على:"></div>
       <div class="form-group"><label>الهدية</label><input id="fpGift" class="form-control" placeholder="اسم الهدية"></div>
       <div class="form-group"><label>الكود</label><input id="fpCode" class="form-control" placeholder="رقم الكود"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="fpDesc" class="form-control" rows="2" placeholder="شرح الهدية"></textarea></div>
+      <div class="form-group"><label>رابط الصورة (اختياري)</label><input id="fpImg" class="form-control" placeholder="https://..."></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك (اختياري)</label><input id="fpVid" class="form-control" placeholder="https://...mp4"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveFpBtn">حفظ</button>
@@ -1706,7 +1844,10 @@
         points: document.getElementById("fpPoints").value.trim() || "350 نقطة",
         condition: document.getElementById("fpCond").value.trim() || "على فاتورة واحدة واحصل على:",
         gift: document.getElementById("fpGift").value.trim() || "",
-        code: document.getElementById("fpCode").value.trim() || "-"
+        code: document.getElementById("fpCode").value.trim() || "-",
+        description: document.getElementById("fpDesc").value.trim() || "",
+        imageUrl: document.getElementById("fpImg").value.trim() || "",
+        videoUrl: document.getElementById("fpVid").value.trim() || ""
       });
       saveState();
       closeModal();
@@ -1722,6 +1863,9 @@
       <div class="form-group"><label>الشرط</label><input id="epCond" class="form-control" value="${pt.condition}"></div>
       <div class="form-group"><label>الهدية</label><input id="epGift" class="form-control" value="${pt.gift}"></div>
       <div class="form-group"><label>الكود</label><input id="epCode" class="form-control" value="${pt.code}"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="epDesc" class="form-control" rows="2">${pt.description || ""}</textarea></div>
+      <div class="form-group"><label>رابط الصورة</label><input id="epImg" class="form-control" value="${pt.imageUrl || ""}"></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك</label><input id="epVid" class="form-control" value="${pt.videoUrl || ""}"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveEpBtn">حفظ</button>
@@ -1733,7 +1877,10 @@
         points: document.getElementById("epPoints").value.trim(),
         condition: document.getElementById("epCond").value.trim(),
         gift: document.getElementById("epGift").value.trim(),
-        code: document.getElementById("epCode").value.trim()
+        code: document.getElementById("epCode").value.trim(),
+        description: document.getElementById("epDesc").value.trim(),
+        imageUrl: document.getElementById("epImg").value.trim(),
+        videoUrl: document.getElementById("epVid").value.trim()
       };
       saveState();
       closeModal();
@@ -1755,6 +1902,9 @@
       <div class="form-group"><label>شرط النقاط</label><input id="fwCond" class="form-control" value="100 نقطة على فاتورة واحدة"></div>
       <div class="form-group"><label>الهدية</label><input id="fwGift" class="form-control" placeholder="اسم الهدية"></div>
       <div class="form-group"><label>الكود</label><input id="fwCode" class="form-control" placeholder="رقم الكود"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="fwDesc" class="form-control" rows="2" placeholder="شرح العرض الأسبوعي"></textarea></div>
+      <div class="form-group"><label>رابط الصورة (اختياري)</label><input id="fwImg" class="form-control" placeholder="https://..."></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك (اختياري)</label><input id="fwVid" class="form-control" placeholder="https://...mp4"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveFwBtn">حفظ</button>
@@ -1767,7 +1917,10 @@
         period: document.getElementById("fwPeriod").value.trim() || "",
         minPoints: document.getElementById("fwCond").value.trim() || "100 نقطة على فاتورة واحدة",
         gift: document.getElementById("fwGift").value.trim() || "",
-        code: document.getElementById("fwCode").value.trim() || "-"
+        code: document.getElementById("fwCode").value.trim() || "-",
+        description: document.getElementById("fwDesc").value.trim() || "",
+        imageUrl: document.getElementById("fwImg").value.trim() || "",
+        videoUrl: document.getElementById("fwVid").value.trim() || ""
       });
       saveState();
       closeModal();
@@ -1784,6 +1937,9 @@
       <div class="form-group"><label>شرط النقاط</label><input id="ewkCond" class="form-control" value="${wk.minPoints}"></div>
       <div class="form-group"><label>الهدية</label><input id="ewkGift" class="form-control" value="${wk.gift}"></div>
       <div class="form-group"><label>الكود</label><input id="ewkCode" class="form-control" value="${wk.code}"></div>
+      <div class="form-group"><label>الشرح التفصيلي</label><textarea id="ewkDesc" class="form-control" rows="2">${wk.description || ""}</textarea></div>
+      <div class="form-group"><label>رابط الصورة</label><input id="ewkImg" class="form-control" value="${wk.imageUrl || ""}"></div>
+      <div class="form-group"><label>رابط الفيديو المتحرك</label><input id="ewkVid" class="form-control" value="${wk.videoUrl || ""}"></div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="window.closeModal()">إلغاء</button>
         <button class="btn-primary" id="saveEwkBtn">حفظ</button>
@@ -1796,7 +1952,10 @@
         period: document.getElementById("ewkPeriod").value.trim(),
         minPoints: document.getElementById("ewkCond").value.trim(),
         gift: document.getElementById("ewkGift").value.trim(),
-        code: document.getElementById("ewkCode").value.trim()
+        code: document.getElementById("ewkCode").value.trim(),
+        description: document.getElementById("ewkDesc").value.trim(),
+        imageUrl: document.getElementById("ewkImg").value.trim(),
+        videoUrl: document.getElementById("ewkVid").value.trim()
       };
       saveState();
       closeModal();
@@ -1899,7 +2058,8 @@
           const name = document.getElementById("fRouteName").value.trim();
           if (!name) return;
           const villages = document.getElementById("fRouteVillages").value
-            .split(/[,،\n]+/)
+            .split(/[,،
+]+/)
             .map(s => s.trim())
             .filter(Boolean);
           state.routes.push({
