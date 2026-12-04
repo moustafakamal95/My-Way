@@ -3502,7 +3502,7 @@
       renderCatalog();
     }
 
-    function focusCatalogInstantSearch(showFeedback = false) {
+    function focusCatalogInstantSearch() {
       const inp = document.getElementById("catalogSearchInput");
       if (inp) {
         inp.disabled = false;
@@ -3510,9 +3510,6 @@
         inp.focus({ preventScroll: false });
       }
       renderCatalog();
-      if (showFeedback) {
-        showToast("خانة البحث الفوري مفعّلة وجاهزة للبحث بالكود والحرف والاسم");
-      }
     }
 
     function activateCatalogSearchOnLoad() {
@@ -3560,24 +3557,71 @@
 
       const quickBox = document.getElementById("catalogQuickMatches");
       if (quickBox) {
-        if (rawQ && filtered.length) {
-          quickBox.style.display = "grid";
-          quickBox.style.gridTemplateColumns = "1fr";
-          quickBox.innerHTML = `<div style="font-size:12px;font-weight:900;color:#880e4f;width:100%;">نتائج البحث المستخرجة من الكتالوج (${filtered.length} صفحة):</div>` +
-            filtered.slice(0, 12).map(p => {
-              const snippet = extractProductSnippetForQuery(p, rawQ);
-              return `
-                <div class="gsearch-item" style="margin:0;background:#fff1f7;border-color:#f9a8d4;">
-                  <img src="${p.image}" alt="${esc(p.title)}" class="gsearch-thumb" onclick="openCatalogViewer('${p.id}')" />
+        if (rawQ) {
+          const qNorm = normalizeSearchText(rawQ);
+          const matchedItems = [];
+          const seenItemKeys = new Set();
+
+          allPages.forEach(p => {
+            const pProducts = Array.isArray(p.products) && p.products.length
+              ? p.products
+              : parseProductsFromPdfLines(p.note || "", p.image, p.title || "صفحة كتالوج", p.id);
+
+            pProducts.forEach(prod => {
+              const cNorm = normalizeSearchText(prod.code || "");
+              const nNorm = normalizeSearchText(prod.name || "");
+              const rNorm = normalizeSearchText(prod.rawLine || "");
+              const match = catalogFilterMode === "code"
+                ? cNorm.includes(qNorm)
+                : catalogFilterMode === "name"
+                  ? (nNorm.includes(qNorm) || rNorm.includes(qNorm))
+                  : (cNorm.includes(qNorm) || nNorm.includes(qNorm) || rNorm.includes(qNorm));
+              if (match) {
+                const k = `${prod.code}|${nNorm}`;
+                if (!seenItemKeys.has(k)) {
+                  seenItemKeys.add(k);
+                  matchedItems.push({
+                    code: prod.code,
+                    name: prod.name || extractProductSnippetForQuery(p, rawQ),
+                    icon: prod.icon || p.image
+                  });
+                }
+              }
+            });
+
+            if (matchesCatalogQuery(p, rawQ, catalogFilterMode)) {
+              const codesList = extractPageCodes(p);
+              const primaryCode = codesList.find(c => normalizeSearchText(c).includes(qNorm)) || codesList[0] || rawQ;
+              const cleanName = extractProductSnippetForQuery(p, rawQ) || p.title || "منتج الكتالوج";
+              const k = `${primaryCode}|${normalizeSearchText(cleanName)}`;
+              if (!seenItemKeys.has(k)) {
+                seenItemKeys.add(k);
+                matchedItems.push({
+                  code: primaryCode,
+                  name: cleanName,
+                  icon: p.image
+                });
+              }
+            }
+          });
+
+          if (matchedItems.length) {
+            quickBox.style.display = "grid";
+            quickBox.style.gridTemplateColumns = "1fr";
+            quickBox.innerHTML = `<div style="font-size:12px;font-weight:900;color:#880e4f;width:100%;">النتائج المستخرجة (${matchedItems.length}):</div>` +
+              matchedItems.slice(0, 15).map(m => `
+                <div class="gsearch-item" style="margin:0;background:#fff1f7;border-color:#f9a8d4;align-items:center;">
+                  <img src="${m.icon}" alt="${esc(m.name)}" class="gsearch-thumb" style="width:58px;height:58px;border-radius:14px;cursor:default;" />
                   <div class="gsearch-body">
-                    <span class="gsearch-badge">📖 ${esc(p.title || "صفحة كتالوج")}</span>
-                    <div class="gsearch-title">${esc(snippet || p.title || "منتج من الكتالوج")}</div>
-                    ${p.codes ? `<div class="gsearch-sub" style="color:#880e4f;font-weight:800;">أكواد الصفحة: ${esc(p.codes)}</div>` : ""}
+                    <span class="gsearch-badge">🏷️ كود: ${esc(m.code)}</span>
+                    <div class="gsearch-title" style="font-size:15px;">${esc(m.name)}</div>
                   </div>
-                  <button type="button" class="gsearch-open-btn" onclick="openCatalogViewer('${p.id}')">فتح الصفحة</button>
                 </div>
-              `;
-            }).join("");
+              `).join("");
+          } else {
+            quickBox.style.display = "block";
+            quickBox.innerHTML = `<div style="font-size:12px;font-weight:800;color:#64748b;">لا توجد نتائج مطابقة لـ "${esc(rawQ)}" في بيانات الـ PDF المستخرجة.</div>`;
+          }
         } else {
           quickBox.style.display = "none";
           quickBox.innerHTML = "";
@@ -3653,6 +3697,53 @@
       return lines.join("\n");
     }
 
+    function parseProductsFromPdfLines(linesText, pageImage, pageTitle, pageId) {
+      const lines = String(linesText || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const products = [];
+      const seenKeys = new Set();
+
+      lines.forEach((line, idx) => {
+        const codeMatches = line.match(/\b\d{3,6}\b/g) || [];
+        if (!codeMatches.length) return;
+
+        // Clean product name by removing standalone numbers/prices/code words
+        const neighborBefore = idx > 0 ? lines[idx - 1] : "";
+        const neighborAfter = idx < lines.length - 1 ? lines[idx + 1] : "";
+        let nameCandidate = line
+          .replace(/(?:code|كود)\s*[:#\-]?\s*/gi, "")
+          .replace(/\b\d+(?:\.\d+)?\b/g, "")
+          .replace(/[|•،,]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (!nameCandidate || nameCandidate.length < 2) {
+          const fallbackNeighbor = (neighborBefore + " " + neighborAfter)
+            .replace(/(?:code|كود)\s*[:#\-]?\s*/gi, "")
+            .replace(/\b\d+(?:\.\d+)?\b/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+          nameCandidate = fallbackNeighbor || line;
+        }
+
+        codeMatches.forEach(code => {
+          // Skip common years/volumes if not a product code, unless no other code exists
+          const key = `${code}|${normalizeSearchText(nameCandidate)}`;
+          if (seenKeys.has(key)) return;
+          seenKeys.add(key);
+          products.push({
+            code,
+            name: nameCandidate,
+            rawLine: line,
+            icon: pageImage,
+            pageTitle,
+            pageId
+          });
+        });
+      });
+
+      return products;
+    }
+
     function extractProductSnippetForQuery(page, query) {
       const q = normalizeSearchText(query);
       const rawLines = String(page.note || "")
@@ -3660,27 +3751,20 @@
         .map(s => s.trim())
         .filter(Boolean);
       if (!rawLines.length) return page.title || "";
-      if (!q) return rawLines.slice(0, 3).join(" • ");
+      if (!q) return rawLines.slice(0, 2).join(" • ");
 
       const tokens = q.split(/\s+/).filter(Boolean);
-      const hitIndices = [];
-      rawLines.forEach((line, idx) => {
+      const hitLines = rawLines.filter(line => {
         const nLine = normalizeSearchText(line);
-        if (tokens.some(t => nLine.includes(t))) {
-          hitIndices.push(idx);
-        }
+        return tokens.some(t => nLine.includes(t));
       });
 
-      if (hitIndices.length) {
-        const picked = new Set();
-        hitIndices.slice(0, 3).forEach(hIdx => {
-          for (let k = Math.max(0, hIdx - 1); k <= Math.min(rawLines.length - 1, hIdx + 1); k++) {
-            picked.add(rawLines[k]);
-          }
-        });
-        return Array.from(picked).slice(0, 4).join(" • ");
+      if (hitLines.length) {
+        return hitLines.slice(0, 3).map(l =>
+          l.replace(/(?:code|كود)\s*[:#\-]?\s*/gi, "").replace(/\s+/g, " ").trim()
+        ).join(" • ");
       }
-      return rawLines.slice(0, 3).join(" • ");
+      return rawLines.slice(0, 2).join(" • ");
     }
 
     async function extractPdfToCatalogPages(file, baseCount) {
@@ -3718,11 +3802,16 @@
 
         const extractedCodes = extractCodesFromText(textContentStr);
         const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+        const pageId = `cat-pdf-${Date.now()}-${pageNum}-${Math.random().toString(36).slice(2, 6)}`;
+        const pageTitle = `${docBaseName} — صفحة ${pageNum}`;
+        const parsedProducts = parseProductsFromPdfLines(textContentStr, dataUrl, pageTitle, pageId);
+
         extractedPages.push({
-          id: `cat-pdf-${Date.now()}-${pageNum}-${Math.random().toString(36).slice(2, 6)}`,
-          title: `${docBaseName} — صفحة ${pageNum}`,
+          id: pageId,
+          title: pageTitle,
           codes: extractedCodes,
           note: textContentStr.slice(0, 2400),
+          products: parsedProducts.slice(0, 50),
           image: dataUrl,
           sourcePdf: docBaseName,
           pageNumber: pageNum,
